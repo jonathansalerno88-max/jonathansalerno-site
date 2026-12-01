@@ -300,6 +300,7 @@ dialog.fx #fxzv{font-size:.78rem; color:var(--mut); min-width:2.6rem; text-align
     <li><a href="#starling">L'equazione di Starling</a></li>
     <li><a href="#fick">La legge di Fick: la diffusione</a></li>
     <li><a href="#darcy">La legge di Darcy</a></li>
+    <li><a href="#vanthoff">La legge di van ’t Hoff: la pressione osmotica</a> <span style="color:var(--mut)">(pagina dedicata)</span></li>
   </ol>
   <p style="margin:.6rem 0 0;font-size:.9375rem"><a href="#fonti">Fonti</a></p>
 </nav>
@@ -325,7 +326,7 @@ dialog.fx #fxzv{font-size:.78rem; color:var(--mut); min-width:2.6rem; text-align
   <p>L'acqua attraversa liberamente entrambe le barriere, quindi i tre comparti hanno la <b>stessa osmolalità</b> (circa 290 mOsm/kg). La composizione invece è diversa: sodio fuori dalle cellule, potassio dentro, proteine nel plasma e nelle cellule ma quasi assenti nell'interstizio. Per leggere questo sistema servono poche chiavi:</p>
   <ul>
     <li><b>Starling</b> quantifica il movimento d'acqua tra <b>plasma e interstizio</b>, attraverso la parete del capillare. È la <a href="#starling">sezione 1</a>.</li>
-    <li><b>L'osmosi</b> governa il movimento tra <b>interstizio e cellule</b>: lì non c'è una pressione idrostatica che conti, l'acqua segue solo i soluti che non passano la membrana.</li>
+    <li><b>L'osmosi</b> governa il movimento tra <b>interstizio e cellule</b>: lì non c'è una pressione idrostatica che conti, l'acqua segue solo i soluti che non passano la membrana. La quantifica la legge di van ’t Hoff: <a href="pressione-osmotica/">pagina dedicata</a>, con un simulatore.</li>
     <li><b>Edelman</b> lega la concentrazione di sodio nel plasma al contenuto di sodio, di potassio e d'acqua di tutto il corpo: <span style="white-space:nowrap"><b style="color:#B03A3A">[Na⁺]</b> ≈ (<b style="color:#C2571A">Na<sub>e</sub></b> + <b style="color:#6A3A96">K<sub>e</sub></b>) / <b style="color:#1456A8">TBW</b></span>. Sezione in arrivo.</li>
     <li><b>Gibbs-Donnan</b> completa Starling dove ci sono molte proteine, cioè nel plasma: le loro cariche negative trattengono cationi, e la pressione oncotica risulta più alta di quella delle sole proteine. Sezione in arrivo.</li>
   </ul>
@@ -590,6 +591,18 @@ dialog.fx #fxzv{font-size:.78rem; color:var(--mut); min-width:2.6rem; text-align
   <p>Per provarla: nella pagina sui <a href="../circoli-portali/#rene">circoli portali</a> la figura del rene parte da Darcy e ti fa muovere pressioni e spessori. Il mesangio e il polo vascolare sono disegnati nella figura del nefrone dei <a href="../trasportatori/">trasportatori</a>.</p>
   <p class="caveat">Valori indicativi, per la didattica. La pressione netta di 10 mmHg è la media lungo il capillare glomerulare.</p>
 </section>
+<section id="vanthoff">
+  <h2>4 · La legge di van ’t Hoff: la pressione osmotica</h2>
+  <div style="border:1px solid var(--rule);border-left:5px solid #7F77DD;border-radius:8px;padding:.6rem 1rem .8rem;margin:1rem 0">
+  <p style="text-align:center;font-size:1.3rem;margin:.6rem 0"><b style="color:#7F77DD">π</b> = <b style="color:#D4537E">i</b> · <b style="color:#1D9E75">R</b> · <b style="color:#BA7517">T</b> · <b style="color:#378ADD">Δc</b></p>
+  <p>Quanta pressione serve per fermare l'acqua che passa verso la soluzione più concentrata. Ha una pagina tutta sua, con un
+  simulatore (pistone, colonna e osmometro, referti del sodio) e le formule che servono per arrivare al plasma vero:
+  il coefficiente osmotico di Bjerrum, la legge crioscopica di Raoult, la formula di Waugh, l'attività di Lewis e
+  l'equazione di Davies.</p>
+  <p style="margin:.4rem 0 0"><a href="pressione-osmotica/"><b>Vai alla pagina sulla pressione osmotica →</b></a></p>
+  </div>
+</section>
+
 <section id="fonti">
   <h2>Fonti</h2>
   <ol class="refs">
