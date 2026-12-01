@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Starling equation — Jonathan Salerno</title>
+<link rel="alternate" hreflang="it" href="/didattica/formule-fondamentali/equazione-di-starling/">
+<link rel="alternate" hreflang="en" href="/teaching/fundamental-formulas/starling-equation/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<meta name="description" content="The Starling equation describes the role of hydrostatic and oncotic forces (the Starling forces) in the movement of fluid across the capillary wall.">
+<meta name="author" content="Jonathan Salerno">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316222E'/%3E%3Cpath d='M5 27 L27 5' stroke='%23476274' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%235B9BE5'/%3E%3Ccircle cx='14.6' cy='11.2' r='2.4' fill='%23F08A3C'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Starling equation">
+<meta property="og:description" content="The Starling equation describes the role of hydrostatic and oncotic forces (the Starling forces) in the movement of fluid across the capillary wall.">
+<style>
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-greek-400-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'IBM Plex Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Serif';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Serif';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --paper:#FBFCFD; --ink:#16222E; --mut:#55697A; --faint:#8696A4;
+  --rule:#DDE4EA; --link:#1456A8; --mark:#B5520C; --axis:#9DACB9; --card:#F1F4F7;
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E151B; --ink:#E2E9EF; --mut:#9BAAB7; --faint:#6C7D8C;
+  --rule:#27343F; --link:#6FA8EA; --mark:#F08A3C; --axis:#50616F; --card:#16212A;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#0E151B; --ink:#E2E9EF; --mut:#9BAAB7; --faint:#6C7D8C;
+  --rule:#27343F; --link:#6FA8EA; --mark:#F08A3C; --axis:#50616F; --card:#16212A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+  font-size:17px; line-height:1.62; -webkit-font-smoothing:antialiased}
+.page{max-width:47rem; margin:0 auto; padding:clamp(2rem,6vw,4.5rem) 16px clamp(3rem,8vw,6rem)}
+a{color:var(--link); font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--link); outline-offset:3px; border-radius:2px}
+
+.back{font-size:.875rem; margin:0 0 1.6rem}
+.kicker{font-family:var(--mono); font-size:.75rem; color:var(--faint); letter-spacing:.04em; margin:0 0 .4rem}
+h1{font-family:var(--serif); font-weight:500; font-size:clamp(2.2rem,6vw,3rem); line-height:1.08;
+  letter-spacing:-.02em; margin:0 0 .9rem}
+.lede{max-width:38rem; color:var(--ink); font-size:1.0625rem}
+.lede p{margin:0 0 .8rem}
+
+nav.toc{margin:2rem 0 0; padding:1rem 1.2rem; background:var(--card); border-radius:10px}
+nav.toc h2{margin:0 0 .5rem; padding:0; border:0; font-family:var(--sans); font-weight:600; font-size:.8125rem; color:var(--mut); letter-spacing:.005em}
+nav.toc ol{margin:0; padding-left:1.4rem; font-size:.9375rem; columns:2 17rem; column-gap:2rem}
+nav.toc li{margin:.15rem 0; break-inside:avoid}
+nav.toc a{font-weight:500}
+.part{margin:clamp(3.4rem,8vw,5rem) 0 -1rem; padding-top:1rem; border-top:2px solid var(--ink)}
+.part .pn{display:block; font-family:var(--mono); font-size:.75rem; letter-spacing:.06em; color:var(--faint); text-transform:uppercase}
+.part .pt{display:block; font-family:var(--serif); font-size:clamp(1.5rem,4vw,1.9rem); line-height:1.15; margin-top:.2rem}
+.xref{font-size:.9rem; color:var(--mut); background:var(--card); border-left:3px solid var(--link); border-radius:0 6px 6px 0; padding:.5rem .8rem; margin:0 0 1rem; max-width:38rem}
+.xref b{color:var(--ink)}
+h3[id],h2[id]{scroll-margin-top:1rem}
+nav.toc .tg{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.6rem 2rem}
+nav.toc .tp{font-size:.75rem; font-family:var(--mono); color:var(--faint); letter-spacing:.04em; margin:0 0 .25rem; text-transform:uppercase}
+nav.toc .tg ol{columns:auto}
+nav.toc li ul{margin:.1rem 0 .25rem; padding-left:1.1rem; font-size:.875rem; list-style:disc}
+nav.toc li ul li{margin:.05rem 0}
+nav.toc li ul a{font-weight:400}
+
+section{margin-top:clamp(2.8rem,7vw,4rem); scroll-margin-top:1rem}
+h2{font-family:var(--serif); font-weight:500; font-size:clamp(1.6rem,4.5vw,2rem); line-height:1.15; color:var(--ink);
+  margin:0 0 1rem; padding-bottom:.5rem; border-bottom:1px solid var(--rule); letter-spacing:-.015em}
+h3{font-family:var(--serif); font-weight:500; font-size:1.3rem; line-height:1.25; margin:0 0 .8rem; letter-spacing:-.01em}
+section p, section ul, section ol{max-width:38rem}
+section p{margin:0 0 .85rem}
+section ul{padding-left:1.2rem; margin:0 0 .9rem}
+section li{margin:.25rem 0}
+.formula{font-family:var(--mono); font-size:.9rem; background:var(--card); border-radius:6px;
+  padding:.55rem .8rem; display:inline-block; margin:.1rem 0 .9rem}
+.try{font-size:.9375rem; color:var(--mut); border-left:3px solid var(--axis); padding:.1rem 0 .1rem .9rem; margin:1rem 0}
+.try ul,.try ol{margin:.35rem 0 0; padding-left:1.3rem}
+.try li{margin:.15rem 0}
+.try b{color:var(--ink); font-weight:600}
+
+figure.w{margin:1.4rem 0 1.2rem}
+figure.w iframe{display:block; width:100%; height:560px; border:1px solid var(--rule);
+  border-radius:10px; background:#FBFCFD}
+figure.w iframe.h-simple{height:600px}
+figure.w iframe.h-game{height:1240px}
+figure.w iframe.h-sfida{height:1475px}
+figure.w iframe.h-film{height:1300px}
+figure.w iframe.h-micro{height:1075px}
+figure.w iframe.h-em{height:760px}
+figure.w iframe.h-lz{height:895px}
+figure.w iframe.h-pers{height:1505px}
+@media (max-width:600px){figure.w iframe.h-simple{height:900px} figure.w iframe.h-game{height:1900px} figure.w iframe.h-sfida{height:2615px} figure.w iframe.h-film{height:2300px} figure.w iframe.h-pers{height:1795px} figure.w iframe.h-micro{height:1720px} figure.w iframe.h-em{height:1300px} figure.w iframe.h-lz{height:1600px}}
+figure.w figcaption{font-size:.8125rem; color:var(--faint); margin-top:.45rem}
+figure.w figcaption a{font-weight:500}
+
+table{border-collapse:collapse; font-size:.9rem; margin:.4rem 0 1rem; width:100%; max-width:38rem}
+.tscroll{overflow-x:auto; max-width:100%}
+.tscroll table{max-width:none; min-width:34rem}
+.tscroll td{white-space:nowrap}
+.tscroll.tw table{min-width:40rem}
+.tscroll.tw td{white-space:normal;vertical-align:top}
+.tscroll.tw td:first-child{font-weight:600}
+.tscroll.tw td{white-space:normal}
+th,td{text-align:left; padding:.45rem .6rem; border-bottom:1px solid var(--rule); vertical-align:top}
+th{font-weight:600; color:var(--mut); font-size:.8125rem}
+
+ul.qty{list-style:none; padding:0; margin:0 0 1.1rem; max-width:38rem}
+ul.qty>li{display:grid; grid-template-columns:9.5rem 1fr; gap:.4rem 1rem; align-items:start; margin:0 0 1.1rem}
+ul.qty figure{margin:.2rem 0 0}
+ul.qty .qsvg{display:block; width:100%; height:auto; background:var(--card); border-radius:8px}
+ul.qty figcaption{font-size:.75rem; line-height:1.35; color:var(--faint); margin-top:.3rem}
+ul.qty figure{position:relative; container-type:inline-size}
+ul.qty .qsvg{cursor:pointer}
+ul.qty .qsvg:focus-visible{outline:2px solid var(--link); outline-offset:2px}
+ul.qty figure.paused .qsvg *{animation-play-state:paused!important}
+ul.qty figure::after{content:""; position:absolute; top:calc(75cqw - 1.45rem); right:.35rem; width:1.1rem; height:1.1rem; border-radius:50%; background-color:var(--paper); opacity:0; transition:opacity .2s;
+  background-image:linear-gradient(var(--mut),var(--mut)),linear-gradient(var(--mut),var(--mut)); background-size:2px 8px,2px 8px; background-position:6px 50%,10px 50%; background-repeat:no-repeat; pointer-events:none}
+ul.qty figure.paused::after{opacity:.9}
+.qnote{font-size:.9375rem; background:var(--card); border-radius:8px; padding:.6rem .85rem; margin:.7rem 0 0}
+.qnote ul{margin:.3rem 0 .45rem; padding-left:1.2rem}
+.qnote li{margin:.1rem 0}
+.qtake{max-width:38rem; border:1.5px solid var(--link); border-radius:10px; padding:.8rem 1rem .4rem; margin:0 0 1.4rem; font-size:.9375rem}
+.qtake .qtt{font-family:var(--serif); font-size:1.15rem; margin:0 0 .5rem}
+.qtake p{margin:0 0 .4rem}
+.qtake ul{margin:0 0 .6rem; padding-left:1.2rem}
+.qtake li{margin:.15rem 0}
+.qtake .formula{display:block; margin:.2rem 0 .5rem; white-space:normal}
+#projector,#motion{margin-top:2.6rem; scroll-margin-top:1rem}
+.qsub{list-style:disc; padding-left:1.2rem; margin:.35rem 0 0}
+.qsub li{margin:.2rem 0}
+.dim{font-size:.875rem; color:var(--mut); border-left:3px solid var(--q-int); background:var(--card); border-radius:0 6px 6px 0; padding:.35rem .7rem .3rem; margin:.5rem 0 .2rem; max-width:38rem}
+.dim b{color:var(--ink); font-weight:600}
+details.dim summary{cursor:pointer; color:var(--ink); font-weight:600; padding:.1rem 0}
+details.dim summary:focus-visible{outline:2px solid var(--link); outline-offset:2px; border-radius:2px}
+details.dim:not([open]){padding-bottom:.35rem}
+.dim ul{margin:.15rem 0 0; padding-left:1.1rem; list-style:disc}
+.dim li{margin:.15rem 0}
+figure.w.qcalc{margin:.9rem 0 .2rem; max-width:none!important}
+ul.qty figure.w::after{display:none}
+.qci{margin:.9rem 0 0; font-size:.95rem}
+.qhint{font-size:.8125rem; color:var(--faint); margin:-.4rem 0 1rem}
+@media (max-width:30rem){ul.qty>li{grid-template-columns:1fr} ul.qty figure{max-width:15rem}}
+:root{--q-flux:#534AB7; --q-int:#185FA5; --q-ill:#B5520C; --q-lum:#0F6E56}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--q-flux:#A39BF0; --q-int:#6FA8EA; --q-ill:#F08A3C; --q-lum:#4FC9A6}}
+:root[data-theme="dark"]{--q-flux:#A39BF0; --q-int:#6FA8EA; --q-ill:#F08A3C; --q-lum:#4FC9A6}
+.qsvg .q-t{font:600 10px var(--mono)}
+.qsvg .q-body{fill:var(--paper); stroke:var(--mut); stroke-width:1.2}
+.qsvg .q-wave{fill:none; stroke:var(--q-flux); stroke-width:2; transform-box:fill-box; transform-origin:center; animation:qwave 2.6s ease-out infinite}
+@keyframes qwave{from{transform:scale(.25); opacity:.9} to{transform:scale(1); opacity:0}}
+.qsvg .q-rays line{stroke-dasharray:4 4; animation:qflow 1s linear infinite}
+.qsvg .q-rays2 line{animation:qflow 1s linear infinite}
+@keyframes qflow{to{stroke-dashoffset:-8}}
+.qsvg .q-fl{transform-box:fill-box; transform-origin:50% 100%; animation:qfl 1.3s ease-in-out infinite alternate}
+@keyframes qfl{from{transform:scale(1,1)} 50%{transform:scale(.94,1.08)} to{transform:scale(1.03,.95)}}
+.u{font-family:var(--mono); font-size:.8em; color:var(--mut); white-space:nowrap; font-weight:400}
+ol.refs{font-size:.875rem; color:var(--mut); padding-left:1.2rem}
+ol.refs li{margin:.45rem 0}
+.caveat{font-size:.875rem; color:var(--mut)}
+.tp{position:relative;cursor:help}.tp:hover::after{content:attr(data-tip);position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:7px;background:#16222E;color:#FFFFFF;font:500 .8125rem/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 10px;border-radius:8px;white-space:pre-line;width:max-content;max-width:300px;z-index:30;text-align:left;box-shadow:0 3px 10px rgba(0,0,0,.25)}.tp:hover{text-decoration:underline dotted;text-underline-offset:4px}
+
+footer{margin-top:clamp(3rem,8vw,4.5rem); padding-top:1.1rem; border-top:1px solid var(--rule);
+  color:var(--faint); font-size:.8125rem}
+footer p{margin:0}
+footer p.lic{margin-top:.5rem; font-size:.8125rem; line-height:1.5}
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:1rem; font-size:.875rem; margin:0 0 1.6rem}
+.lang{position:relative}
+.lang summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:.4rem; padding:.35rem .7rem;
+  border:1px solid var(--rule); border-radius:8px; background:var(--card,transparent); color:var(--ink); font-weight:600; font-size:.875rem}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"▾"; font-size:.75rem; color:var(--mut)}
+.lang[open] summary::after{content:"▴"}
+.lang ul{position:absolute; right:0; top:calc(100% + 4px); margin:0; padding:.3rem; list-style:none; background:var(--paper);
+  border:1px solid var(--rule); border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,.14); min-width:9.5rem; z-index:10}
+.lang li a{display:block; padding:.4rem .6rem; border-radius:6px; text-decoration:none; color:var(--ink); font-weight:500}
+.lang li a:hover,.lang li a:focus-visible{background:var(--card,rgba(127,127,127,.12))}
+.lang li a[aria-current]{color:var(--link); font-weight:600}
+.lang li a[aria-current]::after{content:" ✓"}
+.tright{display:flex; align-items:center; gap:.5rem}
+.sup ul{min-width:15rem; max-width:calc(100vw - 2rem)}
+@media (max-width:600px){.tright{position:relative} details.sup{position:static} .sup li a{white-space:normal!important}}
+.sup li a{white-space:nowrap}
+.sup li a{display:flex; align-items:center; gap:.5rem}
+.sup li a svg{flex:none}
+.sup li a[aria-current]::after{content:none}
+@media (max-width:480px){.sup .sl{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}}
+
+/* Contact form (dialog opened from the Contact menu) */
+dialog.cf{width:min(32rem,calc(100vw - 2rem)); border:1px solid var(--rule); border-radius:12px; padding:1.1rem 1.2rem 1rem;
+  background:var(--paper); color:var(--ink); box-shadow:0 12px 40px rgba(0,0,0,.25)}
+dialog.cf::backdrop{background:rgba(14,21,27,.45)}
+dialog.cf h2{margin:0 0 .2rem; padding:0; border:0; font-size:1.15rem; color:var(--ink); text-transform:none; letter-spacing:0; font-family:var(--sans)}
+dialog.cf p.cf-sub{margin:0 0 .8rem; color:var(--mut); font-size:.875rem}
+dialog.cf label{display:block; font-size:.875rem; font-weight:600; margin:.6rem 0 .25rem}
+dialog.cf label span{font-weight:400; color:var(--faint)}
+dialog.cf input,dialog.cf textarea{width:100%; box-sizing:border-box; font:inherit; font-size:.9375rem; color:var(--ink); background:var(--card);
+  border:1px solid var(--rule); border-radius:8px; padding:.5rem .6rem}
+dialog.cf textarea{min-height:8rem; resize:vertical}
+dialog.cf input:focus-visible,dialog.cf textarea:focus-visible{outline:2px solid var(--link); outline-offset:1px}
+dialog.cf .cf-hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+dialog.cf .cf-priv{font-size:.8125rem; color:var(--mut); margin:.7rem 0 0}
+dialog.cf .cf-row{display:flex; gap:.6rem; justify-content:flex-end; align-items:center; margin-top:.9rem; flex-wrap:wrap}
+dialog.cf button{font:inherit; font-size:.9375rem; border-radius:8px; padding:.45rem .9rem; cursor:pointer; border:1px solid var(--rule); background:var(--card); color:var(--ink)}
+dialog.cf button.cf-send{background:var(--link); border-color:var(--link); color:#fff; font-weight:600}
+dialog.cf button:disabled{opacity:.6; cursor:default}
+dialog.cf .cf-msg{margin:.7rem 0 0; font-size:.9rem}
+dialog.cf .cf-msg.ok{color:#3B8A1E}dialog.cf .cf-msg.no{color:#C0392B}
+
+/* Phones: figures that fit a phone (.ph: narrow, or stacked into panels by w/stack.js) stay in the page; each other figure becomes a card that opens it full screen */
+.fcard{display:none}
+@media (max-width:600px){
+  figure.w iframe:not(.ph){display:none!important}
+  .fcard{display:flex; align-items:center; gap:.8rem; width:100%; text-align:left; font:inherit; color:var(--ink);
+    background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--link); border-radius:10px; padding:.8rem .9rem; cursor:pointer}
+  .fcard .fi{flex:none; width:2.4rem; height:2.4rem; border-radius:50%; background:var(--link); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1rem}
+  .fcard .ft{display:block; font-weight:600; font-size:.95rem; line-height:1.35}
+  .fcard .fo{display:block; color:var(--link); font-size:.85rem; font-weight:600; margin-top:.2rem}
+}
+dialog.fx{width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:var(--paper); color:var(--ink)}
+dialog.fx::backdrop{background:rgba(14,21,27,.6)}
+dialog.fx .fxbar{display:flex; align-items:center; gap:.6rem; padding:.5rem .8rem; border-bottom:1px solid var(--rule); height:3rem; box-sizing:border-box}
+dialog.fx .fxbar b{flex:1; min-width:0; font-size:.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+dialog.fx .fxbar button{font:inherit; font-size:.9rem; font-weight:600; border:1px solid var(--rule); background:var(--card); color:var(--ink); border-radius:8px; padding:.35rem .8rem; cursor:pointer}
+dialog.fx .fxhint{font-size:.78rem; color:var(--mut); padding:.3rem .8rem; margin:0}
+/* the figure keeps its wide layout (at least 720 px) and is scaled to fit; + and − zoom it, one finger pans */
+dialog.fx .fxw{height:calc(100dvh - 5.2rem); overflow:auto; -webkit-overflow-scrolling:touch; background:#FBFCFD}
+dialog.fx .fxs{position:relative}
+dialog.fx iframe{display:block; position:absolute; left:0; top:0; width:720px; border:0; background:#FBFCFD; transform-origin:0 0}
+dialog.fx .fxbar .fxz{padding:.35rem .6rem; min-width:2.4rem}
+dialog.fx #fxzv{font-size:.78rem; color:var(--mut); min-width:2.6rem; text-align:center}
+@media (orientation:landscape){dialog.fx .fxhint{display:none} dialog.fx .fxw{height:calc(100dvh - 3rem)}}
+</style>
+<style>
+.fkx{border:1px solid var(--rule);border-radius:10px;background:var(--card);padding:1rem 1rem 1.1rem;margin:1.2rem 0}
+.fkx .eqi{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:.15em .3em;font-size:clamp(1.05rem,5vw,1.5rem);margin:.3rem 0 .9rem}
+.fkx .op{color:var(--mut)}
+.fkx button.ft{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:2px dotted var(--link);border-radius:4px;padding:0 .15em;cursor:help;line-height:1.3}
+.fkx button.ft:hover,.fkx button.ft:focus-visible,.fkx button.ft.on{background:var(--paper);border-bottom-style:solid;outline:none}
+.fkx .tip{border-top:1px solid var(--rule);padding-top:.7rem;font-size:.9375rem;line-height:1.55;min-height:7.5rem}
+.fkx .tip h4{margin:0 0 .3rem;font-size:1rem}
+.fkx .tip p{margin:0 0 .4rem}
+.fkx .tip ul{margin:.2rem 0 0;padding-left:0;list-style:none}
+.fkx .tip li{margin:0 0 .3rem;padding-left:1.7em;text-indent:-1.7em}
+.fkx .up,.fkx .dn{display:inline-block;width:1.3em;text-align:center;font-weight:700;border-radius:4px;margin-right:.4em;text-indent:0}
+.fkx .up,.fkx .dn{color:var(--ink);background:var(--paper);border:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="topbar">
+  <a href="/">Jonathan Salerno</a>
+  <div class="tright">
+  <details class="lang sup">
+    <summary aria-label="Contact and support"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg> <span class="sl">Contact</span></summary>
+    <ul>
+      <li><a href="/bio/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> About me</a></li>
+      <li><a data-contact href="mailto:info@eraofprevention.com?subject=The%20Starling%20equation"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Report mistakes or send me your ideas</a></li>
+      <li><a href="https://buy.stripe.com/7sYfZh0rzgJTb9a7TG3Nm01" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg> Support ad-free, tracking-free culture</a></li>
+    </ul>
+  </details>
+  <details class="lang">
+    <summary aria-label="Language / Lingua"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg> English</summary>
+    <ul>
+      <li><a href="/didattica/formule-fondamentali/equazione-di-starling/" lang="it" hreflang="it">Italiano</a></li>
+      <li><a href="/teaching/fundamental-formulas/starling-equation/" lang="en" hreflang="en" aria-current="page">English</a></li>
+    </ul>
+  </details>
+  </div>
+</div>
+
+<header>
+  <p class="kicker">STUDY SUPPORT · <a href="../">FUNDAMENTAL FORMULAS</a></p>
+  <h1>The Starling equation</h1>
+</header>
+
+<section id="starling">
+  <h3>What it is and why it is useful</h3>
+  <p><b>What it is.</b> The Starling equation describes the role of hydrostatic and oncotic forces (the <b>Starling forces</b>) in the <b>movement of fluid across the capillary wall</b>. It grew out of a hypothesis put forward in 1896 by the English physiologist Ernest Starling.</p>
+  <p><b>Why it is useful.</b> To predict whether, in a tissue, fluid leaves the capillary or returns to it. So to understand why oedema appears, or why a tissue dries out, and which of the forces has changed.</p>
+  <h3>The historical context</h3>
+  <figure style="float:right;width:min(150px,32%);margin:.2rem 0 .6rem 1.1rem">
+    <img src="../w/starling.jpg" alt="Portrait of Ernest Starling" width="150" height="188" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)">
+    <figcaption style="font-size:.75rem;line-height:1.35;color:var(--faint);margin-top:.3rem">Ernest Starling. Photo by H. S. Raper, public domain, via <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/4737013">Wikimedia Commons</a>.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Who he was.</b> Ernest Starling (1866–1927), professor of physiology at University College London from 1899 to 1923. He worked all his life with his brother-in-law William Bayliss. We remember him for three things: the <b>equation</b> that bears his name (in fact written by Kedem and Katchalsky half a century later, with Staverman's coefficient σ), the word <b>“hormone”</b>, born with the discovery of secretin, and the <b>Frank–Starling law</b> of the heart.</li>
+    <li><b>The experiment (1896).</b> He asks how tissue fluid gets back into the blood. He injects saline into a dog's leg: the blood absorbs it. Plasma, instead, stays there.</li>
+    <li><b>The idea.</b> Plasma proteins pull water in and balance the pressure pushing it out.</li>
+  </ul>
+  <details class="more" style="clear:both;border:1px solid var(--rule);border-left:5px solid #8A6A00;border-radius:8px;padding:.45rem 1rem;margin:.2rem 0 1.2rem">
+  <summary style="cursor:pointer;font-weight:600">Read more: the dog experiment, animated, and the full story</summary>
+  <figure class="w" style="margin-top:.9rem">
+    <iframe src="../w/07-cane.html" title="Starling's 1896 experiment" loading="lazy" class="ph"></iframe>
+    <figcaption>Inject saline into the leg first, then plasma, and watch what returns to the blood. Simplified scheme: proportions are not real. <a href="../../w/07-cane.html">Open full screen</a></figcaption>
+  </figure>
+
+  <p><b>Who he was.</b> Ernest Henry Starling (London 1866 – 1927) entered Guy's Hospital medical school at 16. In 1892 he went to Breslau to work with Rudolf Heidenhain, and from 1899 he was professor of physiology at University College London.</p>
+  <p><b>Guy's Hospital.</b> The school Starling entered already had a tradition. In the first half of the nineteenth century the "three great men of Guy's" had worked there side by side: Richard Bright (1789–1858), Thomas Addison (1793–1860) and Thomas Hodgkin (1798–1866). All three compared the patient's symptoms with what they found at autopsy, and each gave his name to a disease. Bright is the one that concerns us: between 1827 and 1836 he linked dropsy (oedema), urine that coagulates on heating and diseased kidneys. It is the same oedema from protein loss that Starling's equation would later explain.</p>
+  <div class="guys" style="display:flex;flex-wrap:wrap;gap:.9rem;margin:.2rem 0 1rem">
+    <figure style="flex:0 0 130px;margin:0">
+      <img src="../w/bright.jpg" alt="Portrait of Richard Bright" width="130" height="163" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)">
+      <figcaption style="font-size:.75rem;line-height:1.35;color:var(--faint);margin-top:.3rem"><b>Richard Bright</b> (1789–1858): Bright’s disease. Unknown author, from Google Books, public domain, via <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/18390774">Wikimedia Commons</a>.</figcaption>
+    </figure>
+    <figure style="flex:0 0 130px;margin:0">
+      <img src="../w/addison.jpg" alt="Portrait of Thomas Addison" width="130" height="163" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)">
+      <figcaption style="font-size:.75rem;line-height:1.35;color:var(--faint);margin-top:.3rem"><b>Thomas Addison</b> (1793–1860): Addison’s disease. Photo by H. Watkins, Wellcome Collection, public domain, via <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/4220155">Wikimedia Commons</a>.</figcaption>
+    </figure>
+    <figure style="flex:0 0 130px;margin:0">
+      <img src="../w/hodgkin.jpg" alt="Portrait of Thomas Hodgkin" width="130" height="163" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)">
+      <figcaption style="font-size:.75rem;line-height:1.35;color:var(--faint);margin-top:.3rem"><b>Thomas Hodgkin</b> (1798–1866): Hodgkin lymphoma. Unknown author, Wellcome Images (L0008709), via <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/33851016">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; cropped.</figcaption>
+    </figure>
+    <div style="flex:1 1 150px;align-self:center;padding-left:.4rem;border-left:4px solid #8A6A00"><div style="font-family:Georgia,serif;font-size:1.35rem;line-height:1.2;font-weight:600;padding-left:.6rem">The three great<br>men of Guy's</div><div style="font-size:.8125rem;color:var(--faint);margin-top:.3rem;padding-left:.6rem">Guy's Hospital, London, first half of the nineteenth century</div></div>
+    <!--GUYS-->
+  </div>
+  <p><b>What the question was.</b> How is lymph formed? For Carl Ludwig it was plasma filtered across the capillary wall, pushed by blood pressure.</p>
+  <figure style="float:right;clear:right;width:min(130px,32%);margin:.2rem 0 .6rem 1.1rem">
+    <img src="../w/heidenhain.jpg" alt="Portrait of Rudolf Heidenhain" width="130" height="163" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)">
+    <figcaption style="font-size:.75rem;line-height:1.35;color:var(--faint);margin-top:.3rem"><b>Rudolf Heidenhain</b>, 1890. Photo by N. Raschkow (Breslau), public domain, via <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/6670660">Wikimedia Commons</a>.</figcaption>
+  </figure>
+  <p><b>Who Heidenhain was.</b> Rudolf Heidenhain (1834–1897), professor of physiology at Breslau from 1859, when he was 25. He was the great student of <b>secretion</b>: he showed that saliva and gastric juice are active products of the glands and that the cells of the renal tubules secrete (he made it visible with a dye, indigo carmine). He devised the “gastric pouch” later improved by Pavlov, who worked in his laboratory. On glands and kidney he was right: the mistake was to extend the same idea to capillaries. His son Martin (1864–1949), professor of anatomy at Tübingen, is the histologist of Heidenhain's iron haematoxylin.</p>
+  <p><b>Heidenhain's idea.</b> Lymph does not filter passively: the capillary wall <b>actively produces</b> it, as a gland produces saliva. He thought so because of two clues that filtration alone did not explain:</p>
+  <ul>
+    <li><b>pressure down, lymph up:</b> in some experiments arterial pressure collapsed and thoracic duct lymph increased;</li>
+    <li><b>the “lymphagogues”:</b> certain substances increased lymph as a diuretic increases urine. A first class (peptone, extracts of leech and crayfish), a second (strong solutions of salts, sugar, urea).</li>
+  </ul>
+  <p>Heidenhain's conclusion: physics is not enough, cells that secrete are needed.</p>
+  <p><b>Starling's answer.</b> Heidenhain was looking at the wrong pressure. The same data are explained by just two physical variables:</p>
+  <ul>
+    <li><b>the pressure in the capillaries, not in the arteries.</b> If the inferior vena cava is tied, arterial pressure falls, but in the liver capillaries, upstream of the obstacle, it rises: and it is from the liver that the extra lymph comes. This is P<sub>c</sub>.</li>
+    <li><b>the permeability of the wall.</b> The first-class lymphagogues make the wall more permeable, above all in the liver. This is K<sub>f</sub> (and σ). <b>Today we would say:</b> substances that release histamine and other mediators, the same ones as in anaphylaxis (histamine was discovered later; that peptone releases it was shown in the 1930s).</li>
+    <li><b>capillary pressure again.</b> The second-class lymphagogues act by osmosis: they draw water from the tissues into the blood, volume rises and so does capillary pressure. P<sub>c</sub> again. <b>Today we would say:</b> osmotic agents such as mannitol or hypertonic saline, used precisely to draw water out of the tissues, cells included (for example in cerebral oedema).</li>
+  </ul>
+  <p>No secretion, then: capillary pressure and permeability, that is, two of the terms of the equation.</p>
+  <p><b>The 1896 experiment.</b> It remained to explain how fluid gets back. Starling injected saline into the tissues of a dog's hind leg and saw that it passed directly into the blood; plasma injected in the same way stayed where it was. His explanation: the wall lets salts and water through but holds proteins back, and the plasma proteins exert an osmotic pressure that is small, yet of the same order of magnitude as the pressure in the capillaries. Two opposing forces that nearly balance: this is the idea that still bears his name, in a fourteen-page paper.</p>
+  <p><b>The equation is not his.</b> Starling stated the hypothesis in words. Direct measurements came later (Landis in 1927, Pappenheimer and Soto-Rivera in 1948), and today's form, with the coefficient σ, was born more than half a century later from the work of Staverman and of Kedem and Katchalsky.</p>
+  <p><b>The same Starling.</b> With his brother-in-law William Bayliss he discovered secretin (1902) and introduced the word “hormone” (1905); then he studied the heart as a pump. The Frank–Starling law in the animation below is his.</p>
+  </details>
+  <h3>Diffusion and filtration</h3>
+  <p>Water crosses the capillary wall in two ways:</p>
+  <ul>
+    <li>by <b>diffusion</b>: molecules are exchanged in both directions, with no net shift of volume;</li>
+    <li>by <b>filtration</b>: a bulk flow driven by a pressure difference.</li>
+  </ul>
+  <figure class="w">
+    <iframe src="../w/06-dvf.html" title="Diffusion and filtration compared" loading="lazy" class="ph"></iframe>
+    <figcaption>On the left, molecules are exchanged in both directions and no volume shifts. On the right, a push moves them all one way: move the slider and watch the net flow. <a href="../../w/06-dvf.html">Open full screen</a></figcaption>
+  </figure>
+  <p>The Starling equation deals <b>only with filtration</b>. The orders of magnitude:</p>
+  <div class="tscroll"><table>
+    <thead><tr><th>Process</th><th>Per minute</th><th>Per day</th></tr></thead>
+    <tbody>
+    <tr><td>filtration in the glomerular capillaries</td><td>125 mL</td><td>about 180 L</td></tr>
+    <tr><td>filtration in all the other capillaries of the body</td><td>about 20 mL</td><td>about 29 L</td></tr>
+    <tr><td>diffusion of water across all the capillaries</td><td>about 56 L</td><td>about 80,000 L</td></tr>
+    </tbody></table></div>
+  <p class="caveat">Check: 125 mL/min × 1440 min = 180 L; 20 mL/min × 1440 min = 28.8 L; 80,000 L / 1440 min ≈ 56 L/min. Diffusion exchanges thousands of times more water than filtration, but shifts no volume: it is filtration that decides whether a tissue swells.</p>
+  <h3>The equation</h3>
+  <p style="text-align:center;font-size:1.3rem;margin:1.1rem 0 .8rem"><b class="tp" data-tip="Jv = fluid flow across the capillary wall&#10;[L³ T⁻¹] · m³/s; clinically mL/min" style="color:#1456A8">J<sub>v</sub></b> = <b class="tp" data-tip="Kf = filtration coefficient: wall permeability × surface area&#10;[M⁻¹ L⁴ T] · m³/(s·Pa); clinically mL/min per mmHg" style="color:#0B6E8C">K<sub>f</sub></b> · [(<b class="tp" data-tip="Pc = hydrostatic pressure in the capillary&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#B03A3A">P<sub>c</sub></b> − <b class="tp" data-tip="Pi = hydrostatic pressure in the interstitium&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#C2571A">P<sub>i</sub></b>) − <b class="tp" data-tip="σ = reflection coefficient for proteins&#10;dimensionless: from 0 (all cross) to 1 (none cross)" style="color:#55697A">σ</b>(<b class="tp" data-tip="πc = oncotic (colloid osmotic) pressure of plasma&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#6A3A96">π<sub>c</sub></b> − <b class="tp" data-tip="πi = oncotic pressure of the interstitium&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#8E1D4A">π<sub>i</sub></b>)]</p>
+  <ul>
+    <li>[(<b class="tp" data-tip="Pc = hydrostatic pressure in the capillary&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#B03A3A">P<sub>c</sub></b> − <b class="tp" data-tip="Pi = hydrostatic pressure in the interstitium&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#C2571A">P<sub>i</sub></b>) − <b class="tp" data-tip="σ = reflection coefficient for proteins&#10;dimensionless: from 0 (all cross) to 1 (none cross)" style="color:#55697A">σ</b>(<b class="tp" data-tip="πc = oncotic (colloid osmotic) pressure of plasma&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#6A3A96">π<sub>c</sub></b> − <b class="tp" data-tip="πi = oncotic pressure of the interstitium&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#8E1D4A">π<sub>i</sub></b>)] is the <b>net driving force</b>, in mmHg;</li>
+    <li><b class="tp" data-tip="Kf = filtration coefficient: wall permeability × surface area&#10;[M⁻¹ L⁴ T] · m³/(s·Pa); clinically mL/min per mmHg" style="color:#0B6E8C">K<sub>f</sub></b> is the <b>proportionality constant</b>, which turns the push into a flow;</li>
+    <li><b class="tp" data-tip="Jv = fluid flow across the capillary wall&#10;[L³ T⁻¹] · m³/s; clinically mL/min" style="color:#1456A8">J<sub>v</sub></b> is the <b>net flow</b> of fluid between capillary and interstitium.</li>
+  </ul>
+  <p><b>Sign convention:</b> a force pushing out of the capillary is positive, one pulling in is negative. If <b class="tp" data-tip="Jv = fluid flow across the capillary wall&#10;[L³ T⁻¹] · m³/s; clinically mL/min" style="color:#1456A8">J<sub>v</sub></b> is positive, fluid tends to leave (<b>filtration</b>); if it is negative, it tends to return (<b>absorption</b>). So <b class="tp" data-tip="Pc = hydrostatic pressure in the capillary&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#B03A3A">P<sub>c</sub></b> pushes out and <b class="tp" data-tip="Pi = hydrostatic pressure in the interstitium&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#C2571A">P<sub>i</sub></b> opposes it; <b class="tp" data-tip="πc = oncotic (colloid osmotic) pressure of plasma&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#6A3A96">π<sub>c</sub></b>, the oncotic pressure of plasma proteins (mainly albumin), pulls in and <b class="tp" data-tip="πi = oncotic pressure of the interstitium&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#8E1D4A">π<sub>i</sub></b> pulls out.</p>
+  <figure class="w">
+    <iframe src="../w/05-anim.html?f=starling" title="Starling: move the forces" loading="lazy" class="ph"></iframe>
+    <figcaption>Try the cases (left and right heart failure, pulmonary hypertension, low albumin, dehydration…) or move the forces: watch where pressure rises in the two circulations and whether the old man swells or dries out. <a href="../../w/05-anim.html?f=starling">Open full screen</a></figcaption>
+  </figure>
+  <h3>The six variables (and the result)</h3>
+  <div class="tscroll tw"><table>
+    <thead><tr><th>Symbol</th><th>What it is</th><th>Effect on flow</th><th>Unit</th><th>Dimensions</th></tr></thead>
+    <tbody>
+    <tr><td>J<sub>v</sub></td><td>net flow across the wall (the result)</td><td>positive = out, negative = back in</td><td>mL·min⁻¹</td><td>[L³ T⁻¹]</td></tr>
+    <tr><td>P<sub>c</sub></td><td>capillary hydrostatic pressure</td><td>pushes fluid out</td><td>mmHg</td><td>[M L⁻¹ T⁻²]</td></tr>
+    <tr><td>P<sub>i</sub></td><td>interstitial hydrostatic pressure</td><td>opposes P<sub>c</sub></td><td>mmHg</td><td>[M L⁻¹ T⁻²]</td></tr>
+    <tr><td>π<sub>c</sub></td><td>plasma oncotic pressure (mainly albumin)</td><td>pulls fluid in</td><td>mmHg</td><td>[M L⁻¹ T⁻²]</td></tr>
+    <tr><td>π<sub>i</sub></td><td>interstitial oncotic pressure</td><td>pulls fluid out</td><td>mmHg</td><td>[M L⁻¹ T⁻²]</td></tr>
+    <tr><td>K<sub>f</sub></td><td>filtration coefficient</td><td>how much fluid crosses per mmHg of driving force</td><td>mL·min⁻¹·mmHg⁻¹</td><td>[M⁻¹ L⁴ T]</td></tr>
+    <tr><td>σ</td><td>protein reflection coefficient</td><td>weights the oncotic difference, from 0 to 1</td><td>none (pure number)</td><td>[1]</td></tr>
+    </tbody></table></div>
+  <p class="caveat">[M] mass, [L] length, [T] time. Pressure = force / area = [M L T⁻²] / [L²].
+  Check: K<sub>f</sub> × pressure = [M⁻¹ L⁴ T] × [M L⁻¹ T⁻²] = [L³ T⁻¹] = J<sub>v</sub> ✓.
+  L<sub>p</sub> = K<sub>f</sub> / area = [M⁻¹ L² T].</p>
+  <p>The first four are the <b>forces</b>: together they give the net driving force, in mmHg. σ is not a force: it
+  multiplies only the oncotic difference and says how much of it really counts for that wall. K<sub>f</sub> is the
+  constant of proportionality that turns force into flow: J<sub>v</sub> = K<sub>f</sub> × net driving force, in mL/min. A high
+  K<sub>f</sub> means a capillary very permeable to water (glomerulus); a low K<sub>f</sub>, a poorly permeable one (brain).</p>
+  <p>K<sub>f</sub> is the product of two factors: the capillary <b>surface area</b> available (cm²) and the <b>hydraulic
+  conductance</b> of the wall (L<sub>p</sub>, how much fluid crosses each cm² of wall per mmHg: mL·min⁻¹·mmHg⁻¹·cm⁻²).
+  So K<sub>f</sub> = surface area × L<sub>p</sub>. The mmHg is a pressure: 1 mmHg ≈ 133.3 Pa (Pa = N/m²).</p>
+  <p>In the figure of the <a href="../../clinical-cases/#fluid">old man with swollen ankles</a> the numbers are the <b>net driving force</b> in mmHg, not the flow: to get J<sub>v</sub> you would
+  multiply them by that bed's K<sub>f</sub>, which the model does not compute.</p>
+  <h3>The reflection coefficient</h3>
+  <p><b class="tp" data-tip="σ = reflection coefficient for proteins&#10;dimensionless: from 0 (all cross) to 1 (none cross)" style="color:#55697A">σ</b> is a correction factor, from 0 to 1. The oncotic difference matters because the wall holds proteins back and lets water and small solutes through (<b>ultrafiltration</b>). But many capillaries leak a little albumin, with two consequences:</p>
+  <ul>
+    <li><b class="tp" data-tip="πi = oncotic pressure of the interstitium&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#8E1D4A">π<sub>i</sub></b> is higher than it would be with a perfect wall;</li>
+    <li>not all the plasma protein is effective in holding water, so the effective <b class="tp" data-tip="πc = oncotic (colloid osmotic) pressure of plasma&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#6A3A96">π<sub>c</sub></b> is lower than the measured one.</li>
+  </ul>
+  <p>Both effects reduce the weight of the oncotic difference, and <b class="tp" data-tip="σ = reflection coefficient for proteins&#10;dimensionless: from 0 (all cross) to 1 (none cross)" style="color:#55697A">σ</b> corrects for it:</p>
+  <ul>
+    <li><b>glomerular capillaries:</b> <b class="tp" data-tip="σ = reflection coefficient for proteins&#10;dimensionless: from 0 (all cross) to 1 (none cross)" style="color:#55697A">σ</b> close to 1, because normally no protein crosses into the filtrate;</li>
+    <li><b>hepatic sinusoids:</b> low <b class="tp" data-tip="σ = reflection coefficient for proteins&#10;dimensionless: from 0 (all cross) to 1 (none cross)" style="color:#55697A">σ</b>, because they are very permeable to proteins. This is useful: albumin is made by hepatocytes and so enters the blood easily.</li>
+  </ul>
+  <h3>Approximate values along the capillary</h3>
+  <div class="tscroll"><table>
+    <thead><tr><th>Point of the capillary</th><th><b class="tp" data-tip="Pc = hydrostatic pressure in the capillary&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#B03A3A">P<sub>c</sub></b></th><th><b class="tp" data-tip="Pi = hydrostatic pressure in the interstitium&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#C2571A">P<sub>i</sub></b></th><th><b class="tp" data-tip="σ = reflection coefficient for proteins&#10;dimensionless: from 0 (all cross) to 1 (none cross)" style="color:#55697A">σ</b><b class="tp" data-tip="πc = oncotic (colloid osmotic) pressure of plasma&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#6A3A96">π<sub>c</sub></b></th><th><b class="tp" data-tip="σ = reflection coefficient for proteins&#10;dimensionless: from 0 (all cross) to 1 (none cross)" style="color:#55697A">σ</b><b class="tp" data-tip="πi = oncotic pressure of the interstitium&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#8E1D4A">π<sub>i</sub></b></th><th>Net driving force</th></tr></thead>
+    <tbody>
+    <tr><td>arteriolar end</td><td>+35</td><td>−2</td><td>+25</td><td>+0.1</td><td>+12</td></tr>
+    <tr><td>venular end</td><td>+15</td><td>−2</td><td>+25</td><td>+3</td><td>−5</td></tr>
+    </tbody></table></div>
+  <p class="caveat">All in mmHg (1 mmHg ≈ 133.3 Pa; Pa = N/m²), dimensions [M L⁻¹ T⁻²].</p>
+  <ol>
+    <li><b>Arteriolar end.</b> (<b class="tp" data-tip="Pc = hydrostatic pressure in the capillary&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#B03A3A">35</b> − (<b class="tp" data-tip="Pi = hydrostatic pressure in the interstitium&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#C2571A">−2</b>)) − (<b class="tp" data-tip="πc = oncotic (colloid osmotic) pressure of plasma&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#6A3A96">25</b> − <b class="tp" data-tip="πi = oncotic pressure of the interstitium&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#8E1D4A">0.1</b>) = 37 − 24.9 ≈ <b>+12 mmHg</b>: fluid leaves.</li>
+    <li><b>Venular end.</b> (<b class="tp" data-tip="Pc = hydrostatic pressure in the capillary&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#B03A3A">15</b> − (<b class="tp" data-tip="Pi = hydrostatic pressure in the interstitium&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#C2571A">−2</b>)) − (<b class="tp" data-tip="πc = oncotic (colloid osmotic) pressure of plasma&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#6A3A96">25</b> − <b class="tp" data-tip="πi = oncotic pressure of the interstitium&#10;[M L⁻¹ T⁻²] · Pa (Pa = N/m²); clinically mmHg (1 mmHg ≈ 133 Pa)" style="color:#8E1D4A">3</b>) = 17 − 22 = <b>−5 mmHg</b>: in the classic model, fluid returns.</li>
+    <li><b>Mean along the capillary.</b> If the force falls linearly, the mean is (12 − 5) / 2 = <b>+3.5 mmHg</b>: slightly more fluid leaves than returns, and the lymphatics drain the excess.</li>
+  </ol>
+  <p>Oedema appears when the net force stays positive at the venular end too and the filtrate exceeds what the lymphatics can drain.</p>
+  <h3>Clinical usefulness</h3>
+  <p>The equation is very useful for understanding what happens at the capillary, much less for calculations on a patient: the six variables cannot all be measured together at the bedside.</p>
+  <p class="caveat">Indicative values, for teaching. We now know that in many tissues venous reabsorption is modest and that
+  the endothelial glycocalyx shapes the oncotic forces: the logic of the equation stays the same.</p>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ol class="refs">
+    <li>Starling EH. On the absorption of fluids from the connective tissue spaces. <i>J Physiol</i> 1896;19:312–26.
+    <a href="https://doi.org/10.1113/jphysiol.1896.sp000596">doi:10.1113/jphysiol.1896.sp000596</a></li>
+    <li>Levick JR, Michel CC. Microvascular fluid exchange and the revised Starling principle. <i>Cardiovasc Res</i> 2010;87:198–210.
+    <a href="https://doi.org/10.1093/cvr/cvq062">doi:10.1093/cvr/cvq062</a></li>
+    <li>Boron WF, Boulpaep EL. <i>Medical Physiology</i>. 3rd ed. Philadelphia: Elsevier; 2017.</li>
+    <li>Starling equation. <i>chemeurope.com Encyclopedia</i> (text derived from Wikipedia, GNU FDL licence): layout of the introduction, orders of magnitude and approximate values along the capillary. <a href="https://www.chemeurope.com/en/encyclopedia/Starling_equation.html">chemeurope.com/en/encyclopedia/Starling_equation.html</a></li>
+    <li>Klabunde RE. Factors Regulating Arterial Blood Pressure. <i>Cardiovascular Physiology Concepts</i> (rev. 7 December 2022): diagram of the determinants of mean arterial pressure, redrawn and simplified in the Starling animation. <a href="https://cvphysiology.com/blood-pressure/bp022">cvphysiology.com/blood-pressure/bp022</a></li>
+    <li>Woodcock TE, Michel CC. Advances in the Starling principle and microvascular fluid exchange; consequences and implications for fluid therapy. <i>Front Vet Sci</i> 2021;8:623671.
+    <a href="https://doi.org/10.3389/fvets.2021.623671">doi:10.3389/fvets.2021.623671</a></li>
+    <li>King's College London, Gordon Museum of Pathology. The scientific study of disease: specimens in the Gordon Museum (Bright, Addison and Hodgkin, "the three great men of Guy's"; Bright's works of 1827–1836). <a href="https://www.kcl.ac.uk/lsm/centre-for-education/museums/gordon-museum/the-collection">kcl.ac.uk</a></li>
+    <li>Samuel Wilks. <i>Life in the Fast Lane (LITFL)</i> (birth and death dates of the three). <a href="https://litfl.com/samuel-wilks/">litfl.com/samuel-wilks</a></li>
+    <li>Royal College of Physicians. Ernest Henry Starling. <i>Inspiring Physicians</i> (Munk's Roll), vol. IV, p. 397.
+    <a href="https://history.rcplondon.ac.uk/inspiring-physicians/ernest-henry-starling">history.rcplondon.ac.uk/inspiring-physicians/ernest-henry-starling</a></li>
+    <li>Book review: Henriksen JH, <i>Ernest Henry Starling (1866–1927)</i>. <i>Lymphology</i> 2000;33:138–40.</li>
+    <li>Lymph and Lymph Formation. <i>Encyclopædia Britannica</i>, 11th ed. 1911.
+    <a href="https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Lymph_and_Lymph_Formation">en.wikisource.org: Lymph and Lymph Formation</a></li>
+    <li>Starling EH. The influence of mechanical factors on lymph production. <i>J Physiol</i> 1894;16(3–4).
+    <a href="https://wellcomecollection.org/works/yxqhwem3">wellcomecollection.org/works/yxqhwem3</a></li>
+    <li>Starling EH. On the mode of action of lymphagogues. <i>J Physiol</i> 1894;17(1):31–47.
+    <a href="https://wellcomecollection.org/works/xpqveqzw">wellcomecollection.org/works/xpqveqzw</a></li>
+    <li>Ernest Henry Starling. <i>Encyclopædia Britannica</i> (online).
+    <a href="https://www.britannica.com/biography/Ernest-Henry-Starling">britannica.com/biography/Ernest-Henry-Starling</a></li>
+    <li>Feldberg W, O'Connor WJ. The liberation of histamine from the perfused lung by peptone. <i>J Physiol</i> 1937;90:288–95.
+    <a href="https://doi.org/10.1113/jphysiol.1937.sp003513">doi:10.1113/jphysiol.1937.sp003513</a></li>
+    <li>Heidenhain, Rudolf Peter Heinrich. <i>Complete Dictionary of Scientific Biography</i>.
+    <a href="https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/heidenhain-rudolf-peter-heinrich">encyclopedia.com: Heidenhain, Rudolf Peter Heinrich</a></li>
+    <li>Rudolf Peter Heinrich Heidenhain. <i>Whonamedit?</i>
+    <a href="https://www.whonamedit.com/doctor.cfm/2267.html">whonamedit.com/doctor.cfm/2267.html</a></li>
+    <li>Hall JE, Hall ME. <i>Guyton and Hall Textbook of Medical Physiology</i>. 14th ed. Philadelphia: Elsevier; 2021.</li>
+  </ol>
+  <p class="caveat">Indicative values, rounded for teaching.</p>
+</section>
+
+<footer>
+  <p>Jonathan Salerno · Florence · <a href="/">jonathansalerno.org</a></p>
+  <p class="lic">© 2026 Jonathan Salerno. Text and interactive figures are licensed under
+  <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">Creative Commons
+  Attribution–NonCommercial 4.0 International (CC BY-NC 4.0)</a>: you may share and adapt them
+  with attribution, not for commercial purposes. Data and third-party works remain their authors'
+  (see Sources).</p>
+</footer>
+
+</div>
+<script>
+/* Each figure is a page of its own in an iframe from this site, so the frame
+   can be sized to its content and kept in step as the figure changes. */
+(function(){
+  var frames = document.querySelectorAll('figure.w iframe');
+  Array.prototype.forEach.call(frames, function(f){
+    function fit(){
+      try{
+        var d = f.contentDocument;
+        if (d && d.documentElement) f.style.height = Math.ceil(d.documentElement.offsetHeight) + 2 + 'px';
+      }catch(e){}
+    }
+    f.addEventListener('load', function(){
+      fit();
+      try{
+        if ('ResizeObserver' in window) new ResizeObserver(fit).observe(f.contentDocument.body);
+      }catch(e){}
+    });
+  });
+})();
+</script>
+<script>document.querySelectorAll('details.more').forEach(function(d){d.addEventListener('toggle',function(){[60,500,1500].forEach(function(ms){setTimeout(function(){d.querySelectorAll('iframe').forEach(function(f){try{var h=f.contentDocument.documentElement.offsetHeight;if(h>50)f.style.height=Math.ceil(h)+2+'px';}catch(e){}});},ms);});});});</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('details.lang[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});</script>
+<script>
+/* In-page links: the interactive figures load lazily and grow while they load,
+   pushing the target down after the jump. Jump instantly, then keep the target
+   in place for a few seconds while the layout settles, unless the reader scrolls. */
+(function(){
+  var stop=true;
+  function pin(id){
+    var t=document.getElementById(id); if(!t) return;
+    stop=false; var t0=performance.now();
+    t.scrollIntoView({behavior:'instant',block:'start'});
+    (function step(){
+      if(stop) return;
+      var top=t.getBoundingClientRect().top, want=parseFloat(getComputedStyle(t).scrollMarginTop)||0;
+      if(Math.abs(top-want)>3) t.scrollIntoView({behavior:'instant',block:'start'});
+      if(performance.now()-t0<4000) requestAnimationFrame(step); else stop=true;
+    })();
+  }
+  ['wheel','touchstart','keydown'].forEach(function(ev){addEventListener(ev,function(){stop=true},{passive:true})});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a[href^="#"]'); if(!a) return;
+    var id=decodeURIComponent(a.getAttribute('href').slice(1)); if(!id||!document.getElementById(id)) return;
+    e.preventDefault();
+    var d=a.closest('details'); if(d) d.removeAttribute('open');
+    history.pushState(null,'','#'+id); pin(id);
+  });
+  if(location.hash) addEventListener('load',function(){pin(decodeURIComponent(location.hash.slice(1)))});
+})();
+</script>
+<dialog class="cf" id="cf" aria-labelledby="cf-t">
+<form id="cf-f" novalidate>
+  <h2 id="cf-t">Report mistakes or send me your ideas</h2>
+  <p class="cf-sub">I will reply to the address you write below.</p>
+  <label for="cf-n">Name <span>(optional)</span></label><input id="cf-n" name="name" maxlength="100" autocomplete="name">
+  <label for="cf-e">Your email</label><input id="cf-e" name="email" type="email" maxlength="200" autocomplete="email" required>
+  <label for="cf-m">Message</label><textarea id="cf-m" name="message" maxlength="5000" required></textarea>
+  <div class="cf-hp" aria-hidden="true"><label for="cf-w">Website</label><input id="cf-w" name="website" tabindex="-1" autocomplete="off"></div>
+  <p class="cf-priv">I use your name and email only to reply to you: the message lands in my inbox and is not stored anywhere else.</p>
+  <p class="cf-msg" id="cf-s" role="status" aria-live="polite"></p>
+  <div class="cf-row"><button type="button" id="cf-x">Cancel</button><button type="submit" class="cf-send" id="cf-b">Send</button></div>
+</form>
+</dialog>
+<script>(function(){
+var T={"cancel": "Cancel", "send": "Send", "sending": "Sending…", "ok": "Thank you! Your message arrived. I will reply as soon as I can.", "err": "I could not send it. Try again, or write to me at", "errmail": "Check the email address.", "errmsg": "Please write a slightly longer message.", "close": "Close"},d=document.getElementById('cf'),f=document.getElementById('cf-f'),s=document.getElementById('cf-s'),b=document.getElementById('cf-b'),x=document.getElementById('cf-x'),t0=0;
+if(!d||typeof d.showModal!=='function')return; // old browsers keep the plain mailto link
+document.querySelectorAll('a[data-contact]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();
+ var m=a.closest('details');if(m)m.removeAttribute('open');
+ if(d.dataset.done){f.reset();s.textContent='';s.className='cf-msg';b.hidden=false;b.disabled=false;x.textContent=T.cancel;delete d.dataset.done;}
+ t0=Date.now();d.showModal();document.getElementById('cf-e').focus();});});
+x.addEventListener('click',function(){d.close();});
+f.addEventListener('submit',function(e){e.preventDefault();
+ var em=f.email.value.trim(),ms=f.message.value.trim();
+ if(!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(em)){s.className='cf-msg no';s.textContent=T.errmail;f.email.focus();return;}
+ if(ms.length<5){s.className='cf-msg no';s.textContent=T.errmsg;f.message.focus();return;}
+ b.disabled=true;b.textContent=T.sending;s.className='cf-msg';s.textContent='';
+ fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.name.value,email:em,message:ms,website:f.website.value,elapsed:Date.now()-t0,page:location.pathname})})
+ .then(function(r){return r.json().catch(function(){return{ok:false}}).then(function(j){if(!r.ok||!j.ok)throw j;return j;})})
+ .then(function(){s.className='cf-msg ok';s.textContent=T.ok;b.hidden=true;x.textContent=T.close;d.dataset.done='1';})
+ .catch(function(j){s.className='cf-msg no';s.innerHTML='';
+   if(j&&j.error==='email'){s.textContent=T.errmail;}else if(j&&j.error==='message'){s.textContent=T.errmsg;}
+   else{s.appendChild(document.createTextNode(T.err+' '));var a=document.createElement('a');a.href='mailto:info@eraofprevention.com';a.textContent='info@eraofprevention.com';s.appendChild(a);s.appendChild(document.createTextNode('.'));}
+   b.disabled=false;b.textContent=T.send;});});
+})();</script>
+<dialog class="fx" id="fx" aria-labelledby="fxt"><div class="fxbar"><b id="fxt"></b><button type="button" class="fxz" id="fxm" aria-label="Zoom out">−</button><span id="fxzv"></span><button type="button" class="fxz" id="fxp" aria-label="Zoom in">+</button><button type="button" id="fxc">✕ Close</button></div><p class="fxhint">Zoom with + and −, move with one finger. Sideways it is larger.</p><div class="fxw" id="fxw"><div class="fxs" id="fxs"><iframe id="fxf" title=""></iframe></div></div></dialog>
+<script>
+/* Phones: replace each wide interactive figure (not .ph) with a card; the figure opens full screen in a dialog,
+   so the page stays short and nothing scrolls sideways. The hidden frames never load. */
+(function(){
+  var T={"open": "Open the experiment"},d=document.getElementById('fx'),fr=document.getElementById('fxf');
+  if(!d||typeof d.showModal!=='function')return;
+  document.querySelectorAll('figure.w iframe:not(.ph)').forEach(function(f){
+    var b=document.createElement('button');b.type='button';b.className='fcard';
+    b.innerHTML='<span class="fi" aria-hidden="true">▶</span><span><span class="ft"></span><span class="fo"></span></span>';
+    b.querySelector('.ft').textContent=f.title;b.querySelector('.fo').textContent=T.open+' →';
+    b.addEventListener('click',function(){document.getElementById('fxt').textContent=f.title;fr.title=f.title;FIT=true;fr.src=f.getAttribute('src');d.showModal();lay();w.scrollTop=0;w.scrollLeft=0;});
+    f.parentNode.insertBefore(b,f);
+  });
+  document.getElementById('fxc').addEventListener('click',function(){d.close();});
+  // zoom: the frame is laid out at least 720 px wide (the figure's wide layout) and scaled
+  var w=document.getElementById('fxw'),sz=document.getElementById('fxs'),Z=1,FIT=true,ro=null;
+  function base(){return Math.max(720,w.clientWidth)}
+  function fitZ(){return w.clientWidth/base()}
+  function lay(){var W=base(),H=w.clientHeight;if(FIT)Z=fitZ();
+    try{H=Math.max(H/Z,fr.contentDocument.documentElement.offsetHeight+2)}catch(e){}
+    fr.style.width=W+'px';fr.style.height=H+'px';fr.style.transform='scale('+Z+')';
+    sz.style.width=Math.ceil(W*Z)+'px';sz.style.height=Math.ceil(H*Z)+'px';
+    document.getElementById('fxzv').textContent=Math.round(Z*100)+'%';}
+  function zoom(k){var cx=(w.scrollLeft+w.clientWidth/2)/Z,cy=(w.scrollTop+w.clientHeight/2)/Z;
+    Z=Math.max(fitZ(),Math.min(2,Z*k));FIT=Z<=fitZ()+1e-3;lay();
+    w.scrollLeft=cx*Z-w.clientWidth/2;w.scrollTop=cy*Z-w.clientHeight/2;}
+  document.getElementById('fxp').addEventListener('click',function(){zoom(1.25)});
+  document.getElementById('fxm').addEventListener('click',function(){zoom(0.8)});
+  fr.addEventListener('load',function(){lay();try{if(ro)ro.disconnect();if('ResizeObserver' in window){ro=new ResizeObserver(lay);ro.observe(fr.contentDocument.body);}}catch(e){}});
+  addEventListener('resize',function(){if(d.open)lay();});
+  d.addEventListener('close',function(){fr.src='about:blank';FIT=true;if(ro)ro.disconnect();});
+})();
+</script>
+</body>
+</html>
