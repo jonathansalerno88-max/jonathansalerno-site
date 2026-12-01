@@ -300,6 +300,7 @@ dialog.fx #fxzv{font-size:.78rem; color:var(--mut); min-width:2.6rem; text-align
     <li><a href="#starling">The Starling equation</a></li>
     <li><a href="#fick">Fick's law: diffusion</a></li>
     <li><a href="#darcy">Darcy’s law</a></li>
+    <li><a href="#vanthoff">Van ’t Hoff’s law: osmotic pressure</a> <span style="color:var(--mut)">(dedicated page)</span></li>
   </ol>
   <p style="margin:.6rem 0 0;font-size:.9375rem"><a href="#sources">Sources</a></p>
 </nav>
@@ -325,7 +326,7 @@ dialog.fx #fxzv{font-size:.78rem; color:var(--mut); min-width:2.6rem; text-align
   <p>Water crosses both barriers freely, so the three compartments have the <b>same osmolality</b> (about 290 mOsm/kg). Their composition, however, differs: sodium outside the cells, potassium inside, proteins in plasma and in cells but almost absent from the interstitium. A few keys are enough to read this system:</p>
   <ul>
     <li><b>Starling</b> quantifies the movement of water between <b>plasma and interstitium</b>, across the capillary wall. This is <a href="#starling">section 1</a>.</li>
-    <li><b>Osmosis</b> governs the movement between <b>interstitium and cells</b>: no hydrostatic pressure matters there, and water simply follows the solutes that cannot cross the membrane.</li>
+    <li><b>Osmosis</b> governs the movement between <b>interstitium and cells</b>: no hydrostatic pressure matters there, and water simply follows the solutes that cannot cross the membrane. Van ’t Hoff’s law quantifies it: <a href="osmotic-pressure/">dedicated page</a>, with a simulator.</li>
     <li><b>Edelman</b> links the sodium concentration in plasma to the sodium, potassium and water content of the whole body: <span style="white-space:nowrap"><b style="color:#B03A3A">[Na⁺]</b> ≈ (<b style="color:#C2571A">Na<sub>e</sub></b> + <b style="color:#6A3A96">K<sub>e</sub></b>) / <b style="color:#1456A8">TBW</b></span>. Section coming.</li>
     <li><b>Gibbs-Donnan</b> completes Starling where proteins are abundant, that is, in plasma: their negative charges hold cations back, and the oncotic pressure comes out higher than that of the proteins alone. Section coming.</li>
   </ul>
@@ -589,6 +590,17 @@ dialog.fx #fxzv{font-size:.78rem; color:var(--mut); min-width:2.6rem; text-align
   <p>To try it: on the <a href="../portal-circulations/#kidney">portal circulations</a> page the kidney figure starts from Darcy and lets you move pressures and thicknesses. The mesangium and the vascular pole are drawn in the nephron figure of the <a href="../transporters/">transporters</a> page.</p>
   <p class="caveat">Indicative values, for teaching. The net pressure of 10 mmHg is the mean along the glomerular capillary.</p>
 </section>
+<section id="vanthoff">
+  <h2>4 · Van ’t Hoff’s law: osmotic pressure</h2>
+  <div style="border:1px solid var(--rule);border-left:5px solid #7F77DD;border-radius:8px;padding:.6rem 1rem .8rem;margin:1rem 0">
+  <p style="text-align:center;font-size:1.3rem;margin:.6rem 0"><b style="color:#7F77DD">π</b> = <b style="color:#D4537E">i</b> · <b style="color:#1D9E75">R</b> · <b style="color:#BA7517">T</b> · <b style="color:#378ADD">Δc</b></p>
+  <p>How much pressure is needed to stop the water that moves towards the more concentrated solution. It has a page of its own,
+  with a simulator (piston, column and osmometer, sodium reports) and the formulas needed to get to real plasma:
+  Bjerrum’s osmotic coefficient, Raoult’s cryoscopic law, Waugh’s formula, Lewis activity and the Davies equation.</p>
+  <p style="margin:.4rem 0 0"><a href="osmotic-pressure/"><b>Go to the page on osmotic pressure →</b></a></p>
+  </div>
+</section>
+
 <section id="sources">
   <h2>Sources</h2>
   <ol class="refs">
