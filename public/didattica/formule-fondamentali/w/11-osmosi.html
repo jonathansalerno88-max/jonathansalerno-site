@@ -27,7 +27,7 @@ div:has(> #ms){max-width:820px;margin:0 auto}
 .ctl .srow>div{grid-column:1/-1;grid-row:2}
 .ctl .srow>span:last-child{grid-column:2;grid-row:1;min-width:0!important}
 .tank .mcards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
-.ctl label{font-size:13.5px!important}
+.ctl label,.ck label{font-size:14px!important}
 @media (max-width:700px){.top{grid-template-columns:1fr}}
 /* Il pulsante del sale si fa notare */
 #sP{background:linear-gradient(135deg,#1D9E75,#378ADD);color:#fff;border:0;font-weight:600;padding:6px 14px;box-shadow:0 2px 8px rgba(29,158,117,.35)}
@@ -50,8 +50,6 @@ div:has(> #ms){max-width:820px;margin:0 auto}
 <button id="rs"><span aria-hidden="true">↺</span> Ricomincia</button><button id="fz" style="display:none"><span aria-hidden="true">❄</span> Raffredda il campione</button></div>
 <div class="srow" style="display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:14px;margin:0 0 8px"><span style="color:var(--text-secondary)">NaCl aggiunto al plasma (Δc)</span><div style="position:relative;padding:6px 0 16px"><input type="range" class="tk" id="sl" min="0" max="200" step="1" value="0" aria-label="NaCl aggiunto al plasma, in mmol/L; tratteggio verde: plasma umano normale" style="width:100%;margin:0;display:block;position:relative;z-index:1"><div aria-hidden="true" style="position:absolute;top:0;bottom:12px;left:calc(1.5px + (100% - 3px) * 0.7312);width:calc((100% - 3px) * 0.0484);border-left:2px dashed #1D9E75;border-right:2px dashed #1D9E75;background:rgba(29,158,117,0.12);pointer-events:none"></div><div aria-hidden="true" style="position:absolute;bottom:0;left:calc(1.5px + (100% - 3px) * 0.7554);transform:translateX(-50%);font-size:11px;font-weight:500;color:#1D9E75;white-space:nowrap;pointer-events:none">plasma umano</div></div><span id="so" style="font-weight:500;min-width:96px;text-align:right"></span></div>
 <div style="font-size:12px;color:var(--text-secondary);margin:-4px 0 8px"><span style="color:#1D9E75;font-weight:500">Tratteggio verde: sodio del plasma umano normale.</span> Nel referto è 136 – 145 mmol/L di plasma; il cursore conta per litro d’acqua: 136 / 0,93 = 146 e 145 / 0,93 = 156 mmol/L d’acqua.</div>
-<label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 8px"><input type="checkbox" id="lp"> Iperlipidemia: lipidi nel plasma (acqua 80% del volume invece di 93%)</label>
-<label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 8px"><input type="checkbox" id="al"> Intossicazione da alcoli (qui etanolo: come 2 L di birra al 5% in un adulto di 70 kg)</label>
 <label id="hgL" style="display:none;gap:8px;align-items:center;font-size:14px;margin:0 0 8px"><input type="checkbox" id="hg"> Mercurio al posto dell’acqua nel tubo</label>
 <div class="srow" style="display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:14px;margin:0 0 4px">
 <span style="color:var(--text-secondary)">Pesi sul pistone</span><div style="position:relative;padding:6px 0 16px"><input type="range" class="tk" id="w" min="0" max="9999" step="1" value="0" aria-label="Pesi sul pistone; tratteggio verde: pesi che pareggiano un plasma umano normale" style="width:100%;margin:0;display:block;position:relative;z-index:1"><div aria-hidden="true" style="position:absolute;top:0;bottom:12px;left:calc(1.5px + (100% - 3px) * 0.7147);width:calc((100% - 3px) * 0.0473);border-left:2px dashed #1D9E75;border-right:2px dashed #1D9E75;background:rgba(29,158,117,0.12);pointer-events:none"></div><div aria-hidden="true" style="position:absolute;bottom:0;left:calc(1.5px + (100% - 3px) * 0.7383);transform:translateX(-50%);font-size:11px;font-weight:500;color:#1D9E75;white-space:nowrap;pointer-events:none">plasma umano</div></div><span id="wo" style="font-weight:500;min-width:70px;text-align:right"></span></div>
@@ -121,6 +119,10 @@ div:has(> #ms){max-width:820px;margin:0 auto}
 <div style="background:var(--bg-neutral);border-radius:var(--radius);padding:12px"><div style="font-size:13px;color:var(--text-secondary)" id="l4">Peso / area</div><div style="font-size:24px;font-weight:500" id="m4"></div><div style="font-size:13px;color:var(--text-secondary)" id="m4b"></div></div>
 <div id="cI" style="display:none;background:var(--bg-neutral);border-radius:var(--radius);padding:12px"><div style="font-size:13px;color:var(--text-secondary)">Osmolalità dell’interstizio</div><div style="font-size:24px;font-weight:500">279,0 mOsm/kg</div><div style="font-size:13px;color:var(--text-secondary)">stessa misura: congela a −0,5184 °C<br><span style="color:#BA7517;font-weight:500">0,5184</span> / <span style="color:#1D9E75;font-weight:500">1,858</span> = <span style="color:#7F77DD;font-weight:500">0,2790 Osm/kg</span></div></div>
 <div id="cD" style="display:none;background:var(--bg-neutral);border-radius:var(--radius);padding:12px"><div style="font-size:13px;color:var(--text-secondary)">Differenza plasma − interstizio (φ · i · Δc)</div><div style="font-size:24px;font-weight:500;color:#378ADD" id="cDv"></div><div style="font-size:13px;color:var(--text-secondary)" id="cDb"></div></div>
+</div>
+<div class="ck" style="margin-top:12px">
+<label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 8px"><input type="checkbox" id="lp"> Iperlipidemia: lipidi nel plasma (acqua 80% del volume invece di 93%)</label>
+<label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 8px"><input type="checkbox" id="al"> Intossicazione da alcoli (qui etanolo: come 2 L di birra al 5% in un adulto di 70 kg)</label>
 </div>
 </div></div>
 <div id="cg" style="margin:12px 0 14px;font-size:14px"></div>
