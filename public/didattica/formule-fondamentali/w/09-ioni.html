@@ -18,6 +18,9 @@ svg{display:block;width:100%;height:auto;font-family:system-ui,-apple-system,Seg
 .bt[hidden]{display:none}
 #edb{display:flex;gap:16px;align-items:flex-start;background:#F1F4F7;border-radius:8px;padding:12px 14px;margin:10px 0 4px;font-size:14px;line-height:1.5}
 #edb[hidden]{display:none}
+#edb figure{margin:0;flex:none;width:132px}
+#edb img{display:block;width:132px;height:132px;border-radius:6px;object-fit:cover}
+#edb figcaption{font-size:10.5px;line-height:1.3;color:#5F6B78;margin-top:4px}
 #edb p{margin:4px 0}
 #edb .edt{font-weight:800;font-size:16px}
 #edb .edf{font-size:15px;margin-top:8px}
@@ -165,7 +168,7 @@ mk('text',{x:XB+WB*1.5,y:Y0-100+5,'font-size':15,'font-weight':700,fill:INK,'tex
 mk('text',{x:XB+WB/2,y:Y0+18,'font-size':12,fill:MU,'text-anchor':'middle'},T('tutto il Na⁺ e il K⁺','all the Na⁺ and K⁺'),gB);
 mk('text',{x:XB+WB*1.5,y:Y0+18,'font-size':12,fill:MU,'text-anchor':'middle'},T('tutta l’acqua','all the water'),gB);
 (function(){var cN='#B87A00',cK='#0E7C5A',cW='#1F6FB0',cR='#6A3A96',fe=function(v){return it?String(v).replace('.',','):String(v);},sp=function(c,s){return '<span style="color:'+c+';font-weight:700">'+s+'</span>';};
- document.getElementById('edb').innerHTML='<div>'
+ document.getElementById('edb').innerHTML='<figure><img src="edelman-blur.jpg" width="132" height="132" alt="'+T('Foto di Isidore Edelman oscurata in attesa di autorizzazione','Photo of Isidore Edelman blurred pending permission')+'"><figcaption>'+T('Isidore Edelman. Foto oscurata: richiesta di pubblicazione in corso al titolare dei diritti d’autore (UCSF Archives).','Isidore Edelman. Photo blurred: publication request in progress with the copyright holder (UCSF Archives).')+'</figcaption></figure><div>'
   +'<div class="edt">'+T('Equazione di Edelman','The Edelman equation')+'<sup>1</sup></div>'
   +'<p>'+T('Nel 1958 Isidore Edelman studiò 98 pazienti con gravi malattie di cuore, fegato, reni, polmoni e intestino. Molti avevano il sodio del sangue bassissimo (iponatriemia) e insieme il corpo gonfio di liquidi e di sodio (edema): poco sodio nel sangue, troppo nel corpo. Misurando con gli isotopi il sodio e il potassio scambiabili e l’acqua totale, mostrò che la concentrazione nel plasma dipende dal rapporto fra tutto il Na⁺ + K⁺ scambiabile e tutta l’acqua.','In 1958 Isidore Edelman studied 98 patients with severe diseases of the heart, liver, kidneys, lungs and gut. Many had very low blood sodium (hyponatraemia) and at the same time a body swollen with fluid and sodium (oedema): too little sodium in the blood, too much in the body. Measuring exchangeable sodium and potassium and total water with isotopes, he showed that the plasma concentration depends on the ratio between all the exchangeable Na⁺ + K⁺ and all the water.')+'</p>'
   +'<p class="edf"><span class="unk" style="color:'+cR+';font-weight:700">[Na⁺]<sub>pw</sub></span> ≈ ('+sp(cN,'Naₑ')+' + '+sp(cK,'Kₑ')+') / '+sp(cW,'TBW')+' = ('+sp(cN,R0(NaT))+' + '+sp(cK,R0(KT))+') / '+sp(cW,WT)+' ≈ '+sp(cR,R0(TOT/WT))+' mmol/L</p>'
