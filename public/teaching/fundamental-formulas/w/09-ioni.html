@@ -46,6 +46,7 @@ ul.lgl li{margin:1px 0}
 #edb .edsl{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;align-items:center;font-size:13px;margin:0 0 6px}#edb .edsl label{display:flex;align-items:center;gap:6px;font-weight:700}#edb .edsl input{width:150px}#edb #edr{accent-color:#8A5A2B}#edb #edw{accent-color:#1F6FB0}#edb .edslh{flex-basis:100%;text-align:center;font-size:11.5px;color:#5F6B78}
 #edb .edfg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}@media (max-width:600px){#edb .edfg{grid-template-columns:1fr}}#edb .edfc{background:#F7F9FB;border:1px solid #DCE3EA;border-radius:8px;padding:8px 12px;font-size:13px}#edb .edfc .edft{font-weight:800;font-size:13.5px;color:#2C3A47;margin-bottom:2px}#edb .edfc .edf3{margin:4px 0}#edb .edfc ul{margin:2px 0 4px;padding-left:18px}#edb .edfc li{margin:2px 0}#edb .edfc .edfn{margin:6px 0 0}#edb .edfc .edfx{font-size:11.5px;color:#5F6B78;margin:4px 0 0}
 #edb .edhook{display:flex;gap:10px;align-items:flex-start;background:#FFF7EC;border:1px solid #F3D9B8;border-left:4px solid #D85A30;border-radius:6px;padding:8px 12px;margin:8px 0;font-size:13.5px}#edb .edhook .hk{font-size:24px;line-height:1}
+#edb .ednote{background:#FFF7EC;border:1px solid #F3D9B8;border-left:3px solid #D85A30;border-radius:5px;padding:4px 8px;margin:4px 0 2px;font-size:12.5px}
 #edb .edth{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:-4px 0 6px}#edb .edth button{font:inherit;font-size:12.5px;font-weight:700;padding:6px 10px;border:1.5px solid #C9D2DB;border-radius:8px;background:#FFFFFF;color:#2C3A47;cursor:pointer}#edb .edth button.on{border-color:#D85A30;background:#FFF3EC;color:#B4421A}
 #edb .edfl{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:2px 0 6px}#edb .edfl label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;cursor:pointer;padding:5px 10px;border:1.5px solid #C9D2DB;border-radius:8px;background:#FFF}#edb .edfl input{accent-color:#D85A30;width:16px;height:16px}
 #edb .edfw{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:0 0 6px}#edb .edfw[hidden]{display:none}#edb .edfw input{width:200px;accent-color:#00838F}#edb .edrd .pk{color:#5F6B78;font-size:12.5px}
@@ -641,11 +642,11 @@ window.edGo=go;window.edRI=rI;
  var rd=col.querySelector('#edrd');col.insertBefore(d,rd);
  var L=function(a){return '<ul class="edo2">'+a.map(function(q){return '<li>'+q+'</li>';}).join('')+'</ul>';};
  var bStd='<div class="edrx" style="border-left-color:#1F7A3E;background:#EEF8F1"><b>'+T('Terapia correttiva: paziente standard','Corrective therapy: standard patient')+'</b>'+L(it?[
-  '<b>Paziente.</b> (Naₑ + Kₑ) / TBW = 140, natremia 120,7 mmol/L nel siero; TBW 42 L.',
+  '<b>Paziente.</b> (Naₑ + Kₑ) / TBW = 140, natremia 120,7 mmol/L nel siero; TBW 42 L.<div class="ednote"><span aria-hidden="true">🧐</span> <b>Nota:</b> per il sodio puoi usare indifferentemente mEq/L o mmol/L. Ricorda che Eq = mol × valenza |z|: per Na⁺ la valenza è 1, quindi 1 mEq = 1 mmol.</div>',
   '<b>Obiettivo.</b> +8 mmol/L nel siero in 24 ore, sotto il limite di +10.',
   '<b>Adrogué–Madias.</b> Con NaCl 3% (Na⁺ 513 mmol/L): ΔP<sub>Na</sub> = (513 − 120,7) / (42 + 1) ≈ 9,1 mmol/L per litro, quindi servono circa 0,88 L in 24 ore.',
   '<b>Sulla retta.</b> Entrano circa 451 mmol di Na⁺ e 0,88 L d’acqua: (Naₑ + Kₑ) / TBW sale da 140 a circa 147,6 e il punto scorre lungo la retta fino a circa 128,6 nel siero, cioè circa +8.']:[
-  '<b>Patient.</b> (Naₑ + Kₑ) / TBW = 140, natraemia 120.7 mmol/L in serum; TBW 42 L.',
+  '<b>Patient.</b> (Naₑ + Kₑ) / TBW = 140, natraemia 120.7 mmol/L in serum; TBW 42 L.<div class="ednote"><span aria-hidden="true">🧐</span> <b>Note:</b> for sodium you can use mEq/L or mmol/L interchangeably. Remember that Eq = mol × valence |z|: for Na⁺ the valence is 1, so 1 mEq = 1 mmol.</div>',
   '<b>Target.</b> +8 mmol/L in serum in 24 hours, below the +10 limit.',
   '<b>Adrogué–Madias.</b> With 3% NaCl (Na⁺ 513 mmol/L): ΔP<sub>Na</sub> = (513 − 120.7) / (42 + 1) ≈ 9.1 mmol/L per litre, so about 0.88 L in 24 hours are needed.',
   '<b>On the line.</b> About 451 mmol of Na⁺ and 0.88 L of water go in: (Naₑ + Kₑ) / TBW rises from 140 to about 147.6 and the point slides along the line to about 128.6 in serum, that is about +8.'])+'</div>';
