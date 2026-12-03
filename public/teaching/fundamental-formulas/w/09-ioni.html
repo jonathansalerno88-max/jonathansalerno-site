@@ -21,6 +21,7 @@ svg{display:block;width:100%;height:auto;font-family:system-ui,-apple-system,Seg
 ul.lgl{margin:3px 0 2px;padding-left:18px}
 ul.lgl li{margin:1px 0}
 #edb .edp{display:block;margin:0;width:184px}
+#edb .edmini{display:block;width:184px;height:auto;cursor:pointer}#edb .edmc{font-size:10.5px;color:#5F6B78;text-align:center;margin:-2px 0 12px;cursor:pointer}
 #edb .edp img{display:block;width:184px;height:184px;border-radius:8px;object-fit:cover}
 #edb .edp figcaption{font-size:10.5px;line-height:1.3;color:#5F6B78;margin-top:5px}
 #edb .edp2{margin-top:14px}
@@ -547,6 +548,36 @@ txt();setD();
  cur.k=1;f1.addEventListener('change',go);f2.addEventListener('change',go);f3.addEventListener('change',go);fr.addEventListener('input',function(){go(true);});rn.innerHTML=lg;draw(M0,B0,1);})();
 
 ;(function(){var q=document.querySelector('#edb2 .edq'),a=document.getElementById('edr83');if(q&&a)a.parentNode.insertBefore(q,a.nextSibling);})();
+;(function(){var host=document.querySelector('#edb > div');if(!host)return;var it=document.documentElement.lang==='it',T=function(a,b){return it?a:b;},NS='http://www.w3.org/2000/svg';
+ var sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 240 300');sv.setAttribute('class','edmini');sv.setAttribute('role','img');sv.setAttribute('aria-label',T('Animazione: Na⁺, K⁺ e acqua di plasma, interstizio e cellula si raccolgono in tutto il corpo','Animation: Na⁺, K⁺ and water of plasma, interstitium and cell gather into the whole body'));host.insertBefore(sv,host.firstChild);
+ var cap=document.createElement('div');cap.className='edmc';cap.textContent=T('Tocca per rivedere','Tap to replay');host.insertBefore(cap,sv.nextSibling);
+ var el=function(t,a,tx,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;(p||sv).appendChild(e);return e;};
+ var Y0=250,hB=200/6646,wB=200/42,XB=52,WB=50,cNa='#F2B62E',cK='#57C7A3',INK='#16222E',MU='#55697A',cW='#1F6FB0';
+ var C=[{n:T('plasma','plasma'),L:3,na:153,k:4,x:12},{n:T('interstizio','interstitium'),L:11,na:145,k:4,x:88},{n:T('cellula','cell'),L:28,na:12,k:150,x:164}],w=21;
+ var P=[],yK=Y0,yN=Y0-4256*hB,yW=Y0;
+ C.forEach(function(c){var k=c.k*c.L*hB,n=c.na*c.L*hB,wv=c.L*wB;
+  P.push({f:cK,A:{x:c.x,y:Y0-k,w:w,h:k},B:{x:XB,y:yK-k,w:WB,h:k}});yK-=k;
+  P.push({f:cNa,A:{x:c.x,y:Y0-k-n,w:w,h:n},B:{x:XB,y:yN-n,w:WB,h:n}});yN-=n;
+  P.push({f:'#D6EEFB',s:1,A:{x:c.x+w,y:Y0-wv,w:w,h:wv},B:{x:XB+WB,y:yW-wv,w:WB,h:wv}});yW-=wv;});
+ var g0=el('g',{}),gL=el('g',{}),gE=el('g',{opacity:0});
+ C.forEach(function(c){el('text',{x:c.x+w,y:Y0+15,'font-size':11,fill:MU,'text-anchor':'middle'},c.n,gL);el('text',{x:c.x+w,y:Y0+28,'font-size':10,fill:MU,'text-anchor':'middle'},c.L+' L',gL);});
+ P.forEach(function(p){p.e=el('rect',{fill:p.f,stroke:p.s?'#5AA9DA':'#FFFFFF','stroke-width':p.s?1.2:1,'stroke-dasharray':p.s?'4 3':'none'},null,g0);});
+ el('path',{d:'M'+X0()+' '+Y0+' H226',stroke:'#2C3A47','stroke-width':1});function X0(){return 8;}
+ var SB=function(x,y,b,s,t,v){var e=el('text',{x:x,y:y,'font-size':13,'font-weight':700,fill:INK,'text-anchor':'middle'},null,gE);el('tspan',{},b,e);el('tspan',{'font-size':9.5,dy:3.5},s,e);if(v)el('text',{x:x,y:y+16,'font-size':13,'font-weight':700,fill:INK,'text-anchor':'middle'},v,gE);};
+ var yNaM=(Y0-4256*hB+yN)/2,yKM=Y0-4256*hB/2;SB(XB+WB/2,yNaM-3,'Na','e','', '2390');SB(XB+WB/2,yKM-3,'K','e','','4256');
+ var e=el('text',{x:XB+WB*1.5,y:Y0-100-3,'font-size':13,'font-weight':700,fill:INK,'text-anchor':'middle'},'TBW',gE);el('text',{x:XB+WB*1.5,y:Y0-100+14,'font-size':13,'font-weight':700,fill:INK,'text-anchor':'middle'},'42 L',gE);
+ el('path',{d:'M'+(XB-6)+' '+(Y0-200)+' H'+(XB+2*WB+16),stroke:INK,'stroke-dasharray':'5 4',fill:'none'},null,gE);
+ el('path',{d:'M'+(XB-8)+' '+Y0+' V'+(Y0-206),stroke:INK,'stroke-width':1},null,gE);el('text',{x:XB-11,y:Y0-197,'font-size':11,'font-weight':800,fill:INK,'text-anchor':'end'},'6646',gE);el('text',{x:XB-11,y:Y0+4,'font-size':11,fill:INK,'text-anchor':'end'},'0',gE);el('text',{x:XB-8,y:Y0-212,'font-size':11,'font-weight':700,fill:INK,'text-anchor':'middle'},'mmol',gE);
+ var XR=XB+2*WB+12;el('path',{d:'M'+XR+' '+Y0+' V'+(Y0-206),stroke:cW,'stroke-width':1},null,gE);el('text',{x:XR+4,y:Y0-197,'font-size':11,'font-weight':800,fill:cW},'42',gE);el('text',{x:XR+4,y:Y0+4,'font-size':11,fill:cW},'0',gE);el('text',{x:XR,y:Y0-212,'font-size':11,'font-weight':700,fill:cW,'text-anchor':'middle'},'L',gE);
+ el('text',{x:XB+WB/2,y:Y0+15,'font-size':10.5,fill:MU,'text-anchor':'middle'},T('Na⁺ e K⁺','Na⁺ and K⁺'),gE);el('text',{x:XB+WB*1.5,y:Y0+15,'font-size':10.5,fill:MU,'text-anchor':'middle'},T('acqua','water'),gE);el('text',{x:XB+WB,y:Y0+28,'font-size':10.5,fill:MU,'text-anchor':'middle'},T('di tutto il corpo','of the whole body'),gE);
+ el('text',{x:XB+WB,y:Y0+42,'font-size':10,'font-style':'italic',fill:MU,'text-anchor':'middle'},'Edelman',gE);
+ var set=function(p,r){p.e.setAttribute('x',r.x.toFixed(2));p.e.setAttribute('y',r.y.toFixed(2));p.e.setAttribute('width',r.w.toFixed(2));p.e.setAttribute('height',Math.max(r.h,.01).toFixed(2));};
+ var raf=0,ez=function(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;};
+ var play=function(){cancelAnimationFrame(raf);P.forEach(function(p){set(p,p.A);});gL.setAttribute('opacity',1);gE.setAttribute('opacity',0);var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now()+(rm?0:900),D=rm?1:1700;
+  var st=function(now){var u=Math.max(0,Math.min(1,(now-t0)/D));P.forEach(function(p,i){var d=Math.min(1,Math.max(0,(u*1.35-(i%3)*0.12)));var e=ez(d),r={};['x','y','w','h'].forEach(function(k){r[k]=p.A[k]+(p.B[k]-p.A[k])*e;});set(p,r);});gL.setAttribute('opacity',(1-Math.min(1,u*2.5)).toFixed(2));gE.setAttribute('opacity',Math.max(0,(u-.75)*4).toFixed(2));if(u<1)raf=requestAnimationFrame(st);else gE.setAttribute('opacity',1);};raf=requestAnimationFrame(st);};
+ sv.addEventListener('click',play);cap.addEventListener('click',play);
+ var box=document.getElementById('edb'),was=!box.hidden;new MutationObserver(function(){var v=!box.hidden;if(v&&!was)play();was=v;}).observe(box,{attributes:true,attributeFilter:['hidden']});
+ P.forEach(function(p){set(p,p.A);});if(was)play();})();
 </script>
 </body>
 </html>
