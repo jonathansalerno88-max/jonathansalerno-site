@@ -21,7 +21,7 @@ svg{display:block;width:100%;height:auto;font-family:system-ui,-apple-system,Seg
 ul.lgl{margin:3px 0 2px;padding-left:18px}
 ul.lgl li{margin:1px 0}
 #edb .edp{display:block;margin:0;width:184px}
-#edb{flex-wrap:wrap}#edb>div:not(.edmw):not(.edx){flex:0 0 auto}#edb>div:not(.edmw):not(.edx):last-of-type{flex:1 1 0;min-width:240px}#edb .edmw{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;border-bottom:1px solid #DCE3EA;padding-bottom:6px;margin-bottom:2px}#edb .edmini{display:block;width:min(100%,300px);height:auto;cursor:pointer}#edb .edmc{font-size:11.5px;color:#5F6B78;text-align:center;margin:-4px 0 4px;cursor:pointer}
+#edb{flex-wrap:wrap}#edb>div:not(.edmw):not(.edx){flex:0 0 auto}#edb>div:not(.edmw):not(.edx):last-of-type{flex:1 1 0;min-width:240px}#edb .edmw{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;align-items:center;border-bottom:1px solid #DCE3EA;padding-bottom:6px;margin-bottom:2px}#edb .edmcol{display:flex;flex-direction:column;align-items:center;flex:0 1 280px}#edb .edmlg{flex:1 1 300px;max-width:430px;font-size:12.5px;line-height:1.4}#edb .edmlg .mf{font-size:15px;margin:2px 0 4px}#edb .edmlg ul{margin:4px 0;padding-left:18px}#edb .edmlg li{margin:2px 0}#edb .edmlg .mn{font-size:11.5px;color:#5F6B78;margin:4px 0 0}#edb .edmini{display:block;width:min(100%,280px);height:auto;cursor:pointer}#edb .edmc{font-size:11.5px;color:#5F6B78;text-align:center;margin:-4px 0 4px;cursor:pointer}
 #edb .edp img{display:block;width:184px;height:184px;border-radius:8px;object-fit:cover}
 #edb .edp figcaption{font-size:10.5px;line-height:1.3;color:#5F6B78;margin-top:5px}
 #edb .edp2{margin-top:14px}
@@ -602,6 +602,21 @@ txt();setD();
  br(Y0-.5,yF+.5,'#B87A00',T('attivo','active'),T('nei liquidi, 45%','in fluids, 45%'));br(yF-.5,yI+.5,'#8A5A2B',T('scambiabile','exchangeable'),T('ma inattivo, 25%','but inactive, 25%'));br(yI-.5,yT+.5,'#5F6B78',T('non','not'),T('scambiabile, 30%','exchangeable, 30%'));
  var qb=S[4];
  var f1=document.getElementById('edf1');if(f1)f1.addEventListener('change',function(){R.bx.setAttribute('fill',f1.checked?'#F2B62E':'#A8917F');R.bx.style.transition='fill .7s';if(qb.t){qb.t.textContent=f1.checked?T('liberato','released'):T('osso','bone');qb.t.setAttribute('font-weight',f1.checked?800:400);}});})();
+;(function(){var w=document.querySelector('#edb .edmw');if(!w)return;var it=document.documentElement.lang==='it',T=function(a,b){return it?a:b;};
+ var col=document.createElement('div');col.className='edmcol';while(w.firstChild)col.appendChild(w.firstChild);w.appendChild(col);
+ var N=function(s,c){return '<b style="color:'+(c||'#B87A00')+'">Na<sub>'+s+'</sub></b>';},K=function(s){return '<b style="color:#0E7C5A">K<sub>'+s+'</sub></b>';};
+ var lg=document.createElement('div');lg.className='edmlg';
+ lg.innerHTML='<div class="mf">'+N('e')+' = '+N('EC')+' + '+N('IC')+' + '+N('GAG','#8A5A2B')+' + '+N('bcs','#7A6A5E')+'</div>'
+ +'<div class="mf">'+K('e')+' = '+K('EC')+' + '+K('IC')+'</div>'
+ +'<ul class="lgl">'
+ +'<li>'+N('e')+' = '+T('sodio scambiabile di tutto il corpo','exchangeable sodium of the whole body')+' [N], mmol</li>'
+ +'<li>'+N('EC')+' = '+T('Na⁺ sciolto nel liquido extracellulare, plasma + interstizio (circa 2.054)','Na⁺ dissolved in extracellular fluid, plasma + interstitium (about 2,054)')+' [N], mmol</li>'
+ +'<li>'+N('IC')+' = '+T('Na⁺ sciolto dentro le cellule (circa 336)','Na⁺ dissolved inside cells (about 336)')+' [N], mmol</li>'
+ +'<li>'+N('GAG','#8A5A2B')+' = '+T('Na⁺ legato ai <b>GAG</b> (glicosamminoglicani) di cartilagine, tendini e derma (circa 420)','Na⁺ bound to <b>GAGs</b> (glycosaminoglycans) of cartilage, tendons and dermis (about 420)')+' [N], mmol</li>'
+ +'<li>'+N('bcs','#7A6A5E')+' = '+T('Na⁺ sulla superficie dei cristalli dell’osso, <i>bone crystal surface</i> (circa 630)','Na⁺ on the surface of bone crystals, bone crystal surface (about 630)')+' [N], mmol</li>'
+ +'<li>'+K('e')+', '+K('EC')+', '+K('IC')+' = '+T('potassio scambiabile: totale, extracellulare (circa 56), intracellulare (circa 4.200)','exchangeable potassium: total, extracellular (about 56), intracellular (about 4,200)')+' [N], mmol</li></ul>'
+ +'<p class="mn">'+T('Il blocco arancione del grafico conta solo il Na⁺ sciolto, '+N('EC')+' + '+N('IC')+' = 2.390. '+N('GAG','#8A5A2B')+' e '+N('bcs','#7A6A5E')+' sono scambiabili ma osmoticamente inattivi: non sono disegnati, e sono la quota che l’intercetta −25,6 toglie. I loro valori sono stime per un adulto di 70 kg (Edelman e Leibman<sup>10</sup>).','The orange block in the chart counts only dissolved Na⁺, '+N('EC')+' + '+N('IC')+' = 2,390. '+N('GAG','#8A5A2B')+' and '+N('bcs','#7A6A5E')+' are exchangeable but osmotically inactive: they are not drawn, and they are the share the −25.6 intercept removes. Their values are estimates for a 70 kg adult (Edelman and Leibman<sup>10</sup>).')+'</p>';
+ w.appendChild(lg);})();
 </script>
 </body>
 </html>
