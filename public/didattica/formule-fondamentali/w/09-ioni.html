@@ -18,6 +18,8 @@ svg{display:block;width:100%;height:auto;font-family:system-ui,-apple-system,Seg
 .bt[hidden]{display:none}
 #edb{display:flex;gap:16px;align-items:flex-start;background:#F1F4F7;border-radius:8px;padding:12px 14px;margin:10px 0 4px;font-size:14px;line-height:1.5}
 #edb[hidden]{display:none}
+ul.lgl{margin:3px 0 2px;padding-left:18px}
+ul.lgl li{margin:1px 0}
 #edb .edp{display:block;margin:0;width:184px}
 #edb .edp img{display:block;width:184px;height:184px;border-radius:8px;object-fit:cover}
 #edb .edp figcaption{font-size:10.5px;line-height:1.3;color:#5F6B78;margin-top:5px}
@@ -469,6 +471,14 @@ document.getElementById('lgs').textContent=T('Legenda','Legend');
  document.getElementById('lgb').innerHTML='<ul>'+L.map(function(q){return '<li><i style="background:'+q[0]+(q[3]?';border:'+q[3]:'')+'"></i><span><b>'+q[1]+'</b>: '+q[2]+'</span></li>';}).join('')+'</ul><p>'+T('<b>z</b> = numero di cariche per ione: mEq = mmol × z. <b>+</b> = cationi, <b>−</b> = anioni. Il numero sopra ogni comparto è il totale di una colonna in <b>mEq/L</b> (mEq = milliequivalenti: mmol × carica dello ione). Asse a sinistra: mEq/L. Asse a destra: litri.','<b>z</b> = number of charges per ion: mEq = mmol × z. <b>+</b> = cations, <b>−</b> = anions. The number above each compartment is the total of one column in <b>mEq/L</b> (mEq = milliequivalents: mmol × charge of the ion). Left axis: mEq/L. Right axis: litres.')+'</p>';})();
 txt();setD();
 })();
+(function(){function split(s){var out=[],cur='',dep=0,tag=false;for(var i=0;i<s.length;i++){var c=s[i];if(c==='<'){tag=true;}if(tag){cur+=c;if(c==='>'){tag=false;if(dep===0&&/^<br\s*\/?>$/i.test(cur.slice(cur.lastIndexOf('<')))){out.push(cur.slice(0,cur.lastIndexOf('<')));cur='';}}continue;}
+ if(c==='('||c==='[')dep++;else if(c===')'||c===']')dep=Math.max(0,dep-1);
+ if(dep===0&&c===';'&&s[i+1]===' '){out.push(cur);cur='';i++;continue;}
+ if(dep===0&&c==='.'&&s[i+1]===' '&&/[A-ZÀ-ÖØ-Ý<]/.test(s[i+2]||'')&&!/\d$/.test(cur)){out.push(cur+'.');cur='';i++;continue;}
+ cur+=c;}if(cur.trim())out.push(cur);return out.map(function(x){return x.trim();}).filter(function(x){return x&&x!=='.';});}
+ function conv(root){(root||document).querySelectorAll('.edl2,.ex,.lg').forEach(function(el){if(el.dataset.lgd)return;var t=el.textContent;if(t.indexOf(' = ')<0||t.indexOf('[')<0){el.dataset.lgd='0';return;}var it=split(el.innerHTML);if(it.length<2){el.dataset.lgd='0';return;}
+  var d=document.createElement('div');d.className=el.className;d.dataset.lgd='1';d.innerHTML='<ul class="lgl">'+it.map(function(x){return '<li>'+x.replace(/\.$/,'')+'</li>';}).join('')+'</ul>';el.replaceWith(d);});}
+ new MutationObserver(function(){conv();}).observe(document.body,{childList:true,subtree:true});conv();})();
 </script>
 </body>
 </html>
