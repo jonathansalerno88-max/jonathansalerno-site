@@ -654,14 +654,14 @@ window.edGo=go;window.edRI=rI;
   '<b>On the line.</b> About 451 mmol of Na⁺ and 0.88 L of water go in: (Naₑ + Kₑ) / TBW rises from 140 to about 147.6 and the point slides along the line to about 128.6 in serum, that is about +8.<div class="ednote"><span aria-hidden="true">🧐</span> <b>Note:</b> the aim is indeed to bring natraemia back to normal, but not necessarily in one day: 2–3 days is fine, one step per day. Great caution is needed to avoid overcorrection and osmotic demyelination syndrome (<b>ODS</b>).</div>'])+'</div>';
  var bRel='<div class="edrx"><b>'+T('Terapia correttiva con rilascio dai depositi','Corrective therapy with release from the stores')+'</b>'+L(it?[
   '<b>Stessa terapia,</b> calcolata nello stesso modo con la Adrogué–Madias: 0,88 L di NaCl 3% in 24 ore.',
-  '<b>Ma durante la correzione</b> i depositi di osso e GAG cedono il 10% del loro sodio inattivo, che diventa osmoticamente attivo. Il 10% è un valore scelto per mostrare l’effetto: quanto sia realistico non si sa.',
-  '<b>Sulla retta.</b> La retta sale di 25,6 × 0,10 ≈ 2,6 mEq/L nell’acqua del plasma, circa 2,4 mmol/L nel siero; il punto arriva più in alto.',
-  '<b>Risultato.</b> Circa +10,3 mmol/L nel siero in 24 ore: <b style="color:#A32D2D">ipercorrezione</b>, anche se la formula era stata applicata correttamente. La Adrogué–Madias non vede i depositi.']:[
+  '<b>Ma durante la correzione</b> i depositi di osso e GAG cedono il 20% del loro sodio inattivo, che diventa osmoticamente attivo. Il 20% è un valore scelto per mostrare l’effetto: quanto sia realistico non si sa.',
+  '<b>Sulla retta.</b> La retta sale di 25,6 × 0,20 ≈ 5,1 mEq/L nell’acqua del plasma, circa 4,8 mmol/L nel siero; il punto arriva più in alto.',
+  '<b>Risultato.</b> Circa +12,7 mmol/L nel siero in 24 ore: <b style="color:#A32D2D">ipercorrezione</b>, anche se la formula era stata applicata correttamente. La Adrogué–Madias non vede i depositi.']:[
   '<b>Same therapy,</b> calculated the same way with Adrogué–Madias: 0.88 L of 3% NaCl in 24 hours.',
-  '<b>But during correction</b> the bone and GAG stores release 10% of their inactive sodium, which becomes osmotically active. The 10% is a value chosen to show the effect: how realistic it is, is not known.',
-  '<b>On the line.</b> The line rises by 25.6 × 0.10 ≈ 2.6 mEq/L in plasma water, about 2.4 mmol/L in serum; the point ends up higher.',
-  '<b>Result.</b> About +10.3 mmol/L in serum in 24 hours: <b style="color:#A32D2D">overcorrection</b>, even though the formula was applied correctly. Adrogué–Madias does not see the stores.'])+'</div>';
- var set=function(m){[].forEach.call(d.querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-m')===m);b.setAttribute('aria-pressed',b.getAttribute('data-m')===m);});window.edTHmode=m||'';window.edTHon=!!m;window.edTHbox=m==='std'?bStd:m==='rel'?bRel:'';window.edRI.value=m==='rel'?10:0;window.edGo();};
+  '<b>But during correction</b> the bone and GAG stores release 20% of their inactive sodium, which becomes osmotically active. The 20% is a value chosen to show the effect: how realistic it is, is not known.',
+  '<b>On the line.</b> The line rises by 25.6 × 0.20 ≈ 5.1 mEq/L in plasma water, about 4.8 mmol/L in serum; the point ends up higher.',
+  '<b>Result.</b> About +12.7 mmol/L in serum in 24 hours: <b style="color:#A32D2D">overcorrection</b>, even though the formula was applied correctly. Adrogué–Madias does not see the stores.'])+'</div>';
+ var set=function(m){[].forEach.call(d.querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-m')===m);b.setAttribute('aria-pressed',b.getAttribute('data-m')===m);});window.edTHmode=m||'';window.edTHon=!!m;window.edTHbox=m==='std'?bStd:m==='rel'?bRel:'';window.edRI.value=m==='rel'?20:0;window.edGo();};
  d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var m=b.getAttribute('data-m');set(window.edTHmode===m?'':m);});})();
 </script>
 </body>
