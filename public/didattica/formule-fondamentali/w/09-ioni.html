@@ -552,32 +552,33 @@ txt();setD();
 
 ;(function(){var q=document.querySelector('#edb2 .edq'),a=document.getElementById('edr83');if(q&&a)a.parentNode.insertBefore(q,a.nextSibling);})();
 ;(function(){var box0=document.getElementById('edb');if(!box0)return;var host=document.createElement('div');host.className='edmw';box0.insertBefore(host,box0.firstChild);var it=document.documentElement.lang==='it',T=function(a,b){return it?a:b;},NS='http://www.w3.org/2000/svg';
- var sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 240 300');sv.setAttribute('class','edmini');sv.setAttribute('role','img');sv.setAttribute('aria-label',T('Animazione: Na⁺, K⁺ e acqua di plasma, interstizio e cellula si raccolgono in tutto il corpo','Animation: Na⁺, K⁺ and water of plasma, interstitium and cell gather into the whole body'));host.insertBefore(sv,host.firstChild);
+ var sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 260 300');sv.setAttribute('class','edmini');sv.setAttribute('role','img');sv.setAttribute('aria-label',T('Animazione: Na⁺, K⁺ e acqua di plasma, interstizio e cellula si raccolgono in tutto il corpo','Animation: Na⁺, K⁺ and water of plasma, interstitium and cell gather into the whole body'));host.insertBefore(sv,host.firstChild);
  var cap=document.createElement('div');cap.className='edmc';cap.textContent=T('Tocca per rivedere','Tap to replay');host.insertBefore(cap,sv.nextSibling);
  var el=function(t,a,tx,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;(p||sv).appendChild(e);return e;};
- var Y0=250,hB=200/6646,wB=200/42,XB=52,WB=50,cNa='#F2B62E',cK='#57C7A3',INK='#16222E',MU='#55697A',cW='#1F6FB0';
- var C=[{n:T('plasma','plasma'),L:3,na:153,k:4,x:12},{n:T('interstizio','interstitium'),L:11,na:145,k:4,x:88},{n:T('cellula','cell'),L:28,na:12,k:150,x:164}],w=21;
+ var TOTm=2390+420+630+4256,Y0=250,hB=200/TOTm,wB=200/42,XB=52,WB=50,cNa='#F2B62E',cK='#57C7A3',INK='#16222E',MU='#55697A',cW='#1F6FB0';
+ var C=[{n:T('plasma','plasma'),L:3,na:153,k:4,x:6},{n:T('interstizio','interstitium'),L:11,na:145,k:4,x:62},{n:T('cellula','cell'),L:28,na:12,k:150,x:118}],w=19,cG='#C99A6E',cBs='#A8917F',XD=184;
  var P=[],yK=Y0,yN=Y0-4256*hB,yW=Y0;
  C.forEach(function(c){var k=c.k*c.L*hB,n=c.na*c.L*hB,wv=c.L*wB;
   P.push({f:cK,A:{x:c.x,y:Y0-k,w:w,h:k},B:{x:XB,y:yK-k,w:WB,h:k}});yK-=k;
   P.push({f:cNa,A:{x:c.x,y:Y0-k-n,w:w,h:n},B:{x:XB,y:yN-n,w:WB,h:n}});yN-=n;
   P.push({f:'#D6EEFB',s:1,A:{x:c.x+w,y:Y0-wv,w:w,h:wv},B:{x:XB+WB,y:yW-wv,w:WB,h:wv}});yW-=wv;});
+ var yNd=yN,hg=420*hB,hb=630*hB;P.push({f:cG,A:{x:XD,y:Y0-hb-hg,w:w*1.4,h:hg},B:{x:XB,y:yN-hg,w:WB,h:hg}});yN-=hg;P.push({f:cBs,A:{x:XD,y:Y0-hb,w:w*1.4,h:hb},B:{x:XB,y:yN-hb,w:WB,h:hb}});yN-=hb;
  var g0=el('g',{}),gL=el('g',{}),gE=el('g',{opacity:0});
- C.forEach(function(c){el('text',{x:c.x+w,y:Y0+15,'font-size':11,fill:MU,'text-anchor':'middle'},c.n,gL);el('text',{x:c.x+w,y:Y0+28,'font-size':10,fill:MU,'text-anchor':'middle'},c.L+' L',gL);});
+ C.forEach(function(c){el('text',{x:c.x+w,y:Y0+15,'font-size':10.5,fill:MU,'text-anchor':'middle'},c.n,gL);el('text',{x:c.x+w,y:Y0+28,'font-size':10,fill:MU,'text-anchor':'middle'},c.L+' L',gL);});el('text',{x:XD+w*.7,y:Y0+15,'font-size':10.5,fill:MU,'text-anchor':'middle'},T('osso, GAG','bone, GAG'),gL);el('text',{x:XD+w*.7,y:Y0+28,'font-size':10,fill:MU,'text-anchor':'middle'},T('niente acqua','no water'),gL);el('text',{x:XD+w*1.4+3,y:Y0-hb-hg/2+3,'font-size':9,fill:'#8A5A2B'},'GAG',gL);el('text',{x:XD+w*1.4+3,y:Y0-hb/2+3,'font-size':9,fill:'#6E5E52'},'bcs',gL);
  P.forEach(function(p){p.e=el('rect',{fill:p.f,stroke:p.s?'#5AA9DA':'#FFFFFF','stroke-width':p.s?1.2:1,'stroke-dasharray':p.s?'4 3':'none'},null,g0);});
- el('path',{d:'M'+X0()+' '+Y0+' H226',stroke:'#2C3A47','stroke-width':1});function X0(){return 8;}
+ el('path',{d:'M'+X0()+' '+Y0+' H250',stroke:'#2C3A47','stroke-width':1});function X0(){return 8;}
  var SB=function(x,y,b,s,t,v){var e=el('text',{x:x,y:y,'font-size':13,'font-weight':700,fill:INK,'text-anchor':'middle'},null,gE);el('tspan',{},b,e);el('tspan',{'font-size':9.5,dy:3.5},s,e);if(v)el('text',{x:x,y:y+16,'font-size':13,'font-weight':700,fill:INK,'text-anchor':'middle'},v,gE);};
- var yNaM=(Y0-4256*hB+yN)/2,yKM=Y0-4256*hB/2;SB(XB+WB/2,yNaM-3,'Na','e','', '2390');SB(XB+WB/2,yKM-3,'K','e','','4256');
+ var yNaM=(Y0-4256*hB+yN)/2+4,yKM=Y0-4256*hB/2;SB(XB+WB/2,yNaM-3,'Na','e','', '3440');SB(XB+WB/2,yKM-3,'K','e','','4256');el('path',{d:'M'+(XB+WB+2)+' '+yNd+' h6 V'+yN+' h-6',stroke:'#8A5A2B','stroke-width':1.3,fill:'none'},null,gE);el('text',{x:XB+WB+10,y:(yNd+yN)/2-2,'font-size':8.5,'font-weight':700,fill:'#8A5A2B'},T('inattivo','inactive'),gE);el('text',{x:XB+WB+10,y:(yNd+yN)/2+8,'font-size':8.5,fill:'#8A5A2B'},'GAG + bcs',gE);
  var e=el('text',{x:XB+WB*1.5,y:Y0-100-3,'font-size':13,'font-weight':700,fill:INK,'text-anchor':'middle'},'TBW',gE);el('text',{x:XB+WB*1.5,y:Y0-100+14,'font-size':13,'font-weight':700,fill:INK,'text-anchor':'middle'},'42 L',gE);
  el('path',{d:'M'+(XB-6)+' '+(Y0-200)+' H'+(XB+2*WB+16),stroke:INK,'stroke-dasharray':'5 4',fill:'none'},null,gE);
- el('path',{d:'M'+(XB-8)+' '+Y0+' V'+(Y0-206),stroke:INK,'stroke-width':1},null,gE);el('text',{x:XB-11,y:Y0-197,'font-size':11,'font-weight':800,fill:INK,'text-anchor':'end'},'6646',gE);el('text',{x:XB-11,y:Y0+4,'font-size':11,fill:INK,'text-anchor':'end'},'0',gE);el('text',{x:XB-8,y:Y0-212,'font-size':11,'font-weight':700,fill:INK,'text-anchor':'middle'},'mmol',gE);
+ el('path',{d:'M'+(XB-8)+' '+Y0+' V'+(Y0-206),stroke:INK,'stroke-width':1},null,gE);el('text',{x:XB-11,y:Y0-197,'font-size':11,'font-weight':800,fill:INK,'text-anchor':'end'},String(TOTm),gE);el('text',{x:XB-11,y:Y0+4,'font-size':11,fill:INK,'text-anchor':'end'},'0',gE);el('text',{x:XB-8,y:Y0-212,'font-size':11,'font-weight':700,fill:INK,'text-anchor':'middle'},'mmol',gE);
  var XR=XB+2*WB+12;el('path',{d:'M'+XR+' '+Y0+' V'+(Y0-206),stroke:cW,'stroke-width':1},null,gE);el('text',{x:XR+4,y:Y0-197,'font-size':11,'font-weight':800,fill:cW},'42',gE);el('text',{x:XR+4,y:Y0+4,'font-size':11,fill:cW},'0',gE);el('text',{x:XR,y:Y0-212,'font-size':11,'font-weight':700,fill:cW,'text-anchor':'middle'},'L',gE);
  el('text',{x:XB+WB/2,y:Y0+15,'font-size':10.5,fill:MU,'text-anchor':'middle'},T('Na⁺ e K⁺','Na⁺ and K⁺'),gE);el('text',{x:XB+WB*1.5,y:Y0+15,'font-size':10.5,fill:MU,'text-anchor':'middle'},T('acqua','water'),gE);el('text',{x:XB+WB,y:Y0+28,'font-size':10.5,fill:MU,'text-anchor':'middle'},T('di tutto il corpo','of the whole body'),gE);
  el('text',{x:XB+WB,y:Y0+42,'font-size':10,'font-style':'italic',fill:MU,'text-anchor':'middle'},'Edelman',gE);
  var set=function(p,r){p.e.setAttribute('x',r.x.toFixed(2));p.e.setAttribute('y',r.y.toFixed(2));p.e.setAttribute('width',r.w.toFixed(2));p.e.setAttribute('height',Math.max(r.h,.01).toFixed(2));};
  var raf=0,ez=function(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;};
  var play=function(){cancelAnimationFrame(raf);P.forEach(function(p){set(p,p.A);});gL.setAttribute('opacity',1);gE.setAttribute('opacity',0);var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now()+(rm?0:900),D=rm?1:1700;
-  var st=function(now){var u=Math.max(0,Math.min(1,(now-t0)/D));P.forEach(function(p,i){var d=Math.min(1,Math.max(0,(u*1.35-(i%3)*0.12)));var e=ez(d),r={};['x','y','w','h'].forEach(function(k){r[k]=p.A[k]+(p.B[k]-p.A[k])*e;});set(p,r);});gL.setAttribute('opacity',(1-Math.min(1,u*2.5)).toFixed(2));gE.setAttribute('opacity',Math.max(0,(u-.75)*4).toFixed(2));if(u<1)raf=requestAnimationFrame(st);else gE.setAttribute('opacity',1);};raf=requestAnimationFrame(st);};
+  var st=function(now){var u=Math.max(0,Math.min(1,(now-t0)/D));P.forEach(function(p,i){var d=Math.min(1,Math.max(0,(u*1.35-(i<9?(i%3)*0.12:0.3))));var e=ez(d),r={};['x','y','w','h'].forEach(function(k){r[k]=p.A[k]+(p.B[k]-p.A[k])*e;});set(p,r);});gL.setAttribute('opacity',(1-Math.min(1,u*2.5)).toFixed(2));gE.setAttribute('opacity',Math.max(0,(u-.75)*4).toFixed(2));if(u<1)raf=requestAnimationFrame(st);else gE.setAttribute('opacity',1);};raf=requestAnimationFrame(st);};
  sv.addEventListener('click',play);cap.addEventListener('click',play);
  var box=document.getElementById('edb'),was=!box.hidden;new MutationObserver(function(){var v=!box.hidden;if(v&&!was)play();was=v;}).observe(box,{attributes:true,attributeFilter:['hidden']});
  P.forEach(function(p){set(p,p.A);});if(was)play();})();
@@ -606,7 +607,7 @@ txt();setD();
  var col=document.createElement('div');col.className='edmcol';while(w.firstChild)col.appendChild(w.firstChild);w.appendChild(col);
  var N=function(s,c){return '<b style="color:'+(c||'#B87A00')+'">Na<sub>'+s+'</sub></b>';},K=function(s){return '<b style="color:#0E7C5A">K<sub>'+s+'</sub></b>';};
  var lg=document.createElement('div');lg.className='edmlg';
- lg.innerHTML='<div class="mf">'+N('e')+' = '+N('EC')+' + '+N('IC')+' + '+N('GAG','#8A5A2B')+' + '+N('bcs','#7A6A5E')+'</div>'
+ lg.innerHTML='<div class="mf">'+N('e')+' = '+N('EC')+' + '+N('IC')+' + '+N('GAG','#8A5A2B')+' + '+N('bcs','#7A6A5E')+'</div><div style="font-size:12.5px;color:#5F6B78;margin:-2px 0 4px">'+T('≈ 2.390 + 420 + 630 = 3.440 mmol','≈ 2,390 + 420 + 630 = 3,440 mmol')+'</div>'
  +'<div class="mf">'+K('e')+' = '+K('EC')+' + '+K('IC')+'</div>'
  +'<ul class="lgl">'
  +'<li>'+N('e')+' = '+T('sodio scambiabile di tutto il corpo','exchangeable sodium of the whole body')+' [N], mmol</li>'
@@ -615,7 +616,7 @@ txt();setD();
  +'<li>'+N('GAG','#8A5A2B')+' = '+T('Na⁺ legato ai <b>GAG</b> (glicosamminoglicani) di cartilagine, tendini e derma (circa 420)','Na⁺ bound to <b>GAGs</b> (glycosaminoglycans) of cartilage, tendons and dermis (about 420)')+' [N], mmol</li>'
  +'<li>'+N('bcs','#7A6A5E')+' = '+T('Na⁺ sulla superficie dei cristalli dell’osso, <i>bone crystal surface</i> (circa 630)','Na⁺ on the surface of bone crystals, bone crystal surface (about 630)')+' [N], mmol</li>'
  +'<li>'+K('e')+', '+K('EC')+', '+K('IC')+' = '+T('potassio scambiabile: totale, extracellulare (circa 56), intracellulare (circa 4.200)','exchangeable potassium: total, extracellular (about 56), intracellular (about 4,200)')+' [N], mmol</li></ul>'
- +'<p class="mn">'+T('Il blocco arancione del grafico conta solo il Na⁺ sciolto, '+N('EC')+' + '+N('IC')+' = 2.390. '+N('GAG','#8A5A2B')+' e '+N('bcs','#7A6A5E')+' sono scambiabili ma osmoticamente inattivi: non sono disegnati, e sono la quota che l’intercetta −25,6 toglie. I loro valori sono stime per un adulto di 70 kg (Edelman e Leibman<sup>10</sup>).','The orange block in the chart counts only dissolved Na⁺, '+N('EC')+' + '+N('IC')+' = 2,390. '+N('GAG','#8A5A2B')+' and '+N('bcs','#7A6A5E')+' are exchangeable but osmotically inactive: they are not drawn, and they are the share the −25.6 intercept removes. Their values are estimates for a 70 kg adult (Edelman and Leibman<sup>10</sup>).')+'</p>';
+ +'<p class="mn">'+T('Nel grafico '+N('EC')+' + '+N('IC')+' = 2.390 è il Na⁺ sciolto (arancione); '+N('GAG','#8A5A2B')+' e '+N('bcs','#7A6A5E')+' sono le due fasce marroni in cima: scambiabili ma osmoticamente inattivi, la quota che l’intercetta −25,6 toglie. I loro valori sono stime per un adulto di 70 kg (Edelman e Leibman<sup>10</sup>), da una fonte diversa dai liquidi: la somma è indicativa.','In the chart '+N('EC')+' + '+N('IC')+' = 2,390 is the dissolved Na⁺ (orange); '+N('GAG','#8A5A2B')+' and '+N('bcs','#7A6A5E')+' are the two brown bands on top: exchangeable but osmotically inactive, the share the −25.6 intercept removes. Their values are estimates for a 70 kg adult (Edelman and Leibman<sup>10</sup>), from a different source than the fluids: the sum is indicative.')+'</p>';
  w.appendChild(lg);})();
 </script>
 </body>
