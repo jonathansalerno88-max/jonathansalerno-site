@@ -21,7 +21,7 @@ svg{display:block;width:100%;height:auto;font-family:system-ui,-apple-system,Seg
 ul.lgl{margin:3px 0 2px;padding-left:18px}
 ul.lgl li{margin:1px 0}
 #edb .edp{display:block;margin:0;width:184px}
-#edb .edmini{display:block;width:184px;height:auto;cursor:pointer}#edb .edmc{font-size:10.5px;color:#5F6B78;text-align:center;margin:-2px 0 12px;cursor:pointer}
+#edb{flex-wrap:wrap}#edb>div:not(.edmw):not(.edx){flex:0 0 auto}#edb>div:not(.edmw):not(.edx):last-of-type{flex:1 1 0;min-width:240px}#edb .edmw{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;border-bottom:1px solid #DCE3EA;padding-bottom:6px;margin-bottom:2px}#edb .edmini{display:block;width:min(100%,300px);height:auto;cursor:pointer}#edb .edmc{font-size:11.5px;color:#5F6B78;text-align:center;margin:-4px 0 4px;cursor:pointer}
 #edb .edp img{display:block;width:184px;height:184px;border-radius:8px;object-fit:cover}
 #edb .edp figcaption{font-size:10.5px;line-height:1.3;color:#5F6B78;margin-top:5px}
 #edb .edp2{margin-top:14px}
@@ -551,7 +551,7 @@ txt();setD();
  cur.k=1;f1.addEventListener('change',go);f2.addEventListener('change',go);f3.addEventListener('change',go);fr.addEventListener('input',function(){go(true);});rn.innerHTML=lg;draw(M0,B0,1);})();
 
 ;(function(){var q=document.querySelector('#edb2 .edq'),a=document.getElementById('edr83');if(q&&a)a.parentNode.insertBefore(q,a.nextSibling);})();
-;(function(){var host=document.querySelector('#edb > div');if(!host)return;var it=document.documentElement.lang==='it',T=function(a,b){return it?a:b;},NS='http://www.w3.org/2000/svg';
+;(function(){var box0=document.getElementById('edb');if(!box0)return;var host=document.createElement('div');host.className='edmw';box0.insertBefore(host,box0.firstChild);var it=document.documentElement.lang==='it',T=function(a,b){return it?a:b;},NS='http://www.w3.org/2000/svg';
  var sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 240 300');sv.setAttribute('class','edmini');sv.setAttribute('role','img');sv.setAttribute('aria-label',T('Animazione: Na⁺, K⁺ e acqua di plasma, interstizio e cellula si raccolgono in tutto il corpo','Animation: Na⁺, K⁺ and water of plasma, interstitium and cell gather into the whole body'));host.insertBefore(sv,host.firstChild);
  var cap=document.createElement('div');cap.className='edmc';cap.textContent=T('Tocca per rivedere','Tap to replay');host.insertBefore(cap,sv.nextSibling);
  var el=function(t,a,tx,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;(p||sv).appendChild(e);return e;};
