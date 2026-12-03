@@ -26,7 +26,7 @@ ul.lgl li{margin:1px 0}
 #edb .edp2{margin-top:14px}
 #edb .edp2 img{height:auto;object-fit:contain}
 #edb .edlnk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#6A3A96;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
-#edb .edx{background:#FFFFFF;border:1px solid #DCE3EA;border-radius:8px;padding:10px 12px;margin:6px 0 10px;font-size:13.5px}
+#edb .edx{position:absolute;z-index:60;box-sizing:border-box;background:#FFFFFF;border:1px solid #DCE3EA;border-radius:10px;padding:12px 14px;font-size:13.5px;box-shadow:0 10px 32px rgba(20,30,40,.28);text-align:left}
 #edb .edx[hidden]{display:none}
 #edb .edxc{float:right;font-size:12px;padding:2px 8px;margin:0 0 4px 8px}
 #edb .edt2{font-weight:800;font-size:15px;margin-bottom:4px}
@@ -319,7 +319,7 @@ mk('text',{x:XB+WB*1.5,y:Y0-100-3,'font-size':13,'font-weight':700,fill:INK,'tex
   +'<p>'+T('Con '+sI('sodio e potassio radioattivi')+' e '+sW('acqua pesante')+' misurò in ogni paziente il '+sN('Na⁺')+', il '+sK('K⁺')+' e l’'+sW('acqua')+' “scambiabili”: la natriemia dipende dal rapporto fra tutto il '+sN('Na⁺')+' + '+sK('K⁺')+' scambiabile e tutta l’'+sW('acqua')+'. ','With '+sI('radioactive sodium and potassium')+' and '+sW('heavy water')+' he measured in each patient the “exchangeable” '+sN('Na⁺')+', '+sK('K⁺')+' and '+sW('water')+': natraemia depends on the ratio between all the exchangeable '+sN('Na⁺')+' + '+sK('K⁺')+' and all the '+sW('water')+'. ')+'<button type="button" class="edlnk" id="edlnk" aria-expanded="false" aria-controls="edx">'+T('Come funziona l’esperimento di Edelman','How Edelman’s experiment works')+'</button></p>'
   +edx
   +'</div>';
- var lk=document.getElementById('edlnk'),px=document.getElementById('edx'),tg2=function(o){px.hidden=!o;lk.setAttribute('aria-expanded',o?'true':'false');};
+ var lk=document.getElementById('edlnk'),px=document.getElementById('edx'),mh0=document.body.style.minHeight,pos=function(){var op=px.offsetParent||document.body,or=op.getBoundingClientRect(),lr=lk.getBoundingClientRect(),W=document.documentElement.clientWidth,w=Math.min(W-16,720);px.style.top=(lr.bottom-or.top+6)+'px';px.style.left=((W-w)/2-or.left)+'px';px.style.width=w+'px';var need=px.getBoundingClientRect().bottom+window.scrollY+16;document.body.style.minHeight=need>document.body.scrollHeight?need+'px':mh0;},tg2=function(o){px.hidden=!o;lk.setAttribute('aria-expanded',o?'true':'false');if(o){pos();}else{document.body.style.minHeight=mh0;}};document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!px.hidden){tg2(false);lk.focus();}});document.addEventListener('mousedown',function(ev){if(!px.hidden&&!px.contains(ev.target)&&ev.target!==lk)tg2(false);});window.addEventListener('resize',function(){if(!px.hidden)pos();});
  lk.addEventListener('click',function(){tg2(px.hidden);});document.getElementById('edxc').addEventListener('click',function(){tg2(false);lk.focus();});})();
 var SB=function(g,x,y,b,s,t){var e=mk('text',{x:x,y:y,'font-size':13,'font-weight':700,fill:INK,'text-anchor':'middle'},null,g);mk('tspan',{},b,e);if(s)mk('tspan',{'font-size':9.5,dy:3.5},s,e);if(t)mk('tspan',{'font-size':13,dy:-3.5},t,e);return e;};
 var GMB=function(X,W,parts,V,PN,labs,g,sy){var n=0;parts.forEach(function(q){n+=q[1];});var Ce=n/PN,Lm=Math.max(V,Ce),sL=200/Lm,cW='#1F6FB0',yL=function(l){return Y0-l*sL;},yM=function(m){return Y0-(m/PN)*sL;},fe=function(v,d){return it?v.toFixed(d).replace('.',','):v.toFixed(d);};
