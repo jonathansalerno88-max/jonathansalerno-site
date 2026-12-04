@@ -55,3 +55,6 @@ a{color:#1456A8}
 .goalbox .gt b{color:var(--text-accent)}
 .goalbox .gs{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .goalbox .gs.ok{background:#E3F1D6;color:#27500A}.goalbox .gs.no{background:#FCE8E3;color:#A32D2D}.goalbox .gs.na{display:none}
+
+/* testo giustificato */
+:where(.rd,.note,.story,.info,.gnote,.lh,.tx,.q,.rd p,.note p){text-align:justify;-webkit-hyphens:auto;hyphens:auto}
