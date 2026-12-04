@@ -244,7 +244,7 @@ dialog.fx iframe{display:block; position:absolute; left:0; top:0; width:720px; b
 dialog.fx .fxbar .fxz{padding:.35rem .6rem; min-width:2.4rem}
 dialog.fx #fxzv{font-size:.78rem; color:var(--mut); min-width:2.6rem; text-align:center}
 @media (orientation:landscape){dialog.fx .fxhint{display:none} dialog.fx .fxw{height:calc(100dvh - 3rem)}}
-.hist{border-left:4px solid #6A3A96;background:var(--card);border-radius:8px;padding:.85rem 1.1rem .5rem;margin:1.4rem 0}.hist .ht{font-weight:800;margin:0 0 .35rem}.hist ul{margin:.3rem 0 .4rem}.hist li{margin:.3rem 0}
+.hist{border-left:4px solid #6A3A96;background:var(--card);border-radius:8px;padding:.85rem 1.1rem .5rem;margin:1.4rem 0}.hist .ht{font-weight:800;margin:0 0 .35rem;cursor:pointer}.hist details:not([open]) .ht{margin:0}.hist{padding-bottom:.85rem}.hist ul{margin:.3rem 0 .4rem}.hist li{margin:.3rem 0}
 .hist .hfig{display:grid;grid-template-columns:1fr 1fr 1.25fr;align-items:start;gap:14px;margin:.7rem 0 .5rem}.hist figure{margin:0;text-align:center}.hist figure img{max-height:330px;max-width:100%;width:auto;border:1px solid var(--rule);border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.12)}.hist figcaption{font-size:.78rem;color:var(--mut);line-height:1.35;margin-top:.35rem;text-align:left}@media (max-width:560px){.hist .hfig{grid-template-columns:1fr}}
 details.bibd>summary{list-style:none;cursor:pointer}details.bibd>summary::-webkit-details-marker{display:none}details.bibd>summary h2{display:flex;align-items:baseline;gap:.5rem}details.bibd>summary h2::after{content:'▾';margin-left:auto;font-family:var(--sans);font-size:1rem;color:var(--mut);transition:transform .2s;transform:rotate(-90deg)}details.bibd[open]>summary h2::after{transform:none}details.bibd .bibn{font-family:var(--sans);font-size:.8125rem;font-weight:500;color:var(--mut);letter-spacing:0}details.bibd>summary:hover h2{color:var(--link)}
 </style>
@@ -310,7 +310,7 @@ details.bibd>summary{list-style:none;cursor:pointer}details.bibd>summary::-webki
     <figcaption>Column layout modelled on Paulev and Zubieta-Calleja, <i>New Human Physiology</i>, 2nd ed., fig. 24-4; drawing and values redone. <a href="../../w/09-ioni.html">Open full screen</a></figcaption>
   </figure>
   <aside class="hist" id="history">
-    <p class="ht">📜 Whose idea was it?</p>
+    <details><summary class="ht">📜 Whose idea was it?</summary>
     <p>The three-compartment scheme has no single inventor: it was built in stages.</p>
     <ul>
       <li><b>Claude Bernard</b> (1878) speaks of the <i>milieu intérieur</i>: cells live immersed in a fluid of their own, distinct from the outside world. This is the idea of an extracellular fluid.</li>
@@ -324,6 +324,7 @@ details.bibd>summary{list-style:none;cursor:pointer}details.bibd>summary::-webki
       <figure><a href="starling-1896.jpg"><img src="starling-1896.jpg" alt="First page of Ernest Starling's article in the Journal of Physiology, 1896" loading="lazy"></a><figcaption>Ernest Starling, <i>J Physiol</i> 1896: first page. Public domain (<a href="https://creativecommons.org/share-your-work/public-domain/pdm/">Public Domain Mark</a>); <a href="https://wellcomecollection.org/works/rf97rsqu">Wellcome Collection</a>, original at the Royal College of Surgeons of England.</figcaption></figure>
       <figure><a href="gamble-1925.jpg"><img src="gamble-1925.jpg" alt="Gamble's 1925 two-column diagram: cations on the left, anions on the right, in normal human plasma" loading="lazy"></a><figcaption>James Gamble and S. G. Ross, <i>J Clin Invest</i> 1925, fig. 1: one of the first Gamblegrams, for plasma only. The unit, "cc 0.1 N per 100 cc of plasma", equals mEq/L. Public domain in the United States (published before 1931).</figcaption></figure>
     </div>
+  </details>
   </aside>
   <p>Water crosses both barriers freely, so the three compartments have the <b>same osmolality</b> (about 290 mOsm/kg). Their composition, however, differs: sodium outside the cells, potassium inside, proteins in plasma and in cells but almost absent from the interstitium. A few keys are enough to read this system:</p>
   <ul>
