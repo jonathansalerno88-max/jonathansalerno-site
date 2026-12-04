@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I tre comparti in tre passi</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+body{margin:0;padding:8px 10px 10px}
+.pn{border:1px solid var(--border);border-radius:10px;background:#FFFFFF;padding:8px 10px;color:#16222E}
+svg{display:block;width:100%;height:auto;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 4px}
+.bt{font:700 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;padding:6px 11px;border-radius:9px;border:2px solid #C9D2DA;background:#FFFFFF;color:#16222E;cursor:pointer}
+.bt.on{border-color:#1456A8;background:#EAF2FB;color:#1456A8}
+.bt.nx{margin-left:auto;border-color:#55697A}
+.rd{font-size:14px;line-height:1.5;margin:6px 2px 2px;min-height:4.5em}
+.fd{transition:opacity .6s}
+.sg{transition:fill .7s,stroke-opacity .7s}
+</style>
+</head>
+<body>
+<div class="pn">
+ <div class="nav" id="nav"></div>
+ <svg id="sv" viewBox="0 0 720 300" role="img"></svg>
+ <p class="rd" id="rd"></p>
+</div>
+<script>
+(function(){
+var it=document.documentElement.lang==='it';function T(a,b){return it?a:b;}
+var NS='http://www.w3.org/2000/svg',sv=document.getElementById('sv');sv.setAttribute('aria-label',T('I tre comparti costruiti in tre passi','The three compartments built in three steps'));
+function mk(n,a,t,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;(p||sv).appendChild(e);return e;}
+var INK='#16222E',MU='#55697A',CP='#B03A3A',CI='#A8862A',CC='#1456A8';
+var COL={na:'#F2B62E',k:'#57C7A3',mg:'#B9A6E8',ot:'#C9CED4',cl:'#7DBBEA',hc:'#A9D27F',pr:'#E58FB0',org:'#F0A27E'},PLUS='#E79C9C',MINUS='#93BDE8';
+var Y0=246,S=0.84,WS=5.9,W=40;
+var PR=T('proteine','proteins');
+var G=[{x:120,n:T('plasma','plasma'),col:CP,bg:'#FBE7E5',L:3,c:[['ot',8,''],['k',4,''],['na',153,'Na⁺']],a:[['pr',17,PR],['ot',10,''],['hc',27,'HCO₃⁻'],['cl',111,'Cl⁻']]},
+ {x:360,n:T('interstizio','interstitium'),col:CI,bg:'#F9EFCF',L:11,c:[['ot',4,''],['k',4,''],['na',145,'Na⁺']],a:[['ot',8,''],['hc',28,'HCO₃⁻'],['cl',117,'Cl⁻']]},
+ {x:600,n:T('cellule','cells'),col:CC,bg:'#E1ECF8',L:28,c:[['na',12,'Na⁺'],['mg',34,'Mg²⁺'],['k',150,'K⁺']],a:[['pr',55,PR],['hc',14,'HCO₃⁻, Cl⁻'],['org',127,T('fosfati, organici','phosphates, organic')]]}];
+// step-1 boxes
+var g1=mk('g',{'class':'fd'});
+G.forEach(function(g,i){mk('rect',{x:g.x-78,y:60,width:156,height:186,rx:16,fill:g.bg,stroke:g.col,'stroke-width':2.5},null,g1);
+ mk('text',{x:g.x,y:150,'font-size':46,'font-weight':800,fill:g.col,'text-anchor':'middle'},String(i+1),g1);
+ mk('text',{x:g.x,y:184,'font-size':17,'font-weight':700,fill:INK,'text-anchor':'middle'},g.n,g1);});
+// barriers (steps 2-3)
+var gb=mk('g',{'class':'fd'});
+mk('rect',{x:232,y:52,width:16,height:196,rx:5,fill:'#C0504D'},null,gb);
+mk('rect',{x:472,y:52,width:16,height:196,rx:5,fill:'#3E63A8'},null,gb);
+mk('text',{x:240,y:46,'font-size':10.5,'font-weight':700,fill:'#9B3A37','text-anchor':'middle'},T('parete del capillare','capillary wall'),gb);
+mk('text',{x:480,y:46,'font-size':10.5,'font-weight':700,fill:'#3E63A8','text-anchor':'middle'},T('membrana cellulare','cell membrane'),gb);
+// double arrows (all steps)
+mk('defs',{}).innerHTML='<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2C3A47"/></marker>';
+[240,480].forEach(function(x){mk('path',{d:'M'+(x-30)+' 150 H'+(x+30),stroke:'#2C3A47','stroke-width':2.4,'marker-start':'url(#ah)','marker-end':'url(#ah)'});});
+var eq=mk('g',{'class':'fd'});[240,480].forEach(function(x){mk('text',{x:x,y:174,'font-size':11,fill:MU,'text-anchor':'middle'},T('equilibrio','equilibrium'),eq);});
+// columns
+var gc=mk('g',{'class':'fd'}),segs=[],lbl=mk('g',{'class':'fd'}),sgn=mk('g',{'class':'fd'}),wl=mk('g',{'class':'fd'});
+G.forEach(function(g){var xc=g.x-62,xa=g.x-18,xw=g.x+30;
+ [[g.c,xc,PLUS],[g.a,xa,MINUS]].forEach(function(q){var y=Y0;q[0].forEach(function(s){var h=s[1]*S;y-=h;var r=mk('rect',{x:q[1],y:Y0,width:W,height:0,'class':'sg',style:'fill:'+q[2],stroke:'#FFFFFF','stroke-width':.6},null,gc);segs.push({e:r,y:y,h:h,ion:COL[s[0]],sg:q[2]});
+  if(s[2]&&h>13){mk('text',{x:q[1]+W/2,y:y+h/2+4,'font-size':s[2].length>8?8.5:11,'font-weight':700,fill:INK,'text-anchor':'middle'},s[2].length>8?s[2].split(', ')[0]:s[2],lbl);}});
+  var tot=q[0].reduce(function(a,s){return a+s[1];},0)*S;mk('text',{x:q[1]+W/2,y:Y0-tot/2+9,'font-size':26,'font-weight':800,fill:'#FFFFFF','text-anchor':'middle'},q[2]===PLUS?'+':'−',sgn);});
+ var hw=g.L*WS;var wr=mk('rect',{x:xw,y:Y0,width:34,height:0,fill:'#D6EEFB',stroke:'#5AA9DA','stroke-width':1.4,'stroke-dasharray':'4 3'},null,gc);segs.push({e:wr,y:Y0-hw,h:hw});
+ mk('text',{x:xw+17,y:Y0-hw-6,'font-size':10.5,'font-weight':700,fill:'#1F6FB0','text-anchor':'middle'},g.L+' L',wl);
+ mk('path',{d:'M'+(g.x-74)+' '+Y0+' H'+(g.x+74),stroke:'#2C3A47','stroke-width':1},null,gc);
+ [[xc,'+'],[xa,'−'],[xw,T('acqua','water')]].forEach(function(q){mk('text',{x:q[0]+(q[1].length>1?17:W/2),y:Y0+14,'font-size':11,fill:MU,'text-anchor':'middle'},q[1],gc);});
+ mk('text',{x:g.x,y:Y0+36,'font-size':14,'font-weight':800,fill:g.col,'text-anchor':'middle'},g.n,gc);});
+var NAV=[T('1 · Tre comparti','1 · Three compartments'),T('2 · Cariche e acqua','2 · Charges and water'),T('3 · Gli ioni','3 · The ions')];
+var TX=[T('<b>Tre comparti in serie</b>: il plasma, l’interstizio e le cellule. Sono <b>in equilibrio</b>: acqua e soluti passano continuamente avanti e indietro, e nessuno dei tre si svuota o si riempie a spese degli altri.','<b>Three compartments in series</b>: plasma, interstitium and cells. They are <b>in equilibrium</b>: water and solutes keep passing back and forth, and none of the three empties or fills at the others’ expense.'),
+ T('<b>Cariche e acqua.</b> Dividiamo ogni comparto in <b>cariche positive</b> e <b>negative</b>, senza ancora dire quali: in ogni comparto le due colonne sono alte uguali, perché ogni comparto è elettricamente neutro. Accanto c’è l’<b>acqua</b> (3, 11 e 28 litri): si sposta finché i tre comparti hanno la stessa osmolalità. Tra i comparti compaiono le due barriere: la parete del capillare e la membrana cellulare.','<b>Charges and water.</b> We split each compartment into <b>positive</b> and <b>negative charges</b>, without saying yet which ones: in each compartment the two columns are equally tall, because each compartment is electrically neutral. Next to them is the <b>water</b> (3, 11 and 28 litres): it moves until the three compartments have the same osmolality. Between the compartments the two barriers appear: the capillary wall and the cell membrane.'),
+ T('<b>Gli ioni.</b> Ora diamo un nome alle cariche: fuori dalle cellule domina il <b>Na⁺</b>, dentro il <b>K⁺</b>; fuori il <b>Cl⁻</b> e l’<b>HCO₃⁻</b>, dentro fosfati, anioni organici e proteine. Le proteine stanno nel plasma e nelle cellule, quasi non nell’interstizio. <b>Ecco il modello completo</b>, qui sotto con tutti i numeri: da qui si leggono molti fenomeni elettrici e osmotici di grande peso clinico, dal potenziale di membrana agli edemi, dalle disnatriemie al gap anionico.','<b>The ions.</b> Now we name the charges: outside the cells <b>Na⁺</b> dominates, inside <b>K⁺</b>; outside <b>Cl⁻</b> and <b>HCO₃⁻</b>, inside phosphates, organic anions and proteins. Proteins are in plasma and in cells, almost absent from the interstitium. <b>Here is the complete model</b>, below with all the numbers: from it we can read many electrical and osmotic phenomena of great clinical weight, from the membrane potential to oedema, from dysnatraemias to the anion gap.')];
+var nav=document.getElementById('nav'),bts=NAV.map(function(t,i){var b=document.createElement('button');b.type='button';b.className='bt';b.textContent=t;b.onclick=function(){go(i);};nav.appendChild(b);return b;});
+var nx=document.createElement('button');nx.type='button';nx.className='bt nx';nav.appendChild(nx);
+var st=-1,cur=0,raf=0,t0=0,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tween(to){var from=cur;t0=performance.now();cancelAnimationFrame(raf);var f=function(n){var u=rm?1:Math.min(1,(n-t0)/800),e=1-Math.pow(1-u,3),v=from+(to-from)*e;cur=v;segs.forEach(function(s){var h=s.h*v,bt=(Y0-s.y-s.h)*v;s.e.setAttribute('height',h.toFixed(1));s.e.setAttribute('y',(Y0-bt-h).toFixed(1));});if(u<1)raf=requestAnimationFrame(f);};raf=requestAnimationFrame(f);}
+function go(i){if(i===st)return;st=i;bts.forEach(function(b,j){b.classList.toggle('on',j===i);});
+ g1.style.opacity=i===0?1:0;eq.style.opacity=i===0?1:0;gb.style.opacity=i===0?0:1;gc.style.opacity=i===0?0:1;wl.style.opacity=i===0?0:1;sgn.style.opacity=i===1?1:0;lbl.style.opacity=i===2?1:0;
+ segs.forEach(function(s){if(s.sg){s.e.style.fill=i===2?s.ion:s.sg;s.e.style.strokeOpacity=i===2?1:0;}});
+ tween(i===0?0:1);document.getElementById('rd').innerHTML=TX[i];nx.textContent=i<2?T('Avanti →','Next →'):T('↺ Ricomincia','↺ Start again');}
+nx.onclick=function(){go(st<2?st+1:0);};
+go(0);
+})();
+</script>
+</body>
+</html>
