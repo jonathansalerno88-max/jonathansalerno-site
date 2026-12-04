@@ -176,6 +176,7 @@ svg text{pointer-events:none}
 .sr{position:absolute;left:-9999px}
 .unk{position:relative;display:inline-block;padding-top:.62em}
 .unk::before{content:"X";position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:.6em;line-height:1;font-weight:400;opacity:.32;pointer-events:none}
+.svcap{font-size:12px;color:#7A8794;line-height:1.4;margin:2px 4px 8px;text-align:center}
 </style>
 </head>
 <body>
@@ -188,6 +189,7 @@ svg text{pointer-events:none}
  <div id="edb2" hidden></div>
  <svg id="efk" hidden viewBox="0 0 704 96" width="100%" aria-hidden="true"><defs><marker id="efa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2C3A47"/></marker></defs><path d="M352 6 L201 64" stroke="#2C3A47" stroke-width="2.2" fill="none" marker-end="url(#efa)"/><path d="M352 6 L304 64" stroke="#2C3A47" stroke-width="2.2" fill="none" marker-end="url(#efa)"/><path d="M352 6 L407 64" stroke="#2C3A47" stroke-width="2.2" fill="none" marker-end="url(#efa)"/><path d="M352 6 L509 64" stroke="#2C3A47" stroke-width="2.2" fill="none" marker-end="url(#efa)"/><text id="ef0" x="108" y="86" font-size="16" font-weight="800" fill="#2C3A47" text-anchor="middle"></text><text id="ef1" x="274" y="86" font-size="16" font-weight="800" fill="#2C3A47" text-anchor="middle"></text><text id="ef2" x="440" y="86" font-size="16" font-weight="800" fill="#2C3A47" text-anchor="middle"></text><text id="ef3" x="606" y="86" font-size="16" font-weight="800" fill="#2C3A47" text-anchor="middle"></text></svg>
  <svg id="sv" viewBox="0 0 704 316" role="img"></svg>
+ <p id="svcap" class="svcap"></p>
  <div id="bnv" hidden><div><p id="bnp"></p><label class="ck"><input type="checkbox" id="mqp"><span id="mqpt"></span></label></div><div><p id="bne"></p><label class="ck"><input type="checkbox" id="mqe"><span id="mqet"></span></label></div><div><p id="bnc"></p><label class="ck"><input type="checkbox" id="mqc"><span id="mqct"></span></label></div><div><p id="bnu"></p><label class="ck"><input type="checkbox" id="mqu"><span id="mqut"></span></label></div></div>
  <div class="tip" id="tip" hidden></div>
  <div id="rd"></div>
@@ -785,6 +787,7 @@ window.edGo=go;window.edRI=rI;
   host.parentNode.addEventListener('toggle',function(){if(host.parentNode.open)draw();});draw();};
  var mo=new MutationObserver(function(){var h=document.getElementById('hnsimb');if(h&&!h.getAttribute('data-ok'))build(h);});mo.observe(document.body,{childList:true,subtree:true});
  var h0=document.getElementById('hnsimb');if(h0)build(h0);})();
+;(function(){var it=document.documentElement.lang==='it',e=document.getElementById('svcap');if(e)e.innerHTML=it?'Rappresentazione a colonne sul modello di Paulev e Zubieta-Calleja, <i>New Human Physiology</i>, 2ª ed., fig. 24-4; disegno e valori rifatti.':'Column layout modelled on Paulev and Zubieta-Calleja, <i>New Human Physiology</i>, 2nd ed., fig. 24-4; drawing and values redone.';})();
 </script>
 </body>
 </html>
