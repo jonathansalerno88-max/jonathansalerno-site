@@ -244,7 +244,7 @@ dialog.fx iframe{display:block; position:absolute; left:0; top:0; width:720px; b
 dialog.fx .fxbar .fxz{padding:.35rem .6rem; min-width:2.4rem}
 dialog.fx #fxzv{font-size:.78rem; color:var(--mut); min-width:2.6rem; text-align:center}
 @media (orientation:landscape){dialog.fx .fxhint{display:none} dialog.fx .fxw{height:calc(100dvh - 3rem)}}
-.hist{border-left:4px solid #6A3A96;background:var(--card);border-radius:8px;padding:.85rem 1.1rem .5rem;margin:1.4rem 0}.hist .ht{font-weight:800;margin:0 0 .35rem;cursor:pointer}.hist details:not([open]) .ht{margin:0}.hist{padding-bottom:.85rem}.hist ul{margin:.3rem 0 .4rem}.hist li{margin:.3rem 0}
+.hist{max-width:38rem;box-sizing:border-box;border-left:4px solid #6A3A96;background:var(--card);border-radius:8px;padding:.85rem 1.1rem .5rem;margin:1.4rem 0}.hist .ht{font-weight:800;margin:0 0 .35rem;cursor:pointer}.hist details:not([open]) .ht{margin:0}.hist{padding-bottom:.85rem}.hist ul{margin:.3rem 0 .4rem}.hist li{margin:.3rem 0}
 .hist .hfig{display:grid;grid-template-columns:1fr 1fr 1.25fr;align-items:start;gap:14px;margin:.7rem 0 .5rem}.hist figure{margin:0;text-align:center}.hist figure img{max-height:330px;max-width:100%;width:auto;border:1px solid var(--rule);border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.12)}.hist figcaption{font-size:.78rem;color:var(--mut);line-height:1.35;margin-top:.35rem;text-align:left}@media (max-width:560px){.hist .hfig{grid-template-columns:1fr}}
 details.bibd>summary{list-style:none;cursor:pointer}details.bibd>summary::-webkit-details-marker{display:none}details.bibd>summary h2{display:flex;align-items:baseline;gap:.5rem}details.bibd>summary h2::after{content:'▾';margin-left:auto;font-family:var(--sans);font-size:1rem;color:var(--mut);transition:transform .2s;transform:rotate(-90deg)}details.bibd[open]>summary h2::after{transform:none}details.bibd .bibn{font-family:var(--sans);font-size:.8125rem;font-weight:500;color:var(--mut);letter-spacing:0}details.bibd>summary:hover h2{color:var(--link)}
 :where(.page) :where(p,li){text-align:justify;-webkit-hyphens:auto;hyphens:auto}
@@ -311,7 +311,7 @@ details.bibd>summary{list-style:none;cursor:pointer}details.bibd>summary::-webki
     <p style="margin:0"><b>To sum up.</b> We can picture the human body as <b>three electrolyte tanks in series</b>, in equilibrium with one another and separated by selectively permeable membranes: between plasma and interstitium the capillary wall, between interstitium and cells the cell membrane. Between the tanks, delicate <b>osmotic and electrolyte balances</b> are kept. In all, water is about 60% of an adult’s weight (about 75% in the newborn, less in the elderly and in those with more adipose tissue): in a 70 kg person that is about 42 litres.</p>
   </div>
   <p>This scheme explains many clinically relevant conditions. Below we show the three-tank model again in its most complete form, with buttons that focus on specific aspects. Try pressing them.</p>
-  <figure class="w">
+  <figure class="w" style="max-width:38rem">
     <iframe src="../w/09-ioni.html" title="The three compartments: ions and water" loading="lazy" class="ph"></iframe>
     <figcaption><a href="../../w/09-ioni.html">Open full screen</a></figcaption>
   </figure>
