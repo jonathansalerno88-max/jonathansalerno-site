@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulator: the helicopter with the naked eye and in a 60 fps video</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+:root{--text-muted:#8696A4;--bg-accent:#E3EDF9}
+body{padding:10px 12px 14px}
+button{font:inherit;font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid var(--border-strong);background:#FFFFFF;color:var(--text-primary);cursor:pointer}
+button:hover{background:#F1F4F7}
+button.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.md{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.pl{font-size:13px;padding:3px 10px;border-radius:999px}
+.lb{font-size:13px;color:var(--text-secondary)}
+canvas{width:100%;display:block}
+/* Sul telefono il disegno resta leggibile e scorre di lato dentro la cornice */
+@media (max-width:600px){canvas{min-width:600px}html{overflow-x:auto}}
+.ro{font-size:14px;color:var(--text-secondary);margin:8px 0 0;line-height:1.55;text-align:justify;hyphens:auto}
+</style>
+</head>
+<body>
+<h2 class="sr-only" id="sr"></h2>
+<div class="md"><button id="bp"></button><button id="bk"></button><button id="br"></button></div>
+<canvas id="cv" style="aspect-ratio:680/330"></canvas>
+<p class="ro" id="ro"></p>
+<script>
+(function(){
+const IT=document.documentElement.lang==='it',T=(a,b)=>IT?a:b,$=i=>document.getElementById(i);
+const FPS=60,RPM=720,FR=1000/FPS,RD='#E24B4A',FT=s=>s+'px "IBM Plex Sans",system-ui,sans-serif';
+let paused=false,red=false,t=0,last=performance.now();
+const C=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#888';
+$('sr').textContent=T('Confronto: a sinistra il rotore di un elicottero a occhio nudo, un disco sfocato; a destra lo stesso rotore a 720 giri al minuto ripreso a 60 fotogrammi al secondo, con le pale che sembrano ferme.','Comparison: on the left a helicopter rotor seen with the naked eye, a blurred disc; on the right the same rotor at 720 rpm filmed at 60 frames per second, with the blades that seem to stand still.');
+function lbl(){$('bp').textContent=paused?T('▶ Riprendi','▶ Resume'):T('❚❚ Pausa','❚❚ Pause');$('bp').classList.toggle('on',paused);
+$('bk').textContent=T('Una foto avanti','One frame forward');$('br').textContent=T('Colora una pala','Colour one blade');$('br').classList.toggle('on',red);
+$('ro').textContent=red?T('Tra una foto e la successiva il rotore gira di 72°, esattamente la distanza tra due pale: le pale nel loro insieme sembrano ferme, ma la pala rossa a ogni foto è in un posto diverso. In ogni foto, al posto di una pala c’è la successiva.','Between one frame and the next the rotor turns by 72°, exactly the distance between two blades: the blades as a whole seem to stand still, but at every frame the red blade is somewhere else. In each frame, the next blade has taken the place of the previous one.'):T('A occhio nudo il rotore è un disco sfocato. Nel video a 60 fotogrammi al secondo le pale sembrano ferme: tra due foto il rotore gira esattamente della distanza tra due pale. Prova «Colora una pala» e «Una foto avanti».','With the naked eye the rotor is a blurred disc. In the video at 60 frames per second the blades seem to stand still: between two frames the rotor turns exactly by the distance between two blades. Try “Colour one blade” and “One frame forward”.');}
+$('bp').onclick=()=>{paused=!paused;lbl();};
+$('bk').onclick=()=>{paused=true;t=(Math.floor(t/FR)+1)*FR+0.01;lbl();};
+$('br').onclick=()=>{red=!red;lbl();};
+lbl();
+function fit(){const c=$('cv'),r=c.getBoundingClientRect(),p=devicePixelRatio||1;if(c.width!==Math.round(r.width*p)){c.width=Math.round(r.width*p);c.height=Math.round(r.height*p);}const x=c.getContext('2d');x.setTransform(p*r.width/680,0,0,p*r.width/680,0,0);return x;}
+function heli(x,cx,cy,th){const p=C('--text-primary'),s=0.8;
+x.fillStyle='#888780';x.beginPath();x.ellipse(cx,cy,58*s,24*s,0,0,7);x.fill();
+x.fillStyle='#B5D4F4';x.beginPath();x.ellipse(cx-30*s,cy-4*s,20*s,13*s,0,0,7);x.fill();
+x.strokeStyle='#888780';x.lineWidth=6;x.beginPath();x.moveTo(cx+50*s,cy-6*s);x.lineTo(cx+125*s,cy-14*s);x.stroke();x.lineWidth=2;x.beginPath();x.arc(cx+127*s,cy-16*s,10,0,7);x.stroke();
+x.strokeStyle=C('--text-secondary');x.lineWidth=2.5;x.beginPath();x.moveTo(cx-44,cy+29);x.lineTo(cx+40,cy+29);x.moveTo(cx-24,cy+18);x.lineTo(cx-27,cy+29);x.moveTo(cx+22,cy+18);x.lineTo(cx+25,cy+29);x.stroke();
+x.strokeStyle=p;x.lineWidth=3;x.beginPath();x.moveTo(cx,cy-18);x.lineTo(cx,cy-28);x.stroke();const hy=cy-28,R=115;
+if(th!==null){x.lineCap='round';for(let i=4;i>=0;i--){const r=(th+i*72)*Math.PI/180;x.strokeStyle=(red&&i===0)?RD:p;x.lineWidth=(red&&i===0)?5:4;x.beginPath();x.moveTo(cx,hy);x.lineTo(cx+Math.cos(r)*R,hy+Math.sin(r)*R*0.22);x.stroke();}}
+else{x.fillStyle='rgba(136,135,128,0.28)';x.beginPath();x.ellipse(cx,hy,R,26,0,0,7);x.fill();}
+x.fillStyle=p;x.beginPath();x.arc(cx,hy,4,0,7);x.fill();}
+function loop(now){const dt=paused?0:Math.min(50,now-last);last=now;t+=dt;const x=fit();x.clearRect(0,0,680,330);
+const k=Math.floor(t/FR);
+x.strokeStyle=C('--border-strong');x.lineWidth=1;x.beginPath();x.moveTo(10,312);x.lineTo(330,312);x.moveTo(350,312);x.lineTo(670,312);x.moveTo(340,10);x.lineTo(340,320);x.stroke();
+heli(x,160,200,paused?360*(RPM/60)*t/1000:null);heli(x,500,200,360*(RPM/60)*k/FPS);
+x.fillStyle=C('--text-primary');x.font=FT(15);x.fillText(T('Occhio nudo','Naked eye'),12,22);x.fillText(T('Video a 60 fps','Video at 60 fps'),352,22);
+x.fillStyle=C('--text-secondary');x.font=FT(12.5);x.fillText(paused?T('tempo fermo: le pale nitide','time stopped: sharp blades'):T('un disco sfocato','a blurred disc'),12,40);
+x.fillText(T('720 giri/min · foto n. ','720 rpm · frame no. ')+k+T(' · 72° tra due foto',' · 72° between frames'),352,40);
+if(paused){x.fillStyle='#BA7517';x.fillRect(650,12,4,14);x.fillRect(658,12,4,14);}
+requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

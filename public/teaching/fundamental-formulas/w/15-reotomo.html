@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulator: helicopter and rheotome, three ways of capturing a fast motion</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+:root{--text-muted:#8696A4;--bg-accent:#E3EDF9}
+body{padding:10px 12px 14px}
+button{font:inherit;font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid var(--border-strong);background:#FFFFFF;color:var(--text-primary);cursor:pointer}
+button:hover{background:#F1F4F7}
+button.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.md{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.pl{font-size:13px;padding:3px 10px;border-radius:999px}
+.lb{font-size:13px;color:var(--text-secondary)}
+canvas{width:100%;display:block}
+/* Sul telefono il disegno resta leggibile e scorre di lato dentro la cornice */
+@media (max-width:600px){canvas{min-width:600px}html{overflow-x:auto}}
+.ro{font-size:14px;color:var(--text-secondary);margin:8px 0 0;line-height:1.55;text-align:justify;hyphens:auto}
+</style>
+</head>
+<body>
+<h2 class="sr-only" id="sr"></h2>
+<div class="md"><span class="pl" style="background:#E1F5EE;color:#085041" id="p1"></span><span class="pl" style="background:#FCEBEB;color:#791F1F" id="p2"></span></div>
+<div class="md"><button id="m1" class="on"></button><button id="m2"></button><button id="m3"></button></div>
+<div class="md"><button id="bp"></button><button id="bv"></button></div>
+<canvas id="cv" style="aspect-ratio:680/430"></canvas>
+<p class="ro" id="ro"></p>
+<script>
+(function(){
+const IT=document.documentElement.lang==='it',T=(a,b)=>IT?a:b,$=i=>document.getElementById(i);
+const F=12,P=1/F,TE='#1D9E75',RD='#E24B4A',OR='#D85A30',NS=30,SX=395,RX=603,FT=s=>s+'px "IBM Plex Sans",system-ui,sans-serif';
+let mode=1,paused=false,ghost=false,dt0=0,last=performance.now();
+const C=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#888';
+const dc=s=>IT?s:s.replace(/,/g,'.');
+$('sr').textContent=T('Tre modi di catturare un movimento rapido, per l’elicottero a 720 giri al minuto e per il nervo a 12 stimoli al secondo: strumento troppo lento; oscilloscopio velocissimo; pochi scatti appena sfasati, come nel reotomo di Bernstein.','Three ways of capturing a fast motion, for the helicopter at 720 rpm and for the nerve at 12 stimuli per second: an instrument that is too slow; a very fast oscilloscope; a few slightly shifted snapshots, as in Bernstein’s rheotome.');
+$('p1').textContent=T('ciò che cattura','what captures');$('p2').textContent=T('il movimento catturato','the motion captured');
+$('m1').textContent=T('1 · Troppo lento','1 · Too slow');$('m2').textContent=T('2 · Velocissimo (oscilloscopio)','2 · Very fast (oscilloscope)');$('m3').textContent=T('3 · Pochi scatti, appena sfasati','3 · Few snapshots, slightly shifted');
+const ss=(a,b,x)=>{const q=Math.min(1,Math.max(0,(x-a)/(b-a)));return q*q*(3-2*q);};
+function V0(s){let v=-70;v+=15*ss(0.12,0.25,s);v+=85*ss(0.25,0.32,s);v-=100*ss(0.33,0.55,s);v-=10*ss(0.55,0.65,s)-10*ss(0.65,0.95,s);return v;}
+const Vn=ms=>{const s=(ms-1)/2.5;return s<0||s>1?-70:V0(s);};
+const fR=v=>(v+80)/115,fL=a=>(Math.cos(a)+1)/2,th=t=>2*Math.PI*F*t,tau=t=>((t%P)+P)%P*1000,bxOf=ms=>SX+ms/1.8*(RX-SX);
+function build(m){const L=[],R=[];let c;
+if(m===1){for(let k=0;k<=30;k++){const t=k/30;L.push([t,fL(th(t)),th(t)]);R.push([t,fR(Vn(tau(t)))]);}
+c={dur:6,lx:T('t, tempo vero (s): 1 secondo, 12 giri','t, real time (s): 1 second, 12 turns'),lt:[[0,'0'],[0.5,dc('0,5')],[1,'1']],rx:T('t, tempo vero (s): 1 secondo, 12 impulsi','t, real time (s): 1 second, 12 impulses'),rt:[[0,'0'],[0.5,dc('0,5')],[1,'1']],
+gl:f=>fL(th(f)),gr:f=>fR(Vn(tau(f))),cam:T('telefono · 30 fps','phone · 30 fps'),ins:T('strumento · 30 campioni/s','instrument · 30 samples/s'),
+msg:T('Troppo lento. A velocità vera gli impulsi passano così in fretta che sul nervo vedi solo uno sfarfallio. Lo strumento campiona 30 volte al secondo, ma l’impulso dura pochi millisecondi: non ci cade mai sopra e vede una riga piatta. Il telefono a 30 fps coglie la pala in punti sparsi.','Too slow. At real speed the impulses pass so fast that on the nerve you only see a flicker. The instrument samples 30 times per second, but the impulse lasts a few milliseconds: it never lands on it and sees a flat line. The phone at 30 fps catches the blade at scattered points.')};}
+else if(m===2){for(let k=0;k<=600;k++){const t=k/2400;L.push([t/0.25,fL(th(t)),th(t)]);}for(let k=0;k<=100;k++){const ms=k*0.05;R.push([ms/5,fR(Vn(ms))]);}
+c={dur:5,lx:T('t, tempo vero (s): 3 giri','t, real time (s): 3 turns'),lt:[[0,'0'],[0.5,dc('0,125')],[1,dc('0,25')]],rx:T('t dopo lo stimolo (ms): un solo impulso','t after the stimulus (ms): a single impulse'),rt:[[0,'0'],[0.5,dc('2,5')],[1,'5']],
+cam:T('telecamera · 2400 fps','camera · 2400 fps'),ins:T('oscilloscopio','oscilloscope'),
+msg:T('Velocissimo (qui al rallentatore). L’oscilloscopio campiona 20 000 volte al secondo: mentre quel singolo impulso passa sotto gli elettrodi verdi, la traccia lo registra intero. La telecamera a 2400 fps segue ogni giro della pala.','Very fast (here in slow motion). The oscilloscope samples 20,000 times per second: while that single impulse passes under the green electrodes, the trace records it whole. The camera at 2400 fps follows every turn of the blade.')};}
+else{for(let k=0;k<=NS;k++){const f=k/NS;L.push([f,fL(2*Math.PI*f),2*Math.PI*f,k]);R.push([f,fR(Vn(5*f)),0,k]);}
+c={dur:(NS+1)*0.6,lx:T('posizione nel giro: un giro tipico','position in the turn: a typical turn'),lt:[[0,'0'],[0.5,T('½ giro','½ turn')],[1,T('1 giro','1 turn')]],rx:T('ritardo dopo lo stimolo (ms): un impulso tipico','delay after the stimulus (ms): a typical impulse'),rt:[[0,'0'],[0.5,dc('2,5')],[1,'5']],
+cam:T('telefono · ~11,6 fps','phone · ~11.6 fps'),ins:T('reotomo + galvanometro','rheotome + galvanometer'),
+msg:T('Pochi scatti, appena sfasati (qui al rallentatore). A ogni giro della ruota parte un impulso nuovo, e il contatto verde collega l’ago un istante, ogni volta un po’ più tardi: prima che l’impulso arrivi, mentre passa, dopo. Un punto per impulso, come la pala fotografata una volta per giro.','Few snapshots, slightly shifted (here in slow motion). At every turn of the wheel a new impulse starts, and the green contact connects the needle for an instant, each time a little later: before the impulse arrives, while it passes, after. One point per impulse, like the blade photographed once per turn.')};}
+return{L,R,c};}
+let D=build(1);
+function lbl(){$('bp').textContent=paused?T('▶ Riprendi','▶ Resume'):T('❚❚ Pausa','❚❚ Pause');$('bp').classList.toggle('on',paused);$('bv').textContent=ghost?T('Nascondi','Hide'):T('Cosa si perde lo strumento','What the instrument misses');$('bv').classList.toggle('on',ghost);$('bv').style.display=mode===1?'':'none';}
+function setM(m){mode=m;[1,2,3].forEach(i=>$('m'+i).classList.toggle('on',i===m));D=build(m);dt0=0;ghost=false;$('ro').textContent=D.c.msg;lbl();}
+[1,2,3].forEach(i=>$('m'+i).onclick=()=>setM(i));
+$('bp').onclick=()=>{paused=!paused;lbl();};$('bv').onclick=()=>{ghost=!ghost;lbl();};
+function fit(){const c=$('cv'),r=c.getBoundingClientRect(),p=devicePixelRatio||1;if(c.width!==Math.round(r.width*p)){c.width=Math.round(r.width*p);c.height=Math.round(r.height*p);}const x=c.getContext('2d');x.setTransform(p*r.width/680,0,0,p*r.width/680,0,0);return x;}
+function heli(x,cx,cy,a){const p=C('--text-primary'),s=0.55;
+x.fillStyle='#888780';x.beginPath();x.ellipse(cx,cy,58*s,24*s,0,0,7);x.fill();
+x.fillStyle='#B5D4F4';x.beginPath();x.ellipse(cx-30*s,cy-4*s,20*s,13*s,0,0,7);x.fill();
+x.strokeStyle='#888780';x.lineWidth=4;x.beginPath();x.moveTo(cx+50*s,cy-6*s);x.lineTo(cx+125*s,cy-14*s);x.stroke();x.lineWidth=1.5;x.beginPath();x.arc(cx+127*s,cy-16*s,7,0,7);x.stroke();
+x.strokeStyle=C('--text-secondary');x.lineWidth=2;x.beginPath();x.moveTo(cx-30,cy+20);x.lineTo(cx+28,cy+20);x.stroke();
+x.strokeStyle=p;x.lineWidth=2.5;x.beginPath();x.moveTo(cx,cy-13);x.lineTo(cx,cy-20);x.stroke();const hy=cy-20,R=85;x.lineCap='round';
+for(let i=4;i>=0;i--){const b=a+i*2*Math.PI/5;x.strokeStyle=i===0?RD:p;x.lineWidth=i===0?5:3;x.beginPath();x.moveTo(cx,hy);x.lineTo(cx+Math.cos(b)*R,hy+Math.sin(b)*R*0.3);x.stroke();}
+x.fillStyle=p;x.beginPath();x.arc(cx,hy,3,0,7);x.fill();}
+function bump(x,bx,ny){if(bx<372||bx>662)return;x.strokeStyle=RD;x.lineWidth=3.5;x.beginPath();let s=false;for(let u=-26;u<=26;u+=2){const X=bx+u,Y=ny-3-20*Math.exp(-(u*u)/110);if(X<370||X>662)continue;s?x.lineTo(X,Y):x.moveTo(X,Y);s=true;}x.stroke();
+x.fillStyle=RD;x.font=FT(12);x.fillText(T('impulso','impulse'),Math.min(620,Math.max(372,bx-20)),ny-28);}
+function graph(x,L,R,TT,B,pts,n,lab,ticks,fn,big){x.strokeStyle=C('--border-strong');x.lineWidth=1;x.strokeRect(L,TT,R-L,B-TT);
+x.fillStyle=C('--text-secondary');x.font=FT(11);ticks.forEach(k=>{const X=L+k[0]*(R-L);const w=x.measureText(k[1]).width;x.fillText(k[1],Math.min(R-w,Math.max(L,X-w/2)),B+13);});
+x.fillStyle=C('--text-primary');x.fillText(lab,L,B+28);
+if(ghost&&fn){x.strokeStyle=RD;x.globalAlpha=0.45;x.lineWidth=0.8;x.beginPath();for(let f=0;f<=1.0001;f+=0.0001){const X=L+f*(R-L),Y=TT+(1-fn(f))*(B-TT);f?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();x.globalAlpha=1;}
+if(!big){x.strokeStyle='rgba(29,158,117,0.5)';x.lineWidth=1.2;x.beginPath();for(let i=0;i<n;i++){const p=pts[i],X=L+p[0]*(R-L),Y=TT+(1-p[1])*(B-TT);i?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();}
+for(let i=0;i<n;i++){const p=pts[i];x.fillStyle=TE;x.beginPath();x.arc(L+p[0]*(R-L),TT+(1-p[1])*(B-TT),big?(i===n-1?5:3.5):1.6,0,7);x.fill();}}
+function loop(now){const dt=paused?0:Math.min(50,now-last)/1000;last=now;dt0+=dt;const c=D.c;if(dt0>c.dur+2.5)dt0=0;
+const frac=Math.min(1,dt0/c.dur);let nL,nR,bx=null,flashR=0,flashL=0,si=0,su=0;
+if(mode===3){const sl=frac*(NS+1);si=Math.min(NS,Math.floor(sl));su=sl-si;const d=si/NS;nR=si+(su>=d?1:0);if(frac>=1)nR=NS+1;nL=nR;
+bx=frac<1?bxOf(su*5*1.25):null;const df=su-d;flashR=(df>=0&&df<0.12)?1-df/0.12:0;flashL=flashR;}
+else{nL=Math.ceil(frac*D.L.length);nR=Math.ceil(frac*D.R.length);if(mode===2)bx=frac<1?bxOf(frac*5):null;
+const ph=(frac*D.R.length)%1;flashR=mode===1?Math.max(0,1-ph*3):0;flashL=flashR;}
+nL=Math.max(1,nL);nR=Math.max(1,nR);
+const x=fit();x.clearRect(0,0,680,430);
+x.strokeStyle=C('--border');x.beginPath();x.moveTo(340,0);x.lineTo(340,430);x.stroke();
+x.fillStyle=C('--text-primary');x.font=FT(14);x.fillText(T('Elicottero · 720 giri/min','Helicopter · 720 rpm'),8,16);x.fillText(T('Nervo · 12 stimoli al secondo (720/min)','Nerve · 12 stimuli per second (720/min)'),350,16);
+x.fillStyle=C('--text-secondary');x.font=FT(12);x.fillText(T('12 giri al secondo','12 turns per second'),8,33);x.fillText(T('impulso: conduzione ≈ 30 m/s, durata ≈ 1–2 ms','impulse: conduction ≈ 30 m/s, duration ≈ 1–2 ms'),350,33);
+heli(x,195,120,D.L[nL-1][2]);
+x.strokeStyle=TE;x.lineWidth=2;x.beginPath();x.roundRect(20,77,26,44,5);x.stroke();x.beginPath();x.arc(33,86,4,0,7);x.stroke();
+const fl=mode===2?0.5:flashL;x.globalAlpha=fl*0.3;x.fillStyle=TE;x.beginPath();x.moveTo(46,86);x.lineTo(100,50);x.lineTo(100,123);x.closePath();x.fill();x.globalAlpha=1;
+x.fillStyle=TE;x.font=FT(12);x.fillText(c.cam,10,140);x.fillStyle=RD;x.fillText(T('pala rossa','red blade'),225,73);
+const ny=170;x.strokeStyle='#B4B2A9';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(370,ny);x.lineTo(660,ny);x.stroke();
+if(mode===1){x.globalAlpha=0.15+0.25*Math.random();x.strokeStyle=RD;x.lineWidth=5;x.beginPath();x.moveTo(400,ny);x.lineTo(660,ny);x.stroke();x.globalAlpha=1;
+x.fillStyle=RD;x.font=FT(12);x.fillText(T('impulsi a velocità vera: solo uno sfarfallio','impulses at real speed: only a flicker'),420,ny-30);}
+else if(bx!==null)bump(x,bx,ny);
+x.fillStyle=C('--text-secondary');x.font=FT(11);x.fillText(T('nervo','nerve'),372,ny+20);x.fillText(T('stimolo','stimulus'),378,ny+34);x.fillText(T('registrazione','recording'),580,ny+20);
+x.strokeStyle=OR;x.lineWidth=2.5;[388,402].forEach(X=>{x.beginPath();x.moveTo(X,ny-22);x.lineTo(X,ny-4);x.stroke();});
+x.strokeStyle=TE;[595,612].forEach(X=>{x.beginPath();x.moveTo(X,ny-22);x.lineTo(X,ny-4);x.stroke();});
+if(flashR>0){x.globalAlpha=flashR*0.35;x.fillStyle=TE;x.beginPath();x.arc(RX,ny-10,22,0,7);x.fill();x.globalAlpha=1;}
+x.strokeStyle=TE;x.setLineDash([3,3]);x.lineWidth=1;x.beginPath();x.moveTo(RX,ny-22);x.lineTo(RX,103);x.stroke();x.setLineDash([]);
+x.strokeStyle=TE;x.lineWidth=2;x.beginPath();x.roundRect(558,55,94,48,6);x.stroke();
+if(mode===3){x.beginPath();x.arc(605,101,20,Math.PI,2*Math.PI);x.stroke();const na=Math.PI+0.3+D.R[nR-1][1]*(Math.PI-0.6);x.strokeStyle=C('--text-primary');x.beginPath();x.moveTo(605,101);x.lineTo(605+Math.cos(na)*17,101+Math.sin(na)*17);x.stroke();
+const wx=470,wy=80,wr=24,a0=-Math.PI/2,ad=a0+(si/NS)*1.6,aa=a0+su*1.6*1.25;
+x.strokeStyle=C('--text-secondary');x.lineWidth=1.5;x.beginPath();x.arc(wx,wy,wr,0,7);x.stroke();
+x.fillStyle=OR;x.beginPath();x.arc(wx+Math.cos(a0)*wr,wy+Math.sin(a0)*wr,4.5,0,7);x.fill();x.fillStyle=TE;x.beginPath();x.arc(wx+Math.cos(ad)*wr,wy+Math.sin(ad)*wr,4.5,0,7);x.fill();
+x.strokeStyle=C('--text-primary');x.lineWidth=2;x.beginPath();x.moveTo(wx,wy);x.lineTo(wx+Math.cos(aa)*(wr-3),wy+Math.sin(aa)*(wr-3));x.stroke();
+x.fillStyle=C('--text-secondary');x.font=FT(11);x.fillText(T('ruota','wheel'),wx-13,wy+wr+13);x.fillText(T('impulso n. ','impulse no. ')+(si+1),wx-28,wy+wr+26);}
+else{x.strokeStyle=TE;x.lineWidth=1.5;x.beginPath();const n=mode===2?nR:D.R.length;for(let j=0;j<n;j++){const p=D.R[j],X=562+p[0]*86,Y=97-36*p[1];j?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();}
+x.fillStyle=TE;x.font=FT(12);x.fillText(c.ins,Math.min(552,676-x.measureText(c.ins).width),49);
+graph(x,22,328,230,345,D.L,nL,c.lx,c.lt,mode===1?c.gl:null,mode===3);
+graph(x,364,670,230,345,D.R,nR,c.rx,c.rt,mode===1?c.gr:null,mode===3);
+x.fillStyle=C('--text-secondary');x.font=FT(12);x.fillText(T('punti: ','points: ')+nL,22,395);x.fillText(T('punti: ','points: ')+nR,364,395);
+if(mode===3){x.fillText(T('ognuno da un giro diverso','each from a different turn'),86,395);x.fillText(T('ognuno da un impulso diverso','each from a different impulse'),428,395);}
+if(mode===1&&ghost){x.fillStyle=RD;x.fillText(T('in rosso: i 12 giri e i 12 impulsi veri,','in red: the 12 real turns and 12 real impulses,'),22,413);x.fillText(T('che cadono tra un campione e l’altro','falling between one sample and the next'),22,428);}
+if(paused){x.fillStyle='#BA7517';x.fillRect(650,40,4,14);x.fillRect(658,40,4,14);}
+requestAnimationFrame(loop);}
+setM(1);requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

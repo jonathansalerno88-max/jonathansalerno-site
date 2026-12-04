@@ -262,6 +262,30 @@ details.bibd>summary{list-style:none;cursor:pointer}details.bibd>summary::-webki
 .fkx .tip li{margin:0 0 .3rem;padding-left:1.7em;text-indent:-1.7em}
 .fkx .up,.fkx .dn{display:inline-block;width:1.3em;text-align:center;font-weight:700;border-radius:4px;margin-right:.4em;text-indent:0}
 .fkx .up,.fkx .dn{color:var(--ink);background:var(--paper);border:1px solid var(--rule)}
+
+/* Gibbs-Donnan section: formula boxes and the lab excursus (purple link, flask, pill, overlay) */
+.gdbox{border:1px solid var(--rule);border-radius:8px;padding:.6rem 1rem .8rem;margin:1.2rem 0;max-width:38rem}
+.gdbox h3{margin-top:.4rem}
+.gdf{text-align:center;font-size:1.25rem;margin:.8rem 0;line-height:1.5}
+.gdbox ol li{margin:.45rem 0}
+.gdt{width:auto;min-width:0}
+.gdt td,.gdt th{text-align:right}.gdt td:first-child,.gdt th:first-child{text-align:left}
+.lxb{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .5rem;margin:.6rem 0 .3rem;font-size:1.06rem;background:none;border:0;padding:0;font-family:inherit;line-height:1.3;font-weight:700;color:#6A3A96;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;text-align:left}
+.lxb:focus-visible{outline:2px solid #6A3A96;outline-offset:3px;border-radius:4px}
+.lxic{width:1.7em;height:1.7em;flex:none}
+.lxic circle{animation:lxbub 2.4s ease-in infinite}.lxic .b2{animation-delay:.8s}.lxic .b3{animation-delay:1.6s}
+@keyframes lxbub{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{opacity:.9}100%{transform:translateY(-12px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lxic circle{animation:none}}
+.lxtag{display:inline-block;white-space:nowrap;font-size:.7rem;font-weight:700;color:#FFFFFF;background:#6A3A96;border-radius:10px;padding:2px 8px;letter-spacing:.02em;text-decoration:none}
+dialog.lxd{width:min(60rem,96vw);max-height:94vh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--rule);border-radius:12px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+dialog.lxd::backdrop{background:rgba(14,21,27,.55)}
+.lxd .lxh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;background:var(--paper);border-bottom:1px solid var(--rule)}
+.lxd .lxh b{flex:1;font-family:var(--serif);font-weight:500;font-size:1.2rem;color:#6A3A96}
+.lxd .lxh button{font:inherit;font-size:.9rem;padding:.3rem .8rem;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.lxd .lxbody{padding:.4rem 1rem 1rem}
+.lxd .lxbody p{max-width:none;text-align:justify;hyphens:auto}
+.lxd h3{margin:1.2rem 0 .4rem;font-size:1.1rem}
+.lxd figure.w{margin:.6rem 0 1rem}
 </style>
 </head>
 <body>
@@ -335,15 +359,129 @@ details.bibd>summary{list-style:none;cursor:pointer}details.bibd>summary::-webki
   <ul>
     <li><b>Starling</b> quantifies the movement of water between <b>plasma and interstitium</b>, across the capillary wall. See the page on the <a href="../starling-equation/">Starling equation</a>.</li>
     <li><b>Osmosis</b> governs the movement between <b>interstitium and cells</b>: no hydrostatic pressure matters there, and water simply follows the solutes that cannot cross the membrane. Van ’t Hoff’s law quantifies it: <a href="../osmotic-pressure/">dedicated page</a>, with a simulator.</li>
-    <li><b>Gibbs-Donnan</b> completes Starling where proteins are abundant, that is, in plasma: their negative charges hold cations back, and the oncotic pressure comes out higher than that of the proteins alone. Section coming.</li>
+    <li><b>Gibbs-Donnan</b> completes Starling where proteins are abundant, that is, in plasma: their negative charges hold cations back, and the oncotic pressure comes out higher than that of the proteins alone. The same rule also answers a broader question: are the differences between the compartments passive or active? <a href="#gibbs-donnan">Section below</a>.</li>
     <li><b>Edelman</b> links the sodium concentration in plasma to the sodium, potassium and water content of the whole body: <span style="white-space:nowrap"><b style="color:#B03A3A">[Na⁺]</b> ≈ (<b style="color:#C2571A">Na<sub>e</sub></b> + <b style="color:#6A3A96">K<sub>e</sub></b>) / <b style="color:#1456A8">TBW</b></span>. Section coming.</li>
     <li><b>At the bedside</b>: free water deficit, the Adrogué–Madiás formula, electrolyte-free water clearance (Furst ratio) and the Worthley formula. Sections coming.</li>
   </ul>
   <p style="font-size:.875rem;color:var(--mut)"><b style="color:#B03A3A">[Na⁺]</b> = sodium concentration in plasma [N L⁻³], mmol/L; <b style="color:#C2571A">Na<sub>e</sub></b> and <b style="color:#6A3A96">K<sub>e</sub></b> = exchangeable sodium and potassium of the whole body [N], mmol; <b style="color:#1456A8">TBW</b> (total body water) [L³], L.</p>
 </section>
 
+<section id="gibbs-donnan">
+  <h2>Gibbs-Donnan: are the differences between the compartments passive or active?</h2>
+  <h3>What it is and why it is useful</h3>
+  <p>The three compartments have the same osmolality but very different compositions: cells hold a lot of potassium and little sodium and chloride, the outside the opposite; plasma holds proteins that are almost absent from the interstitium. The underlying question is just one: <b>do these differences maintain themselves, or does it take energy to keep them?</b></p>
+  <p>The <b>Gibbs-Donnan</b> rule is the tool for answering it. It says how ions distribute on the two sides of a barrier when everything is passive and one side holds charges that cannot cross, such as proteins. If the measured concentrations obey it, the difference is compatible with a passive equilibrium. If they break it, something is spending energy.</p>
+
+  <aside class="hist" id="storia-donnan">
+    <details><summary class="ht">📜 How we got to this question</summary>
+    <ul>
+      <li><b>Carlo Matteucci</b> (Pisa, 1840s): current flows between the cut surface of a muscle and its intact surface. Living tissue is electrically asymmetric (<i>injury current</i>).</li>
+      <li><b>Emil du Bois-Reymond</b> (1840s): when nerve and muscle are active, that current falls. This is the <i>negative variation</i>.</li>
+      <li><b>Hermann von Helmholtz</b> (1850) measures the speed of the impulse in the frog nerve: a few tens of metres per second.</li>
+      <li><b>Julius Bernstein</b> (1868), with the <b>rheotome</b>, reconstructs the time course of the negative variation: a wave of about one millisecond travelling along the nerve. His galvanometer was very slow: how did he do it?
+        <button type="button" class="lxb" data-lx="lxd-reotomo" aria-haspopup="dialog"><svg class="lxic" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 4h10M17 4v11L7.5 32.5A3.2 3.2 0 0 0 10.3 37h19.4a3.2 3.2 0 0 0 2.8-4.5L23 15V4" fill="#FFFFFF" stroke="#6A3A96" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M11.2 26h17.6l3.7 6.5a3.2 3.2 0 0 1-2.8 4.5H10.3a3.2 3.2 0 0 1-2.8-4.5z" fill="#F2B62E" opacity=".9"/><circle class="b1" cx="17" cy="31" r="1.6" fill="#FFFFFF"/><circle class="b2" cx="23" cy="29" r="1.2" fill="#FFFFFF"/><circle class="b3" cx="20" cy="33" r="1" fill="#FFFFFF"/><text x="27" y="12" font-size="9" font-weight="800" fill="#D85A30">*</text></svg><span>How the rheotome works: the stroboscopic effect</span><span class="lxtag">lab excursus</span></button></li>
+      <li><b>Sydney Ringer</b> (1882–83): the isolated frog heart beats only if the solution holds the right ions, calcium included. The ionic composition of the fluid matters.</li>
+      <li><b>Julius Bernstein</b> (1902), <i>membrane theory</i>: at rest the membrane lets mostly K⁺ through; there is a lot inside and little outside, and the resting potential arises from that. One question remains: <b>why is there so much potassium inside?</b></li>
+      <li><b>Frederick Donnan</b> (1911), a physical chemist, studying with Harris solutions of Congo red (a dye that does not cross membranes), publishes the theory of membrane equilibria in the presence of non-dialysable electrolytes. The subtitle is already a programme: “a contribution to physico-chemical physiology”. <b>J. Willard Gibbs</b> had predicted the phenomenon in theory in 1878.</li>
+      <li><b>P. J. Boyle</b> and <b>E. J. Conway</b> (1941): in frog muscle K⁺ and Cl⁻ distribute as Donnan predicts, treating Na⁺ as an ion that does not cross.</li>
+      <li><b>Alan Hodgkin</b> and <b>Richard Keynes</b> (1955): the exit of Na⁺ from the axon stops with metabolic poisons. It is active transport.</li>
+      <li><b>Jens Skou</b> (1957) identifies the enzyme that does it, the Na⁺/K⁺-ATPase (Nobel Prize in Chemistry 1997). <b>Daniel Tosteson</b> and <b>Joseph Hoffman</b> (1960) turn it into a model: <i>pump-leak</i>.</li>
+    </ul>
+    </details>
+  </aside>
+
+  <dialog class="lxd" id="lxd-reotomo" aria-labelledby="lxd-reotomo-t">
+    <div class="lxh"><b id="lxd-reotomo-t">The rheotome and the stroboscopic effect</b><button type="button" data-lxclose>✕ Close</button></div>
+    <div class="lxbody">
+      <p><b>What it is and why it is useful.</b> The action potential lasts about a millisecond, while the needle of a nineteenth-century galvanometer took tenths of a second to move: it could not follow it. Bernstein’s rheotome gets round the problem with the same trick by which a camera “freezes” the blades of a helicopter. We see it in three steps.</p>
+      <h3>1 · The phenomenon: naked eye and video</h3>
+      <p>With the naked eye the rotor is a blurred disc. In the video the blades seem to stand still: between two frames the rotor turns exactly by the distance between two blades. But each frame catches different blades in the same place.</p>
+      <figure class="w"><iframe class="ph" src="../w/13-elicottero.html" title="The helicopter with the naked eye and in a 60 fps video" loading="lazy"></iframe></figure>
+      <h3>2 · Following the red blade in time</h3>
+      <p>We want to know where the tip of the red blade is at every instant. Two roads: <b>many frames per second</b>, which follow every turn, or <b>a few well-chosen frames</b> (11 fps): each frame catches a different turn, a little further on, and together they rebuild a typical turn. This is the stroboscopic effect.</p>
+      <figure class="w"><iframe class="ph" src="../w/14-fps.html" title="The red blade and frames per second" loading="lazy"></iframe></figure>
+      <h3>3 · From the helicopter to the nerve</h3>
+      <p>The rheotome is a wheel that at every turn stimulates the nerve (orange contact) and shortly after connects the galvanometer for an instant (green contact). What captures is the galvanometer; what is captured is the impulse. Moving the green contact makes the sample fall a little later each time: one point per impulse, until the shape is rebuilt. It works only if all impulses are the same. Today the oscilloscope samples fast enough to record a single impulse whole.</p>
+      <figure class="w"><iframe class="ph" src="../w/15-reotomo.html" title="Helicopter and rheotome: three ways of capturing a fast motion" loading="lazy"></iframe></figure>
+      <p style="font-size:.85rem;color:var(--mut)">The rate of 12 stimuli per second is chosen to match the rotor’s 12 turns per second; conduction velocity and impulse duration are typical, rounded values for frog nerve.</p>
+    </div>
+  </dialog>
+
+  <div class="gdbox" style="border-left:5px solid #8E1D4A">
+  <h3>A · The criterion: what does it cost to move an ion?</h3>
+  <p>For a nineteenth-century physiologist the question “passive or active?” was already a question of thermodynamics. The cost of moving an ion is measured by the <b>electrochemical potential</b>, which adds up the push of concentration and the electrical push:</p>
+  <p class="gdf"><span style="color:#8E1D4A">μ̃</span> = <span style="color:#55697A">μ°</span> + <span style="color:#5F5E5A">R</span>·<span style="color:#BA7517">T</span>·ln <span style="color:#C2571A">c</span> + <span style="color:#3C3489">z</span>·<span style="color:#993556">F</span>·V</p>
+  <ul>
+    <li><b style="color:#8E1D4A">μ̃</b> = electrochemical potential of the ion [M L² T⁻² N⁻¹], J/mol (J = kg·m²/s²)</li>
+    <li><b style="color:#55697A">μ°</b> = standard chemical potential, the same on both sides [M L² T⁻² N⁻¹], J/mol</li>
+    <li><b style="color:#5F5E5A">R</b> = gas constant [M L² T⁻² Θ⁻¹ N⁻¹], 8.314 J/(mol·K)</li>
+    <li><b style="color:#BA7517">T</b> = absolute temperature [Θ], K</li>
+    <li><b style="color:#C2571A">c</b> = concentration of the ion [N L⁻³], mmol/L</li>
+    <li><b style="color:#3C3489">z</b> = valence of the ion, with its sign [1] (K⁺ = +1, Cl⁻ = −1)</li>
+    <li><b style="color:#993556">F</b> = Faraday constant [I T N⁻¹], 96,485 C/mol (C = A·s)</li>
+    <li><b>V</b> = electrical potential of the side considered [M L² T⁻³ I⁻¹], V (V = J/C)</li>
+  </ul>
+  <p>Two cases:</p>
+  <ul>
+    <li><b>Passive equilibrium</b>: for every ion that crosses the barrier Δ<span style="color:#8E1D4A">μ̃</span> = 0. Moving it costs nothing, and keeping the difference needs no energy.</li>
+    <li><b>Active steady state</b>: Δ<span style="color:#8E1D4A">μ̃</span> ≠ 0. The ion tends to move; if the difference persists, something brings it back by spending energy (ATP).</li>
+  </ul>
+  </div>
+
+  <div class="gdbox" style="border-left:5px solid #6A3A96">
+  <h3>B · Donnan’s rule</h3>
+  <p>Take two ions that both cross the barrier, K⁺ and Cl⁻, with negative charges inside (<i>i</i>) that cannot get out. If everything is passive:</p>
+  <p class="gdf"><span style="color:#6A3A96">[K⁺]<sub>i</sub></span> · <span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span> = <span style="color:#6A3A96">[K⁺]<sub>o</sub></span> · <span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span></p>
+  <ul>
+    <li><b style="color:#6A3A96">[K⁺]<sub>i</sub>, [K⁺]<sub>o</sub></b> = potassium concentration inside and outside [N L⁻³], mmol/L</li>
+    <li><b style="color:#1D7F5E">[Cl⁻]<sub>i</sub>, [Cl⁻]<sub>o</sub></b> = chloride concentration inside and outside [N L⁻³], mmol/L</li>
+    <li><b style="color:#1456A8">V<sub>m</sub></b> (in the steps) = membrane potential, inside minus outside [M L² T⁻³ I⁻¹], V</li>
+  </ul>
+  <p>Steps:</p>
+  <ol>
+    <li><b>K⁺ at equilibrium</b> (<span style="color:#3C3489">z</span> = +1): Δ<span style="color:#8E1D4A">μ̃</span> = <span style="color:#5F5E5A">R</span>·<span style="color:#BA7517">T</span>·ln(<span style="color:#6A3A96">[K⁺]<sub>i</sub></span>/<span style="color:#6A3A96">[K⁺]<sub>o</sub></span>) + <span style="color:#993556">F</span>·<span style="color:#1456A8">V<sub>m</sub></span> = 0, so <span style="color:#1456A8">V<sub>m</sub></span> = (<span style="color:#5F5E5A">R</span>·<span style="color:#BA7517">T</span>/<span style="color:#993556">F</span>)·ln(<span style="color:#6A3A96">[K⁺]<sub>o</sub></span>/<span style="color:#6A3A96">[K⁺]<sub>i</sub></span>). This is the <b>Nernst equation</b> for potassium.</li>
+    <li><b>Cl⁻ at equilibrium</b> (<span style="color:#3C3489">z</span> = −1): <span style="color:#5F5E5A">R</span>·<span style="color:#BA7517">T</span>·ln(<span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span>/<span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span>) − <span style="color:#993556">F</span>·<span style="color:#1456A8">V<sub>m</sub></span> = 0, so <span style="color:#1456A8">V<sub>m</sub></span> = (<span style="color:#5F5E5A">R</span>·<span style="color:#BA7517">T</span>/<span style="color:#993556">F</span>)·ln(<span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span>/<span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span>).</li>
+    <li><b>One barrier, one potential</b>: setting them equal, ln(<span style="color:#6A3A96">[K⁺]<sub>o</sub></span>/<span style="color:#6A3A96">[K⁺]<sub>i</sub></span>) = ln(<span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span>/<span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span>), that is <span style="color:#6A3A96">[K⁺]<sub>o</sub></span>/<span style="color:#6A3A96">[K⁺]<sub>i</sub></span> = <span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span>/<span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span>, that is <span style="color:#6A3A96">[K⁺]<sub>i</sub></span>·<span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span> = <span style="color:#6A3A96">[K⁺]<sub>o</sub></span>·<span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span>.</li>
+  </ol>
+  <p>Nernst concerns one ion. Donnan says that, if everything is passive, <b>all</b> the ions that cross must be at equilibrium with the same potential, and this ties their concentrations together in pairs: the <b>cross product</b>. Proteins do not appear in the formula, but they create the difference: since they cannot cross, their charge imbalance must be offset by the ions that can.</p>
+  </div>
+
+  <div class="gdbox" style="border-left:5px solid #B03A3A">
+  <h3>C · The test at the two barriers</h3>
+  <p><b>1. Plasma | interstitium (capillary wall).</b> Proteins stay in plasma; small ions cross. Direct measurements in the interstitium are difficult, but the values expected at equilibrium differ from plasma by about 3%: for plasma <span style="color:#B03A3A">[Na⁺]</span> 142 and <span style="color:#1D7F5E">[Cl⁻]</span> 108 mmol/L, for the interstitium about 138 and 111 mmol/L. Products: 142 × 108 ≈ 138 × 111 ≈ 15,300 (mmol/L)². <b>It holds</b>: between plasma and interstitium there is a true Donnan equilibrium, passive. The factor for monovalent cations, about 0.97, is the same one used in dialysis. Practical consequence: plasma holds back a few mmol/L of extra cations, and its oncotic pressure exceeds that of the proteins alone.</p>
+  <p><b>2. Interstitium | cell (cell membrane).</b> Classic values for frog skeletal muscle:</p>
+  <div class="tscroll" style="max-width:38rem"><table class="gdt">
+    <tr><th>Ion</th><th>inside (mmol/L)</th><th>outside (mmol/L)</th><th>Nernst at 20 °C</th></tr>
+    <tr><td><span style="color:#6A3A96">K⁺</span></td><td>124</td><td>2.25</td><td>≈ −101 mV</td></tr>
+    <tr><td><span style="color:#1D7F5E">Cl⁻</span></td><td>1.5</td><td>77.5</td><td>≈ −100 mV</td></tr>
+    <tr><td><span style="color:#B03A3A">Na⁺</span></td><td>10.4</td><td>109</td><td>≈ +59 mV</td></tr>
+  </table></div>
+  <ul>
+    <li><span style="color:#6A3A96">K⁺</span> and <span style="color:#1D7F5E">Cl⁻</span>: <span style="color:#6A3A96">[K⁺]<sub>i</sub></span>·<span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span> = 124 × 1.5 = 186; <span style="color:#6A3A96">[K⁺]<sub>o</sub></span>·<span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span> = 2.25 × 77.5 ≈ 174 (mmol/L)². Almost equal: <b>compatible with a passive equilibrium</b>, and indeed the two Nernst potentials coincide, close to the resting potential (about −90 mV).</li>
+    <li><span style="color:#B03A3A">Na⁺</span> and <span style="color:#1D7F5E">Cl⁻</span>: <span style="color:#B03A3A">[Na⁺]<sub>i</sub></span>·<span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span> = 10.4 × 1.5 ≈ 16; <span style="color:#B03A3A">[Na⁺]<sub>o</sub></span>·<span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span> = 109 × 77.5 ≈ 8,450 (mmol/L)². About 500 times apart: <b>Na⁺ is not at equilibrium</b>. Its Nernst potential (+59 mV) is far from the resting potential; Na⁺ tends to enter, and if it stays out it is because the Na⁺/K⁺ pump expels it by spending ATP.</li>
+  </ul>
+  <p>Verdict: between plasma and interstitium, passive equilibrium; between interstitium and cell, an <b>active steady state</b>.</p>
+  </div>
+
+  <div class="gdbox" style="border-left:5px solid #BA7517">
+  <h3>D · Careful: holding does not mean being passive</h3>
+  <p>The cross product is a <b>necessary but not sufficient</b> condition.</p>
+  <ul>
+    <li><b>If it fails</b>, something is certainly active: this is the case of Na⁺ in the cell.</li>
+    <li><b>If it holds</b>, the distribution is compatible with a passive equilibrium, but that does not prove it. Two examples:
+      <ul>
+        <li><b>Na⁺ expelled by the pump behaves like an ion that cannot cross.</b> Outside the cell it becomes a “trapped” charge, like the proteins inside. K⁺ and Cl⁻ distribute in Donnan fashion precisely because the pump is working: this is the <i>double Donnan</i> of the pump-leak model. If the pump stops, Na⁺ enters, Cl⁻ and water follow, and the cell swells.</li>
+        <li><b>An electroneutral K⁺-Cl⁻ cotransporter</b>, such as KCC2 in neurons, moves the two ions together and drives the system towards <span style="color:#6A3A96">[K⁺]<sub>i</sub></span>·<span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span> = <span style="color:#6A3A96">[K⁺]<sub>o</sub></span>·<span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span>. Same number, but the mechanism is secondary active transport, powered by the K⁺ gradient that the pump creates.</li>
+      </ul></li>
+  </ul>
+  </div>
+
+  <h3>How we read it today</h3>
+  <p>The cell is not at equilibrium: it lives in a <b>steady state</b>. The Na⁺/K⁺ pump expels 3 Na⁺ and brings in 2 K⁺ per ATP; passive leaks through channels bring the ions back; volume stays stable because Na⁺, kept outside, balances the proteins trapped inside (the <b>pump-leak</b> model). The resting potential is calculated with the <b>Goldman–Hodgkin–Katz equation</b> (GHK), which weights each ion by its permeability. Donnan’s rule remains the tool for telling, ion by ion and barrier by barrier, what is passive and what is not.</p>
+</section>
+
 <section id="sources">
-  <details class="bibd"><summary><h2>Sources <span class="bibn">(9 entries)</span></h2></summary>
+  <details class="bibd"><summary><h2>Sources <span class="bibn">(18 entries)</span></h2></summary>
   <ol class="refs">
     <li>Paulev P-E, Zubieta-Calleja G. <i>New Human Physiology</i>, 2nd ed. (2000), fig. 24-4 "Three columns with body fluid electrolytes": model for the column layout of the three compartments. Licence CC BY-NC-ND 4.0.</li>
     <li>Edelman IS, Leibman J, O'Meara MP, Birkenfeld LW. Interrelations between serum sodium concentration, serum osmolarity and total exchangeable sodium, total exchangeable potassium and total body water. <i>J Clin Invest</i> 1958;37(9):1236–1256. <a href="https://doi.org/10.1172/JCI103712">doi:10.1172/JCI103712</a></li>
@@ -354,6 +492,15 @@ details.bibd>summary{list-style:none;cursor:pointer}details.bibd>summary::-webki
     <li>Rondon-Berrios H. Edelman Gamblegrams: a tool to teach and learn disorders of water/plasma tonicity homeostasis. <i>Adv Physiol Educ</i> 2024. <a href="https://doi.org/10.1152/advan.00253.2023">doi:10.1152/advan.00253.2023</a>. PMID 38205519.</li>
     <li>Images in the history box: Wellcome Collection, <a href="https://wellcomecollection.org/works/qdpgvtcf">Bernard 1878</a> (Royal College of Physicians of Edinburgh) and <a href="https://wellcomecollection.org/works/rf97rsqu">Starling 1896</a> (Royal College of Surgeons of England). Public Domain Mark.</li>
     <li>Gamble JL, Ross SG. The factors in the dehydration following pyloric obstruction. <i>J Clin Invest</i> 1925. <a href="https://doi.org/10.1172/JCI100021">doi:10.1172/JCI100021</a>. Fig. 1 reproduced in the history box.</li>
+      <li>Donnan FG. Theorie der Membrangleichgewichte und Membranpotentiale bei Vorhandensein von nicht dialysierenden Elektrolyten. Ein Beitrag zur physikalisch-chemischen Physiologie. <i>Z Elektrochem</i> 1911;17:572–581. <a href="https://doi.org/10.1002/bbpc.19110171405">doi:10.1002/bbpc.19110171405</a></li>
+    <li>Donnan FG, Harris AB. The osmotic pressure and conductivity of aqueous solutions of congo-red, and reversible membrane equilibria. <i>J Chem Soc Trans</i> 1911;99:1554. <a href="https://doi.org/10.1039/CT9119901554">doi:10.1039/CT9119901554</a></li>
+    <li>Bernstein J. Ueber den zeitlichen Verlauf der negativen Schwankung des Nervenstroms. <i>Pflügers Arch</i> 1868;1:173–207. Bernstein J. Untersuchungen zur Thermodynamik der bioelektrischen Ströme. <i>Pflügers Arch</i> 1902;92:521–562.</li>
+    <li>Boyle PJ, Conway EJ. Potassium accumulation in muscle and associated changes. <i>J Physiol</i> 1941;100(1):1–63. <a href="https://doi.org/10.1113/jphysiol.1941.sp003922">doi:10.1113/jphysiol.1941.sp003922</a></li>
+    <li>Hodgkin AL, Keynes RD. Active transport of cations in giant axons from <i>Sepia</i> and <i>Loligo</i>. <i>J Physiol</i> 1955;128(1):28–60. PMID 14368574.</li>
+    <li>Skou JC. The influence of some cations on an adenosine triphosphatase from peripheral nerves. <i>Biochim Biophys Acta</i> 1957;23(2):394–401. <a href="https://doi.org/10.1016/0006-3002(57)90343-8">doi:10.1016/0006-3002(57)90343-8</a></li>
+    <li>Tosteson DC, Hoffman JF. Regulation of cell volume by active cation transport in high and low potassium sheep red cells. <i>J Gen Physiol</i> 1960;44(1):169–194. <a href="https://doi.org/10.1085/jgp.44.1.169">doi:10.1085/jgp.44.1.169</a></li>
+    <li>Kay AR, Blaustein MP. Evolution of our understanding of cell volume regulation by the pump-leak mechanism. <i>J Gen Physiol</i> 2019;151(4):407–416. <a href="https://doi.org/10.1085/jgp.201812274">doi:10.1085/jgp.201812274</a></li>
+    <li>Waniewski J, Pietribiasi M, Pstras L. Calculation of the Gibbs–Donnan factors for multi-ion solutions with non-permeating charge on both sides of a permselective membrane. <i>Sci Rep</i> 2021;11. <a href="https://doi.org/10.1038/s41598-021-00899-y">doi:10.1038/s41598-021-00899-y</a>. Plasma and interstitial values in section C.</li>
   </ol>
   <p class="caveat">Indicative values, rounded for teaching.</p>
 </details>
@@ -489,5 +636,17 @@ f.addEventListener('submit',function(e){e.preventDefault();
 })();
 </script>
 <script>(function(){var o=function(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var e=document.getElementById(h);if(!e)return;var d=e.tagName==='SECTION'?e.querySelector('details.bibd'):e.closest('details.bibd');if(d)d.open=true;};window.addEventListener('hashchange',o);document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('a[href^="#"]'))setTimeout(o,0);});o();})();</script>
+<script>
+/* Lab excursus: the purple link opens its panel over the page, without scrolling it. */
+(function(){
+  document.querySelectorAll('[data-lx]').forEach(function(b){
+    var d=document.getElementById(b.getAttribute('data-lx'));
+    if(!d||typeof d.showModal!=='function'){b.hidden=true;return;}
+    b.addEventListener('click',function(){d.showModal();});
+    d.addEventListener('click',function(e){if(e.target===d)d.close();});
+    d.querySelectorAll('[data-lxclose]').forEach(function(c){c.addEventListener('click',function(){d.close();});});
+  });
+})();
+</script>
 </body>
 </html>

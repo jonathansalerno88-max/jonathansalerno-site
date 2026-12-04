@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulatore: la pala rossa e i fotogrammi al secondo</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+:root{--text-muted:#8696A4;--bg-accent:#E3EDF9}
+body{padding:10px 12px 14px}
+button{font:inherit;font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid var(--border-strong);background:#FFFFFF;color:var(--text-primary);cursor:pointer}
+button:hover{background:#F1F4F7}
+button.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.md{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.pl{font-size:13px;padding:3px 10px;border-radius:999px}
+.lb{font-size:13px;color:var(--text-secondary)}
+canvas{width:100%;display:block}
+/* Sul telefono il disegno resta leggibile e scorre di lato dentro la cornice */
+@media (max-width:600px){canvas{min-width:600px}html{overflow-x:auto}}
+.ro{font-size:14px;color:var(--text-secondary);margin:8px 0 0;line-height:1.55;text-align:justify;hyphens:auto}
+</style>
+</head>
+<body>
+<h2 class="sr-only" id="sr"></h2>
+<div class="md"><span class="lb" id="lt"></span><button data-f="11">11 fps</button><button data-f="12">12 fps</button><button data-f="24">24 fps</button><button data-f="30">30 fps</button><button data-f="60" class="on">60 fps</button><button data-f="120">120 fps</button><button data-f="240">240 fps</button></div>
+<div class="md"><button id="bp"></button><button id="bv"></button><span class="lb" id="ls"></span></div>
+<canvas id="cv" style="aspect-ratio:680/430"></canvas>
+<p class="lb" id="lg" style="margin:6px 0 0"></p>
+<script>
+(function(){
+const IT=document.documentElement.lang==='it',T=(a,b)=>IT?a:b,$=i=>document.getElementById(i);
+const F=12,SLOW=5,TEND=1,XC='#E24B4A',SQ=0.3,FT=s=>s+'px "IBM Plex Sans",system-ui,sans-serif';
+let fps=60,paused=false,ghost=false,ts=0,last=performance.now(),pts=[],k=-1;
+const C=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#888';
+const th=t=>2*Math.PI*F*t,nf=(v,d)=>v.toFixed(d).replace('.',IT?',':'.');
+$('sr').textContent=T('Elicottero con una pala rossa a 720 giri al minuto ripreso con fotogrammi al secondo a scelta, da 11 a 240; sotto, il grafico della posizione orizzontale della punta rossa in un secondo.','Helicopter with a red blade at 720 rpm filmed at a chosen number of frames per second, from 11 to 240; below, the graph of the horizontal position of the red tip over one second.');
+$('lt').textContent=T('Telefono','Phone');$('ls').textContent=T('riproduzione rallentata ×5','playback slowed ×5');
+$('lg').textContent=T('x = posizione orizzontale della punta rispetto al mozzo [L], m · R = lunghezza della pala [L], m · t = tempo [T], s','x = horizontal position of the tip relative to the hub [L], m · R = blade length [L], m · t = time [T], s');
+function lbl(){$('bp').textContent=paused?T('▶ Riprendi','▶ Resume'):T('❚❚ Pausa','❚❚ Pause');$('bp').classList.toggle('on',paused);$('bv').textContent=ghost?T('Nascondi il movimento vero','Hide the true motion'):T('Mostra il movimento vero','Show the true motion');$('bv').classList.toggle('on',ghost);}
+function restart(){ts=0;pts=[];k=-1;}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{fps=+b.dataset.f;document.querySelectorAll('[data-f]').forEach(c=>c.classList.toggle('on',c===b));restart();});
+$('bp').onclick=()=>{paused=!paused;lbl();};$('bv').onclick=()=>{ghost=!ghost;lbl();};lbl();
+function fit(){const c=$('cv'),r=c.getBoundingClientRect(),p=devicePixelRatio||1;if(c.width!==Math.round(r.width*p)){c.width=Math.round(r.width*p);c.height=Math.round(r.height*p);}const x=c.getContext('2d');x.setTransform(p*r.width/680,0,0,p*r.width/680,0,0);return x;}
+function heli(x,cx,cy,a){const p=C('--text-primary'),s=0.75;
+x.fillStyle='#888780';x.beginPath();x.ellipse(cx,cy,58*s,24*s,0,0,7);x.fill();
+x.fillStyle='#B5D4F4';x.beginPath();x.ellipse(cx-30*s,cy-4*s,20*s,13*s,0,0,7);x.fill();
+x.strokeStyle='#888780';x.lineWidth=5;x.beginPath();x.moveTo(cx+50*s,cy-6*s);x.lineTo(cx+125*s,cy-14*s);x.stroke();x.lineWidth=2;x.beginPath();x.arc(cx+127*s,cy-16*s,9,0,7);x.stroke();
+x.strokeStyle=C('--text-secondary');x.lineWidth=2.5;x.beginPath();x.moveTo(cx-42,cy+27);x.lineTo(cx+38,cy+27);x.moveTo(cx-22,cy+17);x.lineTo(cx-25,cy+27);x.moveTo(cx+20,cy+17);x.lineTo(cx+23,cy+27);x.stroke();
+x.strokeStyle=p;x.lineWidth=3;x.beginPath();x.moveTo(cx,cy-17);x.lineTo(cx,cy-27);x.stroke();const hy=cy-27,R=110;x.lineCap='round';
+for(let i=4;i>=0;i--){const b=a+i*2*Math.PI/5;x.strokeStyle=i===0?XC:p;x.lineWidth=i===0?5:3.5;x.beginPath();x.moveTo(cx,hy);x.lineTo(cx+Math.cos(b)*R,hy+Math.sin(b)*R*SQ);x.stroke();}
+x.fillStyle=p;x.beginPath();x.arc(cx,hy,4,0,7);x.fill();
+const tx=cx+Math.cos(a)*R,ty=hy+Math.sin(a)*R*SQ;x.lineWidth=1;x.setLineDash([2,3]);x.strokeStyle=XC;x.beginPath();x.moveTo(tx,ty);x.lineTo(tx,cy+42);x.stroke();x.setLineDash([]);
+x.strokeStyle=C('--border-strong');x.beginPath();x.moveTo(cx-R,cy+46);x.lineTo(cx+R,cy+46);x.moveTo(cx,cy+42);x.lineTo(cx,cy+50);x.stroke();
+x.fillStyle=C('--text-secondary');x.font=FT(11);x.fillText('−R',cx-R-4,cy+62);x.fillText('0',cx-3,cy+62);x.fillText('+R',cx+R-8,cy+62);
+x.fillStyle=XC;x.beginPath();x.arc(tx,cy+46,4,0,7);x.fill();}
+const notes={11:[T('11 fps: ogni foto 1 giro + 33°. Esce un’onda lenta, 1 al secondo:','11 fps: each frame is 1 turn + 33°. A slow wave comes out, 1 per second:'),T('è un giro vero al rallentatore (effetto stroboscopico).','it is one real turn in slow motion (stroboscopic effect).')],
+12:[T('12 fps: 1 foto per giro, sempre nello stesso punto.','12 fps: 1 frame per turn, always at the same point.'),T('Grafico piatto: sembra ferma.','Flat graph: it seems to stand still.')],
+24:[T('24 fps: 2 foto per giro, una a destra e una a sinistra.','24 fps: 2 frames per turn, one on the right and one on the left.'),T('Zig-zag: non sai nemmeno in che verso gira.','Zigzag: you cannot even tell which way it turns.')],
+30:[T('30 fps: 2,5 foto per giro.','30 fps: 2.5 frames per turn.'),T('Si intravede un’oscillazione, ma la forma è confusa.','An oscillation can be glimpsed, but the shape is muddled.')],
+60:[T('60 fps: 5 foto per giro.','60 fps: 5 frames per turn.'),T('Si vedono le 12 oscillazioni vere, ma spigolose.','The 12 real oscillations show, but angular.')],
+120:[T('120 fps: 10 foto per giro.','120 fps: 10 frames per turn.'),T('Le 12 oscillazioni diventano onde.','The 12 oscillations become waves.')],
+240:[T('240 fps: 20 foto per giro.','240 fps: 20 frames per turn.'),T('12 onde chiare e lisce: quel secondo, giro per giro.','12 clear, smooth waves: that very second, turn by turn.')]};
+function loop(now){const dt=paused?0:Math.min(50,now-last);last=now;ts+=dt/1000/SLOW;if(ts>TEND+0.15)restart();
+const n=Math.min(Math.floor(TEND*fps+1e-6),Math.floor(ts*fps+1e-6));while(k<n){k++;const t=k/fps;pts.push([t,Math.cos(th(t))]);}
+const x=fit();x.clearRect(0,0,680,430);
+x.fillStyle=C('--text-primary');x.font=FT(14);x.fillText(T('Rotore 720 giri/min (12 giri al secondo) · telefono a ','Rotor 720 rpm (12 turns per second) · phone at ')+fps+' fps',8,16);
+x.fillStyle=C('--text-secondary');x.font=FT(12);x.fillText(T('foto n. ','frame no. ')+Math.max(0,k)+T(' · tra due foto il rotore gira di ',' · between frames the rotor turns by ')+Math.round(360*F/fps)+'°',8,33);
+heli(x,340,110,th(Math.max(0,k)/fps));
+const L=60,R=660,TT=210,B=330,yv=v=>(TT+B)/2-v*(B-TT)/2;
+x.strokeStyle=C('--border-strong');x.lineWidth=1;x.strokeRect(L,TT,R-L,B-TT);x.setLineDash([3,4]);x.beginPath();x.moveTo(L,(TT+B)/2);x.lineTo(R,(TT+B)/2);x.stroke();x.setLineDash([]);
+x.fillStyle=C('--text-secondary');x.font=FT(11);x.fillText('+R',L-20,TT+8);x.fillText('0',L-12,(TT+B)/2+4);x.fillText('−R',L-20,B);
+[[0,'0'],[0.25,nf(0.25,2)],[0.5,nf(0.5,1)],[0.75,nf(0.75,2)],[1,'1']].forEach(q=>{const X=L+q[0]/TEND*(R-L);x.beginPath();x.moveTo(X,B);x.lineTo(X,B+4);x.stroke();const w=x.measureText(q[1]).width;x.fillText(q[1],Math.min(R-w,X-w/2),B+16);});
+x.fillStyle=C('--text-primary');x.fillText(T('t, tempo (s)','t, time (s)'),L,B+32);
+x.save();x.translate(L-30,(TT+B)/2);x.rotate(-Math.PI/2);x.fillStyle=XC;x.fillText(T('x della punta','x of the tip'),-34,0);x.restore();
+if(ghost){x.strokeStyle=C('--text-muted');x.setLineDash([3,3]);x.lineWidth=1;x.beginPath();for(let t=0;t<=Math.min(ts,TEND);t+=0.0005){const X=L+t/TEND*(R-L),Y=yv(Math.cos(th(t)));t?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();x.setLineDash([]);}
+x.strokeStyle='rgba(226,75,74,0.4)';x.lineWidth=1.2;x.beginPath();pts.forEach((p,i)=>{const X=L+p[0]/TEND*(R-L),Y=yv(p[1]);i?x.lineTo(X,Y):x.moveTo(X,Y);});x.stroke();
+x.fillStyle=XC;pts.forEach(p=>{x.beginPath();x.arc(L+p[0]/TEND*(R-L),yv(p[1]),fps>=120?2.2:3.5,0,7);x.fill();});
+x.fillStyle=C('--text-secondary');x.font=FT(12.5);const nt=notes[fps];x.fillText(nt[0],L,B+54);x.fillText(nt[1],L,B+71);
+if(paused){x.fillStyle='#BA7517';x.fillRect(650,6,4,14);x.fillRect(658,6,4,14);}
+requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
