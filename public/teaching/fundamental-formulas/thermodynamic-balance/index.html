@@ -325,6 +325,13 @@ dialog.lxd::backdrop{background:rgba(14,21,27,.55)}
   <p>The three compartments have the same osmolality but very different compositions: cells hold a lot of potassium and little sodium and chloride, the outside the opposite; plasma holds proteins that are almost absent from the interstitium. The underlying question is just one: <b>do these differences maintain themselves, or does it take energy to keep them?</b></p>
   <p>The <b>Gibbs-Donnan</b> rule is the tool for answering it. It says how ions distribute on the two sides of a barrier when everything is passive and one side holds charges that cannot cross, such as proteins. If the measured concentrations obey it, the difference is compatible with a passive equilibrium. If they break it, something is spending energy.</p>
 
+  <p>The starting point is a simple condition. <b>In a system at equilibrium, every species that can cross the barrier has the same electrochemical potential on both sides</b>: μ̃<sub>1</sub> = μ̃<sub>2</sub>. The comparison is species by species (K⁺ with K⁺, Cl⁻ with Cl⁻) and concerns only what crosses: proteins, which cannot cross, may stay different, and that is where the asymmetry comes from. We impose this condition at the two barriers of the three compartments and compare the result with measured values.</p>
+  <figure class="w"><iframe class="ph" src="../w/16-bilancio.html" title="The three compartments and the thermodynamic balance of ions" loading="lazy"></iframe></figure>
+
+  <h3>How we read it today</h3>
+  <p>The cell is not at equilibrium: it lives in a <b>steady state</b>. The Na⁺/K⁺ pump expels 3 Na⁺ and brings in 2 K⁺ per ATP; passive leaks through channels bring the ions back; volume stays stable because Na⁺, kept outside, balances the proteins trapped inside (the <b>pump-leak</b> model). The resting potential is calculated with the <b>Goldman–Hodgkin–Katz equation</b> (GHK), which weights each ion by its permeability. Donnan’s rule remains the tool for telling, ion by ion and barrier by barrier, what is passive and what is not.</p>
+
+  <h3>How we got to this question</h3>
   <aside class="hist" id="storia-donnan">
     <details><summary class="ht">📜 How we got to this question</summary>
     <ul>
@@ -359,82 +366,10 @@ dialog.lxd::backdrop{background:rgba(14,21,27,.55)}
       <p style="font-size:.85rem;color:var(--mut)">The rate of 12 stimuli per second is chosen to match the rotor’s 12 turns per second; conduction velocity and impulse duration are typical, rounded values for frog nerve.</p>
     </div>
   </dialog>
-
-  <div class="gdbox" style="border-left:5px solid #8E1D4A">
-  <h3>A · The criterion: what does it cost to move an ion?</h3>
-  <p>For a nineteenth-century physiologist the question “passive or active?” was already a question of thermodynamics. The cost of moving an ion is measured by the <b>electrochemical potential</b>, which adds up the push of concentration and the electrical push:</p>
-  <p class="gdf"><span style="color:#8E1D4A">μ̃</span> = <span style="color:#55697A">μ°</span> + <span style="color:#5F5E5A">R</span>·<span style="color:#BA7517">T</span>·ln <span style="color:#C2571A">c</span> + <span style="color:#3C3489">z</span>·<span style="color:#993556">F</span>·V</p>
-  <ul>
-    <li><b style="color:#8E1D4A">μ̃</b> = electrochemical potential of the ion [M L² T⁻² N⁻¹], J/mol (J = kg·m²/s²)</li>
-    <li><b style="color:#55697A">μ°</b> = standard chemical potential, the same on both sides [M L² T⁻² N⁻¹], J/mol</li>
-    <li><b style="color:#5F5E5A">R</b> = gas constant [M L² T⁻² Θ⁻¹ N⁻¹], 8.314 J/(mol·K)</li>
-    <li><b style="color:#BA7517">T</b> = absolute temperature [Θ], K</li>
-    <li><b style="color:#C2571A">c</b> = concentration of the ion [N L⁻³], mmol/L</li>
-    <li><b style="color:#3C3489">z</b> = valence of the ion, with its sign [1] (K⁺ = +1, Cl⁻ = −1)</li>
-    <li><b style="color:#993556">F</b> = Faraday constant [I T N⁻¹], 96,485 C/mol (C = A·s)</li>
-    <li><b>V</b> = electrical potential of the side considered [M L² T⁻³ I⁻¹], V (V = J/C)</li>
-  </ul>
-  <p>Two cases:</p>
-  <ul>
-    <li><b>Passive equilibrium</b>: for every ion that crosses the barrier Δ<span style="color:#8E1D4A">μ̃</span> = 0. Moving it costs nothing, and keeping the difference needs no energy.</li>
-    <li><b>Active steady state</b>: Δ<span style="color:#8E1D4A">μ̃</span> ≠ 0. The ion tends to move; if the difference persists, something brings it back by spending energy (ATP).</li>
-  </ul>
-  </div>
-
-  <div class="gdbox" style="border-left:5px solid #6A3A96">
-  <h3>B · Donnan’s rule</h3>
-  <p>Take two ions that both cross the barrier, K⁺ and Cl⁻, with negative charges inside (<i>i</i>) that cannot get out. If everything is passive:</p>
-  <p class="gdf"><span style="color:#6A3A96">[K⁺]<sub>i</sub></span> · <span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span> = <span style="color:#6A3A96">[K⁺]<sub>o</sub></span> · <span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span></p>
-  <ul>
-    <li><b style="color:#6A3A96">[K⁺]<sub>i</sub>, [K⁺]<sub>o</sub></b> = potassium concentration inside and outside [N L⁻³], mmol/L</li>
-    <li><b style="color:#1D7F5E">[Cl⁻]<sub>i</sub>, [Cl⁻]<sub>o</sub></b> = chloride concentration inside and outside [N L⁻³], mmol/L</li>
-    <li><b style="color:#1456A8">V<sub>m</sub></b> (in the steps) = membrane potential, inside minus outside [M L² T⁻³ I⁻¹], V</li>
-  </ul>
-  <p>Steps:</p>
-  <ol>
-    <li><b>K⁺ at equilibrium</b> (<span style="color:#3C3489">z</span> = +1): Δ<span style="color:#8E1D4A">μ̃</span> = <span style="color:#5F5E5A">R</span>·<span style="color:#BA7517">T</span>·ln(<span style="color:#6A3A96">[K⁺]<sub>i</sub></span>/<span style="color:#6A3A96">[K⁺]<sub>o</sub></span>) + <span style="color:#993556">F</span>·<span style="color:#1456A8">V<sub>m</sub></span> = 0, so <span style="color:#1456A8">V<sub>m</sub></span> = (<span style="color:#5F5E5A">R</span>·<span style="color:#BA7517">T</span>/<span style="color:#993556">F</span>)·ln(<span style="color:#6A3A96">[K⁺]<sub>o</sub></span>/<span style="color:#6A3A96">[K⁺]<sub>i</sub></span>). This is the <b>Nernst equation</b> for potassium.</li>
-    <li><b>Cl⁻ at equilibrium</b> (<span style="color:#3C3489">z</span> = −1): <span style="color:#5F5E5A">R</span>·<span style="color:#BA7517">T</span>·ln(<span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span>/<span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span>) − <span style="color:#993556">F</span>·<span style="color:#1456A8">V<sub>m</sub></span> = 0, so <span style="color:#1456A8">V<sub>m</sub></span> = (<span style="color:#5F5E5A">R</span>·<span style="color:#BA7517">T</span>/<span style="color:#993556">F</span>)·ln(<span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span>/<span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span>).</li>
-    <li><b>One barrier, one potential</b>: setting them equal, ln(<span style="color:#6A3A96">[K⁺]<sub>o</sub></span>/<span style="color:#6A3A96">[K⁺]<sub>i</sub></span>) = ln(<span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span>/<span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span>), that is <span style="color:#6A3A96">[K⁺]<sub>o</sub></span>/<span style="color:#6A3A96">[K⁺]<sub>i</sub></span> = <span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span>/<span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span>, that is <span style="color:#6A3A96">[K⁺]<sub>i</sub></span>·<span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span> = <span style="color:#6A3A96">[K⁺]<sub>o</sub></span>·<span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span>.</li>
-  </ol>
-  <p>Nernst concerns one ion. Donnan says that, if everything is passive, <b>all</b> the ions that cross must be at equilibrium with the same potential, and this ties their concentrations together in pairs: the <b>cross product</b>. Proteins do not appear in the formula, but they create the difference: since they cannot cross, their charge imbalance must be offset by the ions that can.</p>
-  </div>
-
-  <div class="gdbox" style="border-left:5px solid #B03A3A">
-  <h3>C · The test at the two barriers</h3>
-  <p><b>1. Plasma | interstitium (capillary wall).</b> Proteins stay in plasma; small ions cross. Direct measurements in the interstitium are difficult, but the values expected at equilibrium differ from plasma by about 3%: for plasma <span style="color:#B03A3A">[Na⁺]</span> 142 and <span style="color:#1D7F5E">[Cl⁻]</span> 108 mmol/L, for the interstitium about 138 and 111 mmol/L. Products: 142 × 108 ≈ 138 × 111 ≈ 15,300 (mmol/L)². <b>It holds</b>: between plasma and interstitium there is a true Donnan equilibrium, passive. The factor for monovalent cations, about 0.97, is the same one used in dialysis. Practical consequence: plasma holds back a few mmol/L of extra cations, and its oncotic pressure exceeds that of the proteins alone.</p>
-  <p><b>2. Interstitium | cell (cell membrane).</b> Classic values for frog skeletal muscle:</p>
-  <div class="tscroll" style="max-width:38rem"><table class="gdt">
-    <tr><th>Ion</th><th>inside (mmol/L)</th><th>outside (mmol/L)</th><th>Nernst at 20 °C</th></tr>
-    <tr><td><span style="color:#6A3A96">K⁺</span></td><td>124</td><td>2.25</td><td>≈ −101 mV</td></tr>
-    <tr><td><span style="color:#1D7F5E">Cl⁻</span></td><td>1.5</td><td>77.5</td><td>≈ −100 mV</td></tr>
-    <tr><td><span style="color:#B03A3A">Na⁺</span></td><td>10.4</td><td>109</td><td>≈ +59 mV</td></tr>
-  </table></div>
-  <ul>
-    <li><span style="color:#6A3A96">K⁺</span> and <span style="color:#1D7F5E">Cl⁻</span>: <span style="color:#6A3A96">[K⁺]<sub>i</sub></span>·<span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span> = 124 × 1.5 = 186; <span style="color:#6A3A96">[K⁺]<sub>o</sub></span>·<span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span> = 2.25 × 77.5 ≈ 174 (mmol/L)². Almost equal: <b>compatible with a passive equilibrium</b>, and indeed the two Nernst potentials coincide, close to the resting potential (about −90 mV).</li>
-    <li><span style="color:#B03A3A">Na⁺</span> and <span style="color:#1D7F5E">Cl⁻</span>: <span style="color:#B03A3A">[Na⁺]<sub>i</sub></span>·<span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span> = 10.4 × 1.5 ≈ 16; <span style="color:#B03A3A">[Na⁺]<sub>o</sub></span>·<span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span> = 109 × 77.5 ≈ 8,450 (mmol/L)². About 500 times apart: <b>Na⁺ is not at equilibrium</b>. Its Nernst potential (+59 mV) is far from the resting potential; Na⁺ tends to enter, and if it stays out it is because the Na⁺/K⁺ pump expels it by spending ATP.</li>
-  </ul>
-  <p>Verdict: between plasma and interstitium, passive equilibrium; between interstitium and cell, an <b>active steady state</b>.</p>
-  </div>
-
-  <div class="gdbox" style="border-left:5px solid #BA7517">
-  <h3>D · Careful: holding does not mean being passive</h3>
-  <p>The cross product is a <b>necessary but not sufficient</b> condition.</p>
-  <ul>
-    <li><b>If it fails</b>, something is certainly active: this is the case of Na⁺ in the cell.</li>
-    <li><b>If it holds</b>, the distribution is compatible with a passive equilibrium, but that does not prove it. Two examples:
-      <ul>
-        <li><b>Na⁺ expelled by the pump behaves like an ion that cannot cross.</b> Outside the cell it becomes a “trapped” charge, like the proteins inside. K⁺ and Cl⁻ distribute in Donnan fashion precisely because the pump is working: this is the <i>double Donnan</i> of the pump-leak model. If the pump stops, Na⁺ enters, Cl⁻ and water follow, and the cell swells.</li>
-        <li><b>An electroneutral K⁺-Cl⁻ cotransporter</b>, such as KCC2 in neurons, moves the two ions together and drives the system towards <span style="color:#6A3A96">[K⁺]<sub>i</sub></span>·<span style="color:#1D7F5E">[Cl⁻]<sub>i</sub></span> = <span style="color:#6A3A96">[K⁺]<sub>o</sub></span>·<span style="color:#1D7F5E">[Cl⁻]<sub>o</sub></span>. Same number, but the mechanism is secondary active transport, powered by the K⁺ gradient that the pump creates.</li>
-      </ul></li>
-  </ul>
-  </div>
-
-  <h3>How we read it today</h3>
-  <p>The cell is not at equilibrium: it lives in a <b>steady state</b>. The Na⁺/K⁺ pump expels 3 Na⁺ and brings in 2 K⁺ per ATP; passive leaks through channels bring the ions back; volume stays stable because Na⁺, kept outside, balances the proteins trapped inside (the <b>pump-leak</b> model). The resting potential is calculated with the <b>Goldman–Hodgkin–Katz equation</b> (GHK), which weights each ion by its permeability. Donnan’s rule remains the tool for telling, ion by ion and barrier by barrier, what is passive and what is not.</p>
 </section>
 
 <section id="sources">
-  <details class="bibd"><summary><h2>Sources <span class="bibn">(9 entries)</span></h2></summary>
+  <details class="bibd"><summary><h2>Sources <span class="bibn">(12 entries)</span></h2></summary>
   <ol class="refs">
     <li>Donnan FG. Theorie der Membrangleichgewichte und Membranpotentiale bei Vorhandensein von nicht dialysierenden Elektrolyten. Ein Beitrag zur physikalisch-chemischen Physiologie. <i>Z Elektrochem</i> 1911;17:572–581. <a href="https://doi.org/10.1002/bbpc.19110171405">doi:10.1002/bbpc.19110171405</a></li>
     <li>Donnan FG, Harris AB. The osmotic pressure and conductivity of aqueous solutions of congo-red, and reversible membrane equilibria. <i>J Chem Soc Trans</i> 1911;99:1554. <a href="https://doi.org/10.1039/CT9119901554">doi:10.1039/CT9119901554</a></li>
@@ -445,6 +380,9 @@ dialog.lxd::backdrop{background:rgba(14,21,27,.55)}
     <li>Tosteson DC, Hoffman JF. Regulation of cell volume by active cation transport in high and low potassium sheep red cells. <i>J Gen Physiol</i> 1960;44(1):169–194. <a href="https://doi.org/10.1085/jgp.44.1.169">doi:10.1085/jgp.44.1.169</a></li>
     <li>Kay AR, Blaustein MP. Evolution of our understanding of cell volume regulation by the pump-leak mechanism. <i>J Gen Physiol</i> 2019;151(4):407–416. <a href="https://doi.org/10.1085/jgp.201812274">doi:10.1085/jgp.201812274</a></li>
     <li>Waniewski J, Pietribiasi M, Pstras L. Calculation of the Gibbs–Donnan factors for multi-ion solutions with non-permeating charge on both sides of a permselective membrane. <i>Sci Rep</i> 2021;11. <a href="https://doi.org/10.1038/s41598-021-00899-y">doi:10.1038/s41598-021-00899-y</a>. Plasma and interstitial values in section C.</li>
+      <li>Hille B. <i>Ion Channels of Excitable Membranes</i>. 3rd ed. Sunderland (MA): Sinauer; 2001. Table 1.3 (mammalian skeletal muscle), p. 17. Values in calculation 2, rounded.</li>
+    <li>Ussing HH. The distinction by means of tracers between active transport and diffusion. <i>Acta Physiol Scand</i> 1949;19(1):43–56. <a href="https://doi.org/10.1111/j.1748-1716.1949.tb00633.x">doi:10.1111/j.1748-1716.1949.tb00633.x</a></li>
+    <li>Campion DS. Resting membrane potential and ionic distribution in fast- and slow-twitch mammalian muscle. <i>J Clin Invest</i> 1974;54(3):514–518. <a href="https://doi.org/10.1172/JCI107787">doi:10.1172/JCI107787</a>. Resting potential of human muscle between about −65 and −90 mV.</li>
   </ol>
   <p class="caveat">Indicative values, rounded for teaching.</p>
 </details>

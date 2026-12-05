@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulator: the three compartments and the thermodynamic balance of ions</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+:root{--text-muted:#8696A4;--bg-accent:#E3EDF9}
+body{padding:10px 12px 14px}
+button{font:inherit;font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid var(--border-strong);background:#FFFFFF;color:var(--text-primary);cursor:pointer}
+button:hover{background:#F1F4F7}
+button.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.md{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.pl{font-size:13px;padding:3px 10px;border-radius:999px}
+.lb{font-size:13px;color:var(--text-secondary)}
+canvas{width:100%;display:block}
+@media (max-width:600px){canvas{min-width:600px}html{overflow-x:auto}}
+.ro{font-size:14px;color:var(--text-secondary);margin:8px 0 0;line-height:1.55;text-align:justify;hyphens:auto}
+</style>
+</head>
+<body>
+<style>
+:root{--bg-success:#EAF3DE;--text-success:#27500A;--bg-danger:#FCEBEB;--text-danger:#791F1F;--bg-neutral:#F1F4F7}
+details.cx{border:1px solid var(--border-strong);border-radius:var(--radius);margin:10px 0;padding:0 12px;background:#FFFFFF}
+details.cx>summary{cursor:pointer;padding:10px 0;font-size:15px;font-weight:600}
+details.cx ol,details.cx ul{padding-left:20px;margin:6px 0}details.cx li{margin:6px 0;font-size:14px;line-height:1.6}
+details.cx p{font-size:14px;line-height:1.6;margin:6px 0;text-align:justify;hyphens:auto}
+details.cx ul.lg{font-size:13px;color:var(--text-secondary);margin:4px 0 8px;padding-left:18px}
+.fm{text-align:center!important;font-size:16px!important;margin:8px 0;line-height:1.8}
+.vk{font-size:14px;line-height:1.6;padding:8px 10px;border-radius:var(--radius);margin:8px 0 12px}
+.ok{background:var(--bg-success);color:var(--text-success)}.no{background:var(--bg-danger);color:var(--text-danger)}.wa{background:var(--bg-warning);color:var(--text-warning)}
+.y{color:var(--text-success);font-weight:600}.n{color:var(--text-danger);font-weight:600}
+.ms{font-size:14px;margin:6px 0;padding:6px 10px;border-left:3px solid #534AB7;background:var(--bg-neutral)}
+.st{font-size:14px;font-weight:600;margin:12px 0 4px!important}
+.nt{font-size:13px!important;color:var(--text-secondary)}
+table.cmp{border-collapse:collapse;font-size:14px;margin:6px 0 10px}table.cmp td,table.cmp th{padding:4px 12px;border-bottom:1px solid var(--border);text-align:right}table.cmp td:first-child,table.cmp th:first-child{text-align:left}
+sub{font-size:.72em}
+svg text{font-family:"IBM Plex Sans",system-ui,sans-serif}
+</style>
+<h2 class="sr-only" id="sr"></h2>
+<svg id="sv" viewBox="0 0 700 360" width="100%" role="img"><title id="svt"></title></svg>
+<p class="nt" id="cap" style="text-align:center;margin:2px 0 6px"></p>
+<div id="calc"></div>
+<script>
+(function(){
+const IT=document.documentElement.lang==='it',T=(a,b)=>IT?a:b,$=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const DEC=IT?',':'.',fmt=v=>String(v).replace('.',DEC),loc=IT?'it-IT':'en-GB';
+$('sr').textContent=T('I tre comparti a colonne, senza lucchetti né pompa; sotto, tre ragionamenti espandibili con gli stessi passaggi: parete del capillare, membrana cellulare, e l’attivo mascherato, in cui si ferma la pompa e si rifanno gli stessi conti.','The three compartments as columns, with no padlocks and no pump; below, three expandable lines of reasoning with the same steps: capillary wall, cell membrane, and the masked active case, in which the pump is stopped and the same calculations are redone.');
+$('svt').textContent=T('Tre comparti a colonne','Three compartments as columns');
+$('cap').textContent=T('Valori indicativi per litro d’acqua del comparto, vicini a quelli dei manuali.','Indicative values per litre of compartment water, close to textbook values.');
+const COL={Na:'#EFB93A',K:'#54C29A',Mg:'#B9A3E3',oc:'#C9C7BE',Cl:'#7DB6E8',HC:'#A9D58A',Pr:'#E78FB0',Or:'#F2A07B',oa:'#D3D1C7'};
+const LAB={Na:['Na⁺'],K:['K⁺'],Mg:['Mg²⁺'],oc:[T('altri','others')],Cl:['Cl⁻'],HC:['HCO₃⁻'],Pr:[T('proteine','proteins')],Or:T(['fosfati,','organici'],['phosphates,','organic']),oa:[T('altri','others')]};
+const REAL={p:{c:{Na:153,K:4,oc:4},a:{Cl:113,HC:27,Pr:17,oa:4},w:3},i:{c:{Na:145,K:4,oc:4},a:{Cl:120,HC:29,oa:4},w:11},c:{c:{Na:12,K:155,Mg:29},a:{Cl:4,HC:11,Pr:55,Or:126},w:28},psi:-90};
+const r=(152+Math.sqrt(152*152+4*149*149))/(2*149);
+const STOP=JSON.parse(JSON.stringify(REAL));STOP.c={c:{Na:145*r,K:4*r,Mg:29},a:{Cl:120/r,HC:29/r,Pr:55,Or:126},w:28};STOP.psi=-26.7*Math.log(r);
+const Y0=310,SC=0.92,WSC=3.2,CW=58;
+function mk(t,at,txt){const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(txt!==undefined)e.textContent=txt;return e;}
+function label(sv,cx,y,h,key,v){let lines=LAB[key].slice();const val=String(Math.round(v));
+if(h>=(lines.length+1)*12+4)lines.push(val);else if(h<lines.length*12+2){if(h>=14)lines=[lines[0]];else return;}
+const t=mk('text',{x:cx,'text-anchor':'middle','font-size':10.5,fill:'#2C2C2A'});const y0=y+h/2-(lines.length-1)*6+4;
+lines.forEach((l,i)=>t.appendChild(mk('tspan',{x:cx,y:y0+i*12},l)));sv.appendChild(t);}
+function chart(sv,d,showPsi,pump){while(sv.childNodes.length>1)sv.removeChild(sv.lastChild);
+sv.appendChild(mk('line',{x1:40,y1:Y0,x2:690,y2:Y0,stroke:'var(--border-strong)'}));
+for(const v of[0,100,200,300]){const y=Y0-v*SC;if(y<20)continue;sv.appendChild(mk('text',{x:34,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--text-secondary)'},v));}
+sv.appendChild(mk('text',{x:14,y:180,'font-size':11,fill:'var(--text-secondary)',transform:'rotate(-90 14 180)'},'mEq/L'));
+const X={p:52,i:256,c:470},NM={p:T('plasma','plasma'),i:T('interstizio','interstitium'),c:T('cellula','cell')};
+for(const s of['p','i','c']){const x=X[s],dd=d[s];
+const wh=dd.w*WSC;sv.appendChild(mk('rect',{x:x,y:Y0-wh,width:20,height:wh,fill:'#E6F1FB',stroke:'#85B7EB','stroke-dasharray':'3 3'}));
+sv.appendChild(mk('text',{x:x+10,y:Y0-wh-5,'text-anchor':'middle','font-size':11,fill:'#185FA5'},Math.round(dd.w)+' L'));
+for(const [g,ox] of[['c',26],['a',26+CW+4]]){let y=Y0;for(const key in dd[g]){const v=dd[g][key],h=v*SC;if(v<0.5)continue;y-=h;
+sv.appendChild(mk('rect',{x:x+ox,y:y,width:CW,height:h,fill:COL[key],stroke:'#FFFFFF','stroke-width':0.6}));label(sv,x+ox+CW/2,y,h,key,v);}
+if(g==='c'){const tot=Object.values(dd.c).reduce((a,b)=>a+b,0);sv.appendChild(mk('text',{x:x+26+CW+2,y:Math.max(14,Y0-tot*SC-6),'text-anchor':'middle','font-size':11,fill:'var(--text-secondary)'},Math.round(tot)));}}
+sv.appendChild(mk('text',{x:x+26+CW+2,y:Y0+18,'text-anchor':'middle','font-size':13,fill:'var(--text-primary)'},NM[s]));}
+const bar=(x,c,t)=>{sv.appendChild(mk('rect',{x:x,y:50,width:14,height:Y0-50,rx:4,fill:c}));sv.appendChild(mk('text',{x:x+7,y:180,'text-anchor':'middle','font-size':11,fill:'#FFFFFF',transform:'rotate(-90 '+(x+7)+' 180)'},t));};
+bar(222,'#C0504D',T('parete del capillare','capillary wall'));bar(436,'#2F6FB0',T('membrana cellulare','cell membrane'));
+if(showPsi){sv.appendChild(mk('text',{x:443,y:40,'text-anchor':'middle','font-size':12,fill:'#534AB7','font-weight':600},'Ψ₁ − Ψ₂ ≈ '+Math.round(d.psi)+' mV'));
+sv.appendChild(mk('text',{x:443,y:Y0+34,'text-anchor':'middle','font-size':11,fill:pump?'#1D9E75':'#A32D2D'},pump?T('pompa Na⁺/K⁺ attiva','Na⁺/K⁺ pump on'):T('pompa ferma (ouabaina)','pump stopped (ouabain)')));}}
+chart($('sv'),REAL,false);
+const c=(col,t)=>'<span style="color:'+col+'">'+t+'</span>',b=(col,t)=>'<b style="color:'+col+'">'+t+'</b>';
+const CM='#8E1D4A',CP='#534AB7',CR='#5F5E5A',CT='#D85A30',CF='#D4537E',CZ='#993C1D',NA='#B07A00',KK='#1F8A63',CL='#2F7FC0';
+const MU=c(CM,'μ̃'),P1=c(CP,'Ψ<sub>1</sub>'),P2=c(CP,'Ψ<sub>2</sub>'),R=c(CR,'R'),TT=c(CT,'T'),F=c(CF,'F'),Z=c(CZ,'z'),RTF='('+R+TT+'/'+F+')',DP=P1+' − '+P2;
+const nf=(v,d)=>(v>0?'+':'')+v.toFixed(d).replace('.',DEC).replace('-','−');
+const q=(col,n,i)=>c(col,'['+n+']<sub>'+i+'</sub>');
+function deriv(cn,cc,an,ac){const C1=q(cc,cn,1),C2=q(cc,cn,2),A1=q(ac,an,1),A2=q(ac,an,2);
+return '<p class="fm">'+MU+'<sub>1</sub> = '+MU+'<sub>2</sub></p><ol>'+
+'<li><b>'+T('Espando il potenziale elettrochimico','I expand the electrochemical potential')+'</b> '+T('per uno ione X di valenza','for an ion X of valence')+' '+Z+': '+c('#55697A','μ<sub>0</sub>')+' + '+R+TT+' ln [X]<sub>1</sub> + '+Z+F+P1+' = '+c('#55697A','μ<sub>0</sub>')+' + '+R+TT+' ln [X]<sub>2</sub> + '+Z+F+P2+'</li>'+
+'<li><b>'+T('Nernst per il catione','Nernst for the cation')+'</b> ('+cn+', '+Z+' = +1): '+DP+' = '+RTF+' ln ('+C2+'/'+C1+')</li>'+
+'<li><b>'+T('Nernst per l’anione','Nernst for the anion')+'</b> ('+an+', '+Z+' = −1): '+DP+' = '+RTF+' ln ('+A1+'/'+A2+')</li>'+
+'<li><b>'+T('Il potenziale è uno solo','There is only one potential')+'</b>: '+T('uguaglio','I set them equal')+' → '+C2+'/'+C1+' = '+A1+'/'+A2+', '+T('cioè','that is')+' '+C1+'·'+A1+' = '+C2+'·'+A2+'</li></ol>';}
+const LEG='<ul class="lg"><li>'+b(CM,'μ̃')+' = '+T('potenziale elettrochimico','electrochemical potential')+' [M L² T⁻² N⁻¹], J/mol (J = kg·m²/s²); '+b('#55697A','μ<sub>0</sub>')+' = '+T('potenziale chimico standard, uguale ai due lati','standard chemical potential, the same on both sides')+'</li><li>'+b(CR,'R')+' = '+T('costante dei gas','gas constant')+' [M L² T⁻² Θ⁻¹ N⁻¹], '+fmt('8.314')+' J/(mol·K)</li><li>'+b(CT,'T')+' = '+T('temperatura assoluta','absolute temperature')+' [Θ], 310 K (37 °C)</li><li>'+b(CF,'F')+' = '+T('costante di Faraday','Faraday constant')+' [I T N⁻¹], '+T('96 485','96,485')+' C/mol (C = A·s); '+T('a 37 °C','at 37 °C')+' '+RTF+' ≈ '+fmt('26.7')+' mV</li><li>'+b(CZ,'z')+' = '+T('valenza con il segno','valence with its sign')+' [1]</li><li>'+b(CP,'Ψ')+' = '+T('potenziale elettrico del compartimento','electrical potential of the compartment')+' [M L² T⁻³ I⁻¹], V (V = J/C)</li><li>[X] = '+T('concentrazione','concentration')+' [N L⁻³], mmol/L: '+b(NA,'Na⁺')+', '+b(KK,'K⁺')+', '+b(CL,'Cl⁻')+'</li></ul>';
+const s1=v=>String(Math.round(v*10)/10).replace('.',DEC);
+function nern(n,col,z,v1,v2,cmp){const e=26.7*Math.log(z>0?v2/v1:v1/v2);const fr=z>0?c(col,s1(v2))+'/'+c(col,s1(v1)):c(col,s1(v1))+'/'+c(col,s1(v2));
+return '<li><b>'+n+'</b>: '+DP+' = '+fmt('26.7')+' · ln ('+fr+') ≈ <b>'+nf(e,1)+' mV</b>. '+cmp+'</li>';}
+function cross(cn,cc,c1,c2,an,ac,a1,a2,cmp){return '<li><b>'+T('Prodotti crociati','Cross products')+'</b> ('+cn+' · '+an+'): '+T('lato','side')+' 1 '+c(cc,s1(c1))+' · '+c(ac,s1(a1))+' ≈ '+Math.round(c1*a1).toLocaleString(loc)+'; '+T('lato','side')+' 2 '+c(cc,s1(c2))+' · '+c(ac,s1(a2))+' ≈ '+Math.round(c2*a2).toLocaleString(loc)+' (mmol/L)². '+cmp+'</li>';}
+const S=REAL,X=STOP,Y='<span class="y">',N='<span class="n">',E='</span>';
+const M90=T('Misurato −90: ','Measured −90: ');
+const b1='<details class="cx"><summary>'+T('Calcolo 1 · Parete del capillare','Calculation 1 · Capillary wall')+'</summary><p>'+T('Lato 1 = plasma, lato 2 = interstizio. Le proteine restano nel plasma; Na⁺ e Cl⁻ passano.','Side 1 = plasma, side 2 = interstitium. Proteins stay in plasma; Na⁺ and Cl⁻ cross.')+'</p>'+deriv('Na⁺',NA,'Cl⁻',CL)+LEG+
+'<p class="st">'+T('Verifica con i valori del grafico','Check against the values in the chart')+'</p><div class="ms"><b>'+T('Potenziale misurato','Measured potential')+'</b> '+DP+': '+T('non si misura di routine, è dell’ordine di 1 mV. Il confronto si fa <b>tra i due ioni</b>: se sono in equilibrio, devono dare lo stesso valore.','not measured routinely; it is of the order of 1 mV. The comparison is made <b>between the two ions</b>: if they are at equilibrium, they must give the same value.')+'</div><ol>'+
+nern('Na⁺',NA,1,S.p.c.Na,S.i.c.Na,'')+nern('Cl⁻',CL,-1,S.p.a.Cl,S.i.a.Cl,T('Uguale a quello del Na⁺ entro 0,2 mV: ','Equal to that of Na⁺ within 0.2 mV: ')+Y+T('✓ concordano.','✓ they agree.')+E)+
+cross('Na⁺',NA,S.p.c.Na,S.i.c.Na,'Cl⁻',CL,S.p.a.Cl,S.i.a.Cl,T('Differenza sotto l’1%. ','Difference under 1%. ')+Y+'✓'+E)+'</ol>'+
+'<div class="vk ok"><b>'+T('Torna.','It holds.')+'</b> '+T('Tra plasma e interstizio c’è un equilibrio di Donnan (circa −1,5 mV, plasma negativo).','Between plasma and interstitium there is a Donnan equilibrium (about −1.5 mV, plasma negative).')+'</div></details>';
+const clNote='<p class="nt">'+T('Attenzione: nelle tabelle dei manuali il Cl⁻ dentro la fibra è spesso <b>calcolato</b> supponendo −90 mV e Cl⁻ in equilibrio. Allora la coincidenza del Cl⁻ è attesa per costruzione e non è una prova; la prova vera viene dal K⁺ e dal Na⁺, misurati. Nelle misure sull’uomo il potenziale di riposo va da circa −65 a −90 mV.','Careful: in textbook tables the Cl⁻ inside the fibre is often <b>calculated</b> assuming −90 mV and Cl⁻ at equilibrium. Then the Cl⁻ match is expected by construction and is not evidence; the real evidence comes from K⁺ and Na⁺, which are measured. In human measurements the resting potential ranges from about −65 to −90 mV.')+'</p>';
+const b2='<details class="cx"><summary>'+T('Calcolo 2 · Membrana cellulare','Calculation 2 · Cell membrane')+'</summary><p>'+T('Lato 1 = cellula (muscolo scheletrico), lato 2 = interstizio. Proteine e fosfati organici restano dentro; Na⁺, K⁺ e Cl⁻ in linea di principio passano.','Side 1 = cell (skeletal muscle), side 2 = interstitium. Proteins and organic phosphates stay inside; Na⁺, K⁺ and Cl⁻ can in principle cross.')+'</p>'+deriv('K⁺',KK,'Cl⁻',CL)+LEG+
+'<p class="st">'+T('Verifica con i valori del grafico','Check against the values in the chart')+'</p><div class="ms"><b>'+T('Potenziale misurato','Measured potential')+'</b> '+DP+' '+T('con un microelettrodo nella fibra: <b>circa −90 mV</b>. Se uno ione è in equilibrio, il suo Nernst deve essere vicino a questo valore.','with a microelectrode in the fibre: <b>about −90 mV</b>. If an ion is at equilibrium, its Nernst potential must be close to this value.')+'</div><ol>'+
+nern('K⁺',KK,1,S.c.c.K,S.i.c.K,M90+Y+T('✓ vicino','✓ close')+E+' (8 mV).')+nern('Cl⁻',CL,-1,S.c.a.Cl,S.i.a.Cl,M90+Y+T('✓ coincide.','✓ it matches.')+E)+nern('Na⁺',NA,1,S.c.c.Na,S.i.c.Na,M90+N+T('✗ oltre 150 mV, segno opposto.','✗ over 150 mV away, opposite sign.')+E)+
+cross('K⁺',KK,S.c.c.K,S.i.c.K,'Cl⁻',CL,S.c.a.Cl,S.i.a.Cl,T('Stesso ordine di grandezza. ','Same order of magnitude. ')+Y+'✓'+E)+cross('Na⁺',NA,S.c.c.Na,S.i.c.Na,'Cl⁻',CL,S.c.a.Cl,S.i.a.Cl,T('Circa 360 volte. ','About 360 times apart. ')+N+'✗'+E)+'</ol>'+clNote+
+'<div class="vk no"><b>'+T('Non torna.','It does not hold.')+'</b> '+T('K⁺ e Cl⁻ sono compatibili con un equilibrio, il Na⁺ no: la cellula è in uno stato stazionario attivo.','K⁺ and Cl⁻ are compatible with an equilibrium, Na⁺ is not: the cell is in an active steady state.')+'</div></details>';
+const ps=Math.round(X.psi);
+const b3='<details class="cx" id="d3"><summary>'+T('Calcolo 3 · E se i crociati tornano? L’attivo mascherato','Calculation 3 · What if the cross products hold? The masked active case')+'</summary>'+
+'<p>'+T('Il prodotto crociato è una condizione <b>necessaria ma non sufficiente</b>: se non torna c’è di sicuro qualcosa di attivo; se torna, l’equilibrio passivo è solo <b>possibile</b>. Prendiamo il caso che torna, K⁺ e Cl⁻ alla membrana, e rifacciamo gli stessi passaggi.','The cross product is a <b>necessary but not sufficient</b> condition: if it fails, something is certainly active; if it holds, a passive equilibrium is only <b>possible</b>. Take the case that holds, K⁺ and Cl⁻ at the membrane, and redo the same steps.')+'</p>'+
+'<p class="st">'+T('1 · Rivediamo i tre comparti','1 · Back to the three compartments')+'</p><div style="display:flex;gap:8px;margin:4px 0"><button id="pa" class="on">'+T('Pompa attiva','Pump on')+'</button><button id="pf">'+T('Ferma la pompa','Stop the pump')+'</button></div>'+
+'<svg id="sv3" viewBox="0 0 700 360" width="100%" role="img"><title>'+T('Tre comparti, pompa attiva o ferma','Three compartments, pump on or stopped')+'</title></svg>'+
+'<p class="st">'+T('2 · Pompa attiva: stesse condizioni, ','2 · Pump on: same conditions, ')+MU+'<sub>1</sub> = '+MU+'<sub>2</sub> '+T('per K⁺ e Cl⁻','for K⁺ and Cl⁻')+'</p><div class="ms"><b>'+T('Potenziale misurato','Measured potential')+'</b> '+DP+': '+T('circa','about')+' −90 mV.</div><ol>'+
+nern('K⁺',KK,1,S.c.c.K,S.i.c.K,M90+Y+T('✓ vicino','✓ close')+E+' (8 mV).')+nern('Cl⁻',CL,-1,S.c.a.Cl,S.i.a.Cl,M90+Y+T('✓ coincide.','✓ it matches.')+E)+
+cross('K⁺',KK,S.c.c.K,S.i.c.K,'Cl⁻',CL,S.c.a.Cl,S.i.a.Cl,T('Stesso ordine di grandezza. ','Same order of magnitude. ')+Y+'✓'+E)+'</ol>'+
+'<div class="vk ok"><b>'+T('K⁺ e Cl⁻ tornano.','K⁺ and Cl⁻ hold.')+'</b> '+T('Guardando solo loro, sembrerebbe un equilibrio passivo.','Looking at them alone, it would look like a passive equilibrium.')+'</div>'+
+'<p class="st">'+T('3 · Fermo la pompa e rifaccio gli stessi conti','3 · I stop the pump and redo the same calculations')+'</p><p>'+T('Senza pompa il Na⁺ non è più tenuto fuori: entra, il potenziale crolla, il K⁺ esce, il Cl⁻ entra. Il sistema scivola verso l’equilibrio di Donnan di tutti gli ioni (qui con l’acqua tenuta ferma).','Without the pump Na⁺ is no longer kept out: it enters, the potential collapses, K⁺ leaves, Cl⁻ enters. The system slides towards the Donnan equilibrium of all the ions (here with water held still).')+'</p><div class="ms"><b>'+T('Nuovo potenziale','New potential')+'</b> '+DP+': '+T('circa','about')+' '+ps+' mV.</div><ol>'+
+nern('K⁺',KK,1,X.c.c.K,X.i.c.K,T('Nuovo potenziale ','New potential ')+ps+': '+Y+T('✓ coincide.','✓ it matches.')+E)+nern('Cl⁻',CL,-1,X.c.a.Cl,X.i.a.Cl,Y+T('✓ coincide.','✓ it matches.')+E)+nern('Na⁺',NA,1,X.c.c.Na,X.i.c.Na,Y+T('✓ ora torna anche il Na⁺','✓ now Na⁺ holds too')+E+T(', perché tutto è passivo.',', because everything is passive.'))+
+cross('K⁺',KK,X.c.c.K,X.i.c.K,'Cl⁻',CL,X.c.a.Cl,X.i.a.Cl,T('Identici. ','Identical. ')+Y+'✓'+E)+cross('Na⁺',NA,X.c.c.Na,X.i.c.Na,'Cl⁻',CL,X.c.a.Cl,X.i.a.Cl,T('Identici. ','Identical. ')+Y+'✓'+E)+'</ol>'+
+'<p class="st">'+T('4 · Il confronto tra prima e dopo','4 · Comparing before and after')+'</p>'+
+'<table class="cmp"><tr><th></th><th>'+T('pompa attiva','pump on')+'</th><th>'+T('pompa ferma','pump stopped')+'</th></tr>'+
+'<tr><td>'+T('crociato','cross product')+' K⁺ · Cl⁻</td><td>'+Y+T('✓ torna','✓ holds')+E+'</td><td>'+Y+T('✓ torna','✓ holds')+E+'</td></tr>'+
+'<tr><td>'+c(CP,'Ψ<sub>1</sub> − Ψ<sub>2</sub>')+'</td><td>−90 mV</td><td>≈ '+ps+' mV</td></tr>'+
+'<tr><td>'+c(KK,'[K⁺]<sub>1</sub>')+'</td><td>155</td><td>≈ '+Math.round(X.c.c.K)+'</td></tr>'+
+'<tr><td>'+c(CL,'[Cl⁻]<sub>1</sub>')+'</td><td>4</td><td>≈ '+Math.round(X.c.a.Cl)+'</td></tr>'+
+'<tr><td>'+c(NA,'[Na⁺]<sub>1</sub>')+'</td><td>12</td><td>≈ '+Math.round(X.c.c.Na)+'</td></tr></table>'+
+'<div class="vk wa"><b>'+T('Il crociato tornava prima e torna adesso, ma con numeri completamente diversi: questa è la prova che era un attivo mascherato.','The cross product held before and holds now, but with completely different numbers: this is the proof that it was a masked active case.')+'</b> '+T('Un equilibrio davvero passivo, tolta l’energia, resterebbe identico. Questo invece si è spostato: i −90 mV esistevano solo perché la pompa teneva fuori il Na⁺, che si comportava come una carica intrappolata all’esterno (<i>doppio Donnan</i>, modello pump-leak). E se si lascia muovere l’acqua, nello stato senza pompa la cellula si gonfia senza fermarsi.','A truly passive equilibrium, with the energy removed, would stay identical. This one moved instead: the −90 mV existed only because the pump kept Na⁺ out, and Na⁺ behaved like a charge trapped outside (<i>double Donnan</i>, pump-leak model). And if water is allowed to move, in the state without the pump the cell swells without stopping.')+'</div>'+
+'<p class="nt">'+T('Lo stesso inganno lo fa il cotrasportatore K⁺-Cl⁻ <b>KCC2</b> dei neuroni, che si ferma proprio quando ','The neuronal K⁺-Cl⁻ cotransporter <b>KCC2</b> plays the same trick: it stops exactly when ')+q(KK,'K⁺',1)+'·'+q(CL,'Cl⁻',1)+' = '+q(KK,'K⁺',2)+'·'+q(CL,'Cl⁻',2)+'. '+T('Senza fermare nulla, l’altra prova è misurare i flussi con traccianti radioattivi (rapporto dei flussi di Ussing, 1949).','Without stopping anything, the other test is to measure fluxes with radioactive tracers (Ussing’s flux ratio, 1949).')+'</p></details>';
+$('calc').innerHTML=b1+b2+b3;
+let pump=true,cur=JSON.parse(JSON.stringify(REAL));
+function lerp(a,t,k){for(const g of['c','a'])for(const key in t.c[g])a.c[g][key]+=(t.c[g][key]-a.c[g][key])*k;a.psi+=(t.psi-a.psi)*k;}
+function setP(p){pump=p;$('pa').classList.toggle('on',p);$('pf').classList.toggle('on',!p);}
+$('pa').onclick=()=>setP(true);$('pf').onclick=()=>setP(false);
+let drawn=false;
+function loop(){const d3=$('d3');if(d3.open){const before=JSON.stringify(cur.c);lerp(cur,pump?REAL:STOP,0.05);if(!drawn||JSON.stringify(cur.c)!==before){chart($('sv3'),cur,true,pump);drawn=true;}}else drawn=false;requestAnimationFrame(loop);}
+loop();
+})();
+</script>
+</body>
+</html>
