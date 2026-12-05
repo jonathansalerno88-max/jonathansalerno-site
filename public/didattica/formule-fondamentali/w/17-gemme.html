@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz: raccogli le gemme dei tre comparti</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+:root{--text-muted:#8696A4;--bg-accent:#E3EDF9}
+body{padding:10px 12px 14px}
+button{font:inherit;font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid var(--border-strong);background:#FFFFFF;color:var(--text-primary);cursor:pointer}
+button:hover{background:#F1F4F7}
+button.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.md{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.pl{font-size:13px;padding:3px 10px;border-radius:999px}
+.lb{font-size:13px;color:var(--text-secondary)}
+canvas{width:100%;display:block}
+@media (max-width:600px){canvas{min-width:600px}html{overflow-x:auto}}
+.ro{font-size:14px;color:var(--text-secondary);margin:8px 0 0;line-height:1.55;text-align:justify;hyphens:auto}
+</style>
+</head>
+<body>
+<style>
+.gems{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.gem{background:none;border:1px solid var(--border);border-radius:12px;padding:8px 4px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:var(--text-primary)}
+.gem:hover{border-color:var(--border-strong);background:#F7F9FB}
+.gem.sel{border-color:var(--border-accent);background:#F1F6FC}
+.gem svg{width:58px;height:54px;display:block;transition:opacity .4s,transform .4s}
+.gem .gn{font-size:13px;font-weight:600;line-height:1.2;text-align:center}
+.gem .gs{font-size:12px;color:var(--text-secondary);text-align:center;line-height:1.2}
+.gem.off svg{opacity:.22;filter:grayscale(.3)}
+.gem.on svg{opacity:1;animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.spk{animation:spk 2.4s ease-in-out infinite;transform-origin:center}
+@keyframes spk{0%,100%{opacity:0}40%,60%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.gem.on svg,.spk{animation:none}}
+.qz{border:1px solid var(--border-strong);border-radius:12px;padding:10px 14px 12px;margin-top:10px;background:#FFFFFF}
+.qz h3{margin:0 0 4px;font-size:15px}
+.qz .qn{font-size:12px;color:var(--text-secondary);margin:0 0 6px}
+.qz .qq{font-size:15px;line-height:1.55;margin:4px 0 8px;text-align:left}
+.op{display:block;width:100%;text-align:left;font:inherit;font-size:14px;line-height:1.45;padding:8px 12px;margin:6px 0;border-radius:10px;border:1px solid var(--border-strong);background:#FFFFFF;color:var(--text-primary);cursor:pointer}
+.op:hover:not([disabled]){background:#F3F6F9}
+.op.ok{border-color:#1F8A4C;background:#EAF6EE;color:#14532D}
+.op.no{border-color:#B03A3A;background:#FCEDED;color:#7A1F1F}
+.op[disabled]{cursor:default}
+.ex{font-size:14px;line-height:1.55;padding:8px 10px;border-radius:8px;background:#F1F4F7;margin:8px 0;text-align:justify;hyphens:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.nx{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--border-accent);background:var(--border-accent);color:#FFFFFF;cursor:pointer}
+.nx.sec{background:#FFFFFF;color:var(--text-accent)}
+.res{font-size:15px;line-height:1.55;margin:6px 0}
+.all{margin-top:10px;padding:10px 14px;border-radius:12px;background:#FDF6E3;border:1px solid #EBCB7A;color:#6B4A06;font-size:15px;line-height:1.5;text-align:center}
+.hint{font-size:13px;color:var(--text-secondary);margin:4px 0 0;text-align:center}
+.mut{position:relative;display:inline-block}.mut::after{content:"~";position:absolute;left:50%;top:-.42em;transform:translateX(-50%);font-size:.8em;line-height:1}
+.rs{background:none;border:0;color:var(--text-secondary);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;padding:0}
+</style>
+<h2 class="sr-only" id="sr"></h2>
+<div class="gems" id="gems"></div>
+<p class="hint" id="hint"></p>
+<div id="qz"></div>
+<div id="all"></div>
+<script>
+(function(){
+const IT=document.documentElement.lang==='it',T=(a,b)=>IT?a:b,$=i=>document.getElementById(i);
+$('sr').textContent=T('Quiz a gemme: quattro gemme colorate, una per ogni via di lettura dei tre comparti; con 5 risposte giuste su 5 la gemma si accende.','Gem quiz: four coloured gems, one for each way of reading the three compartments; with 5 correct answers out of 5 the gem lights up.');
+const KEY='js-gemme-tre-comparti';
+let got={};try{got=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){got={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(got));}catch(e){}}
+const B=(s)=>'<b>'+s+'</b>';
+const G=[
+{id:'blu',col:'#1456A8',n:T('Gemma blu','Blue gem'),s:T('la via di Edelman','Edelman’s way'),Q:[
+[T('Secondo l’equazione di Edelman, da che cosa dipende la concentrazione di Na⁺ nel plasma?','According to the Edelman equation, what does the plasma Na⁺ concentration depend on?'),
+ [T('Solo dal sodio totale del corpo','Only on total body sodium'),T('Da (Na⁺ scambiabile + K⁺ scambiabile) diviso l’acqua corporea totale','On (exchangeable Na⁺ + exchangeable K⁺) divided by total body water'),T('Solo dall’acqua corporea totale','Only on total body water'),T('Dal Na⁺ delle urine','On urine Na⁺')],1,
+ T('[Na⁺] ≈ (Naₑ + Kₑ) / TBW (total body water, acqua corporea totale). Contano insieme sodio e potassio scambiabili, perché il K⁺ dentro le cellule trattiene acqua quanto il Na⁺ fuori.','[Na⁺] ≈ (Naₑ + Kₑ) / TBW (total body water). Exchangeable sodium and potassium count together, because K⁺ inside cells holds water just as Na⁺ does outside.')],
+[T('Un paziente ha iponatriemia e ipokaliemia. Gli dai KCl e nient’altro. Che cosa ti aspetti per la [Na⁺] plasmatica?','A patient has hyponatraemia and hypokalaemia. You give KCl and nothing else. What do you expect for plasma [Na⁺]?'),
+ [T('Scende','It falls'),T('Non cambia: il K⁺ non c’entra con il Na⁺','It does not change: K⁺ has nothing to do with Na⁺'),T('Sale','It rises'),T('Sale solo se dai anche soluzione fisiologica','It rises only if you also give normal saline')],2,
+ T('Il K⁺ è al numeratore di Edelman: entra nelle cellule, ne esce Na⁺ (o entra meno acqua), e la [Na⁺] plasmatica sale. Va contato quando si calcola la velocità di correzione.','K⁺ is in the Edelman numerator: it enters cells, Na⁺ leaves them (or less water enters), and plasma [Na⁺] rises. It must be counted when estimating the correction rate.')],
+[T('Iponatriemia con paziente ipovolemico (mucose secche, tachicardia) e Na⁺ urinario < 20 mmol/L. Ipotesi più probabile?','Hyponatraemia in a hypovolaemic patient (dry mucosa, tachycardia) with urine Na⁺ < 20 mmol/L. Most likely hypothesis?'),
+ [T('Perdite extrarenali (diarrea, vomito) con rene che risparmia sodio','Extrarenal losses (diarrhoea, vomiting) with a sodium-sparing kidney'),T('SIADH','SIADH'),T('Eccesso di diuretico tiazidico in corso','Ongoing thiazide excess'),T('Insufficienza surrenalica con perdita renale di sodio','Adrenal insufficiency with renal sodium loss')],0,
+ T('Il rene sano, davanti a un volume basso, trattiene il sodio: Na⁺ urinario basso. Se il rene perdesse sodio (diuretici, insufficienza surrenalica) il Na⁺ urinario sarebbe alto.','A healthy kidney facing low volume retains sodium: low urine Na⁺. If the kidney were losing sodium (diuretics, adrenal insufficiency), urine Na⁺ would be high.')],
+[T('Iponatriemia in paziente euvolemico, osmolalità urinaria alta e Na⁺ urinario alto. Diagnosi più probabile?','Hyponatraemia in a euvolaemic patient, high urine osmolality and high urine Na⁺. Most likely diagnosis?'),
+ [T('Polidipsia primaria','Primary polydipsia'),T('Scompenso cardiaco','Heart failure'),T('Perdite gastrointestinali','Gastrointestinal losses'),T('<b>SIADH</b> (sindrome da inappropriata secrezione di ormone antidiuretico)','<b>SIADH</b> (syndrome of inappropriate antidiuretic hormone secretion)')],3,
+ T('Nella SIADH l’ADH trattiene acqua senza motivo: le urine sono concentrate pur con il plasma diluito, e il sodio introdotto viene eliminato. Nella polidipsia primaria invece le urine sono diluite.','In SIADH, ADH retains water for no reason: urine is concentrated despite dilute plasma, and the sodium taken in is excreted. In primary polydipsia, by contrast, urine is dilute.')],
+[T('Iponatriemia cronica: di quanto al massimo correggere la [Na⁺] nelle prime 24 ore?','Chronic hyponatraemia: by how much at most should [Na⁺] be corrected in the first 24 hours?'),
+ [T('Circa 10 mmol/L (8 se il rischio è alto)','About 10 mmol/L (8 if risk is high)'),T('Circa 20 mmol/L','About 20 mmol/L'),T('Fino alla normalità, cioè circa 140 mmol/L','Up to normal, about 140 mmol/L'),T('Non c’è un limite','There is no limit')],0,
+ T('Una correzione troppo rapida espone alla demielinizzazione osmotica: le cellule cerebrali, adattate all’ipotonia, perdono acqua troppo in fretta.','Correcting too fast risks osmotic demyelination: brain cells adapted to hypotonicity lose water too quickly.')]]},
+{id:'viola',col:'#6A3A96',n:T('Gemma viola','Purple gem'),s:T('la via di Donnan','Donnan’s way'),Q:[
+[T('In un sistema all’equilibrio, per quali specie il potenziale elettrochimico <span class="mut">μ</span> è uguale ai due lati di una barriera?','In a system at equilibrium, for which species is the electrochemical potential <span class="mut">μ</span> equal on both sides of a barrier?'),
+ [T('Per tutte, proteine comprese','For all of them, proteins included'),T('Per ogni specie che può attraversare la barriera, ciascuna con se stessa','For every species that can cross the barrier, each with itself'),T('Per tutte le specie tra loro: <span class="mut">μ</span> del K⁺ = <span class="mut">μ</span> del Cl⁻','For all species with each other: <span class="mut">μ</span> of K⁺ = <span class="mut">μ</span> of Cl⁻'),T('Solo per l’acqua','Only for water')],1,
+ T('Il confronto è specie per specie (il K⁺ con il K⁺) e riguarda solo ciò che passa. Le proteine non passano: il loro <span class="mut">μ</span> può restare diverso, ed è da lì che nasce l’asimmetria.','The comparison is species by species (K⁺ with K⁺) and concerns only what crosses. Proteins do not cross: their <span class="mut">μ</span> can stay different, and that is where the asymmetry comes from.')],
+[T('Dall’uguaglianza dei potenziali per K⁺ e per Cl⁻ con lo stesso Ψ₁ − Ψ₂ si ricava:','From equal potentials for K⁺ and for Cl⁻ with the same Ψ₁ − Ψ₂ one obtains:'),
+ [T('[K⁺]₁·[K⁺]₂ = [Cl⁻]₁·[Cl⁻]₂','[K⁺]₁·[K⁺]₂ = [Cl⁻]₁·[Cl⁻]₂'),T('[K⁺]₁ = [Cl⁻]₁','[K⁺]₁ = [Cl⁻]₁'),T('[K⁺]₁·[Cl⁻]₁ = [K⁺]₂·[Cl⁻]₂','[K⁺]₁·[Cl⁻]₁ = [K⁺]₂·[Cl⁻]₂'),T('[K⁺]₁ + [Cl⁻]₁ = [K⁺]₂ + [Cl⁻]₂','[K⁺]₁ + [Cl⁻]₁ = [K⁺]₂ + [Cl⁻]₂')],2,
+ T('Nernst per il catione e per l’anione danno lo stesso potenziale: [K⁺]₂/[K⁺]₁ = [Cl⁻]₁/[Cl⁻]₂, cioè il prodotto crociato.','Nernst for the cation and for the anion give the same potential: [K⁺]₂/[K⁺]₁ = [Cl⁻]₁/[Cl⁻]₂, that is, the cross product.')],
+[T('Nel muscolo il Nernst del Na⁺ è circa +66 mV, mentre il potenziale misurato è circa −90 mV. Che cosa se ne conclude?','In muscle the Na⁺ Nernst potential is about +66 mV, while the measured potential is about −90 mV. What follows?'),
+ [T('Il Na⁺ è in equilibrio passivo','Na⁺ is in passive equilibrium'),T('L’elettrodo è tarato male','The electrode is miscalibrated'),T('Il Na⁺ è un anione','Na⁺ is an anion'),T('Il Na⁺ non è in equilibrio: se resta fuori è perché qualcosa lo espelle spendendo energia','Na⁺ is not at equilibrium: if it stays out, something expels it by spending energy')],3,
+ T('Oltre 150 mV di distanza e segno opposto: il Na⁺ tende a entrare. La pompa Na⁺/K⁺ lo riporta fuori consumando ATP: stato stazionario attivo.','Over 150 mV apart and opposite sign: Na⁺ tends to enter. The Na⁺/K⁺ pump takes it back out using ATP: an active steady state.')],
+[T('Tra plasma e interstizio il prodotto crociato torna. Perché il plasma ha qualche mmol/L di cationi in più?','Between plasma and interstitium the cross product holds. Why does plasma have a few mmol/L more cations?'),
+ [T('Perché le proteine del plasma, cariche negative e trattenute nei vasi, richiamano cationi: equilibrio di Donnan, passivo','Because plasma proteins, negatively charged and kept in the vessels, attract cations: Donnan equilibrium, passive'),T('Perché la parete del capillare ha pompe Na⁺/K⁺','Because the capillary wall has Na⁺/K⁺ pumps'),T('Perché il plasma contiene più acqua','Because plasma contains more water'),T('Perché i cationi non attraversano la parete del capillare','Because cations do not cross the capillary wall')],0,
+ T('Le proteine non passano la parete: i loro anioni fissi trattengono cationi. Ne viene anche una pressione oncotica un po’ più alta di quella delle sole proteine.','Proteins do not cross the wall: their fixed anions hold cations back. This also makes the oncotic pressure slightly higher than that of the proteins alone.')],
+[T('K⁺ e Cl⁻ tornano con il prodotto crociato sia con la pompa attiva sia dopo averla fermata, ma con numeri completamente diversi. Che cosa dimostra?','K⁺ and Cl⁻ satisfy the cross product both with the pump on and after stopping it, but with completely different numbers. What does this show?'),
+ [T('Che K⁺ e Cl⁻ sono sempre passivi, quindi tutto è passivo','That K⁺ and Cl⁻ are always passive, so everything is passive'),T('Che era un attivo mascherato: l’equilibrio di prima poggiava sulla pompa','That it was a masked active case: the earlier equilibrium rested on the pump'),T('Che il prodotto crociato è sbagliato','That the cross product is wrong'),T('Niente: il confronto prima/dopo non serve','Nothing: the before/after comparison is useless')],1,
+ T('Il crociato è necessario ma non sufficiente. Un equilibrio davvero passivo, tolta l’energia, resterebbe identico; questo si sposta, quindi era sostenuto dalla pompa.','The cross product is necessary but not sufficient. A truly passive equilibrium, with the energy removed, would stay identical; this one moves, so it was sustained by the pump.')]]},
+{id:'rosso',col:'#B03A3A',n:T('Gemma rossa','Red gem'),s:T('la via di Gamble','Gamble’s way'),Q:[
+[T('Come si calcola il gap anionico (AG)?','How is the anion gap (AG) calculated?'),
+ [T('AG = Na⁺ − (Cl⁻ + HCO₃⁻)','AG = Na⁺ − (Cl⁻ + HCO₃⁻)'),T('AG = Na⁺ + K⁺ + Cl⁻','AG = Na⁺ + K⁺ + Cl⁻'),T('AG = Cl⁻ − HCO₃⁻','AG = Cl⁻ − HCO₃⁻'),T('AG = 2 × Na⁺ + glucosio + urea','AG = 2 × Na⁺ + glucose + urea')],0,
+ T('<b>AG</b> (anion gap, gap anionico) = cationi misurati meno anioni misurati. L’ultima opzione è l’osmolalità calcolata, cioè la gemma verde.','<b>AG</b> (anion gap) = measured cations minus measured anions. The last option is calculated osmolality, that is, the green gem.')],
+[T('Na⁺ 140, Cl⁻ 100, HCO₃⁻ 24 mmol/L. Quanto vale il gap anionico?','Na⁺ 140, Cl⁻ 100, HCO₃⁻ 24 mmol/L. What is the anion gap?'),
+ [T('4 mEq/L','4 mEq/L'),T('24 mEq/L','24 mEq/L'),T('16 mEq/L','16 mEq/L'),T('264 mEq/L','264 mEq/L')],2,
+ T('140 − (100 + 24) = 16 mEq/L. L’intervallo di riferimento dipende dal laboratorio e dal metodo.','140 − (100 + 24) = 16 mEq/L. The reference interval depends on the laboratory and the method.')],
+[T('Il plasma è elettricamente neutro. Allora che cosa rappresenta il gap anionico?','Plasma is electrically neutral. So what does the anion gap represent?'),
+ [T('Un vero buco di cariche','A real hole in the charges'),T('Gli anioni non misurati meno i cationi non misurati','Unmeasured anions minus unmeasured cations'),T('L’acqua che manca nel plasma','The water missing from plasma'),T('Il potassio intracellulare','Intracellular potassium')],1,
+ T('Il gap non è un buco: le due colonne sono alte uguali. Manca solo quello che il laboratorio non misura: soprattutto albumina, poi fosfati e altri anioni, meno K⁺, Ca²⁺ e Mg²⁺.','The gap is not a hole: the two columns are equally tall. Only what the laboratory does not measure is missing: mainly albumin, then phosphates and other anions, minus K⁺, Ca²⁺ and Mg²⁺.')],
+[T('Qual è il principale anione non misurato del plasma, quello che pesa di più nel gap anionico?','What is the main unmeasured anion in plasma, the one that weighs most in the anion gap?'),
+ [T('Il cloro','Chloride'),T('Il bicarbonato','Bicarbonate'),T('Il lattato, sempre','Lactate, always'),T('L’albumina','Albumin')],3,
+ T('Per questo con l’albumina bassa il gap si abbassa e può nascondere un’acidosi a gap aumentato: va corretto per l’albumina.','This is why with low albumin the gap falls and can hide a high-gap acidosis: it must be corrected for albumin.')],
+[T('Acidosi metabolica con gap anionico aumentato. Quale causa è compatibile?','Metabolic acidosis with an increased anion gap. Which cause fits?'),
+ [T('Acidosi lattica','Lactic acidosis'),T('Diarrea','Diarrhoea'),T('Infusione abbondante di soluzione fisiologica','Large infusion of normal saline'),T('Acidosi tubulare renale','Renal tubular acidosis')],0,
+ T('Il lattato consuma HCO₃⁻ e prende il suo posto come anione non misurato: il gap sale. Nella diarrea, nella fisiologica e nell’acidosi tubulare il HCO₃⁻ perso è rimpiazzato dal Cl⁻: gap normale, acidosi ipercloremica.','Lactate consumes HCO₃⁻ and takes its place as an unmeasured anion: the gap rises. In diarrhoea, saline and renal tubular acidosis the lost HCO₃⁻ is replaced by Cl⁻: normal gap, hyperchloraemic acidosis.')]]},
+{id:'verde',col:'#1F8A4C',n:T('Gemma verde','Green gem'),s:T('la via di Worthley','Worthley’s way'),Q:[
+[T('Quale formula semplice, validata da Worthley e colleghi (1987), stima l’osmolalità del plasma, con i valori in mmol/L?','Which simple formula, validated by Worthley and colleagues (1987), estimates plasma osmolality, with values in mmol/L?'),
+ [T('Na⁺ + K⁺ + Cl⁻','Na⁺ + K⁺ + Cl⁻'),T('2 × Na⁺ + glucosio + urea','2 × Na⁺ + glucose + urea'),T('Na⁺ − (Cl⁻ + HCO₃⁻)','Na⁺ − (Cl⁻ + HCO₃⁻)'),T('Na⁺ × 2,1','Na⁺ × 2.1')],1,
+ T('Osm calcolata = 2 × Na⁺ + glucosio + urea, tutto in mmol/L. Se glucosio e azoto ureico sono in mg/dL vanno divisi per 18 e per 2,8.','Calculated Osm = 2 × Na⁺ + glucose + urea, all in mmol/L. If glucose and urea nitrogen are in mg/dL, divide by 18 and by 2.8.')],
+[T('Perché nella formula il sodio è moltiplicato per 2?','Why is sodium multiplied by 2 in the formula?'),
+ [T('Perché il Na⁺ ha due cariche','Because Na⁺ has two charges'),T('Perché metà del sodio è dentro le cellule','Because half the sodium is inside cells'),T('Per contare anche l’anione che lo accompagna (Cl⁻, HCO₃⁻)','To count the anion that accompanies it too (Cl⁻, HCO₃⁻)'),T('Per correggere l’errore del laboratorio','To correct for laboratory error')],2,
+ T('Le osmoli contano le particelle: ogni Na⁺ porta con sé un anione, quindi 2 particelle.','Osmoles count particles: each Na⁺ carries an anion with it, so 2 particles.')],
+[T('Na⁺ 140, glucosio 5, urea 5 mmol/L. Quanto vale l’osmolalità calcolata?','Na⁺ 140, glucose 5, urea 5 mmol/L. What is the calculated osmolality?'),
+ [T('150 mOsm/kg','150 mOsm/kg'),T('280 mOsm/kg','280 mOsm/kg'),T('290 mOsm/kg','290 mOsm/kg'),T('300 mOsm/kg','300 mOsm/kg')],2,
+ T('2 × 140 + 5 + 5 = 290 mOsm/kg.','2 × 140 + 5 + 5 = 290 mOsm/kg.')],
+[T('Osmolalità misurata 320, calcolata 290 mOsm/kg. Il gap osmolare di 30 fa pensare a:','Measured osmolality 320, calculated 290 mOsm/kg. An osmolar gap of 30 suggests:'),
+ [T('Iponatriemia diluizionale','Dilutional hyponatraemia'),T('Un osmolo non misurato, per esempio etanolo, metanolo o glicole etilenico','An unmeasured osmole, for example ethanol, methanol or ethylene glycol'),T('Ipoalbuminemia','Hypoalbuminaemia'),T('Un errore della formula, sempre','An error of the formula, always')],1,
+ T('Il gap osmolare (misurata − calcolata) aumenta quando nel plasma ci sono particelle che la formula non conta: soprattutto alcoli tossici.','The osmolar gap (measured − calculated) rises when plasma contains particles the formula does not count: above all, toxic alcohols.')],
+[T('Le tre colonne delle osmoli arrivano tutte a circa 300 mOsm/L d’acqua. Il plasma ne ha circa 1 in più: perché?','The three osmole columns all reach about 300 mOsm/L of water. Plasma has about 1 more: why?'),
+ [T('Perché il plasma contiene più glucosio','Because plasma contains more glucose'),T('Per un errore di misura','Because of a measurement error'),T('Perché la membrana cellulare blocca l’acqua','Because the cell membrane blocks water'),T('Per le proteine e gli ioni che trattengono (Gibbs-Donnan): è la pressione oncotica, circa 20 mmHg','Because of proteins and the ions they hold (Gibbs-Donnan): it is the oncotic pressure, about 20 mmHg')],3,
+ T('L’acqua passa le barriere finché le osmolalità sono pari. Quel mOsm/L in più del plasma è la pressione oncotica, che si oppone alla pressione idrostatica del capillare (Starling).','Water crosses the barriers until osmolalities are equal. Plasma’s small extra is the oncotic pressure, which opposes the capillary hydrostatic pressure (Starling).')]]}];
+function gemSvg(col,on){return '<svg viewBox="0 0 60 56" aria-hidden="true"><polygon points="12,5 48,5 58,19 30,53 2,19" fill="'+col+'" stroke="'+col+'" stroke-width="1.5" stroke-linejoin="round"/>'+
+'<polygon points="12,5 48,5 40,19 20,19" fill="#FFFFFF" opacity=".28"/><polygon points="2,19 20,19 30,53" fill="#FFFFFF" opacity=".14"/><polygon points="40,19 58,19 30,53" fill="#000000" opacity=".12"/>'+
+'<path d="M12 5 L20 19 L30 5 L40 19 L48 5 M2 19 H58 M20 19 L30 53 L40 19" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1"/>'+
+(on?'<path class="spk" d="M50 2 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z" fill="#FFFFFF" stroke="'+col+'" stroke-width=".6"/>':'')+'</svg>';}
+let cur=null,qi=0,score=0,answered=false;
+function renderGems(){const box=$('gems');box.innerHTML='';G.forEach(g=>{const b=document.createElement('button');b.type='button';b.className='gem '+(got[g.id]?'on':'off')+(cur===g?' sel':'');
+b.innerHTML=gemSvg(g.col,!!got[g.id])+'<span class="gn" style="color:'+g.col+'">'+g.n+'</span><span class="gs">'+g.s+'</span>';
+b.setAttribute('aria-label',g.n+', '+g.s+(got[g.id]?T(': raccolta',': collected'):T(': da raccogliere',': not collected yet')));
+b.onclick=()=>start(g);box.appendChild(b);});
+const n=G.filter(g=>got[g.id]).length;$('hint').innerHTML=n?T('Gemme raccolte: ','Gems collected: ')+n+'/4':T('Scegli una gemma: 5 domande, servono 5 risposte giuste su 5 per accenderla.','Pick a gem: 5 questions, you need 5 correct answers out of 5 to light it up.');
+$('all').innerHTML=n===4?'<div class="all">✨ <b>'+T('Hai raccolto tutte e quattro le gemme!','You have collected all four gems!')+'</b> '+T('Edelman, Donnan, Gamble e Worthley: hai padroneggiato i tre comparti.','Edelman, Donnan, Gamble and Worthley: you have mastered the three compartments.')+'<br><button class="rs" id="rs">'+T('ricomincia da capo','start again')+'</button></div>':'';
+if(n===4)$('rs').onclick=()=>{got={};save();cur=null;$('qz').innerHTML='';renderGems();};}
+function start(g){cur=g;qi=0;score=0;renderGems();showQ();}
+function showQ(){const g=cur,q=g.Q[qi];answered=false;
+let h='<div class="qz" style="border-color:'+g.col+'"><h3 style="color:'+g.col+'">'+g.n+' · '+g.s+'</h3><p class="qn">'+T('Domanda ','Question ')+(qi+1)+T(' di 5',' of 5')+' · '+T('giuste finora: ','correct so far: ')+score+'</p><p class="qq">'+q[0]+'</p>';
+q[1].forEach((o,i)=>{h+='<button type="button" class="op" data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+o+'</button>';});
+h+='<div id="fb"></div></div>';$('qz').innerHTML=h;
+$('qz').querySelectorAll('.op').forEach(b=>b.onclick=()=>answer(+b.dataset.i));}
+function answer(i){if(answered)return;answered=true;const g=cur,q=g.Q[qi],ok=i===q[2];if(ok)score++;
+$('qz').querySelectorAll('.op').forEach(b=>{const j=+b.dataset.i;b.disabled=true;if(j===q[2])b.classList.add('ok');else if(j===i)b.classList.add('no');});
+$('fb').innerHTML='<div class="ex"><b>'+(ok?T('Giusto. ','Correct. '):T('Non proprio. ','Not quite. '))+'</b>'+q[3]+'</div><div class="row"><button class="nx" id="nx">'+(qi<4?T('Domanda successiva →','Next question →'):T('Vedi il risultato','See the result'))+'</button></div>';
+$('nx').onclick=()=>{if(qi<4){qi++;showQ();}else finish();};}
+function finish(){const g=cur,win=score===5;if(win){got[g.id]=1;save();}
+$('qz').innerHTML='<div class="qz" style="border-color:'+g.col+'"><h3 style="color:'+g.col+'">'+g.n+'</h3><p class="res">'+(win?'<b>'+T('5 su 5: gemma raccolta!','5 out of 5: gem collected!')+'</b> '+T('Si è accesa qui sopra.','It has lit up above.'):T('Hai risposto bene a ','You answered ')+score+T(' domande su 5. Per accendere la gemma servono tutte e 5: rileggi la sezione e riprova.',' questions out of 5 correctly. To light the gem you need all 5: reread the section and try again.'))+'</p><div class="row"><button class="nx'+(win?' sec':'')+'" id="again">'+T('Riprova','Try again')+'</button><button class="nx sec" id="close">'+T('Chiudi','Close')+'</button></div></div>';
+$('again').onclick=()=>start(g);$('close').onclick=()=>{cur=null;$('qz').innerHTML='';renderGems();};renderGems();}
+renderGems();
+})();
+</script>
+</body>
+</html>
