@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulator: Donnan’s Congo red experiment</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+:root{--text-muted:#8696A4;--bg-accent:#E3EDF9}
+body{padding:10px 12px 14px}
+button{font:inherit;font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid var(--border-strong);background:#FFFFFF;color:var(--text-primary);cursor:pointer}
+button:hover{background:#F1F4F7}
+button.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.md{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.pl{font-size:13px;padding:3px 10px;border-radius:999px}
+.lb{font-size:13px;color:var(--text-secondary)}
+canvas{width:100%;display:block}
+@media (max-width:600px){canvas{min-width:600px}html{overflow-x:auto}}
+.ro{font-size:14px;color:var(--text-secondary);margin:8px 0 0;line-height:1.55;text-align:justify;hyphens:auto}
+</style>
+</head>
+<body>
+<style>
+.st{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.st button.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.sl{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px;color:var(--text-secondary)}
+.sl input{flex:1}
+.cap{font-size:14px;line-height:1.55;margin:8px 0 0;text-align:justify;hyphens:auto}
+.nb{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.nb div{background:#F1F4F7;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45}
+.nb b{font-size:15px}
+.mut{position:relative;display:inline-block}.mut::after{content:"~";position:absolute;left:50%;top:-.42em;transform:translateX(-50%);font-size:.8em;line-height:1}
+svg text{font-family:"IBM Plex Sans",system-ui,sans-serif}
+</style>
+<h2 class="sr-only" id="sr"></h2>
+<div class="st" id="st"></div>
+<svg id="sv" viewBox="0 0 680 330" width="100%" role="img"><title id="svt"></title></svg>
+<div class="sl" id="slw"><span id="sll"></span><input type="range" id="sl" min="2" max="100" step="1" value="20"><span id="slo" style="min-width:90px;color:var(--text-primary)"></span></div>
+<p class="cap" id="cap"></p>
+<div class="nb" id="nb"></div>
+<script>
+(function(){
+const IT=document.documentElement.lang==='it',T=(a,b)=>IT?a:b,$=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const DEC=IT?',':'.',f1=v=>(Math.round(v*10)/10).toFixed(1).replace('.',DEC),f0=v=>String(Math.round(v));
+$('sr').textContent=T('Animazione dell’esperimento di Donnan e Harris (1911): una soluzione di rosso Congo separata da una membrana di carta pergamena da una soluzione di cloruro di sodio; all’equilibrio il sale si distribuisce in modo diseguale.','Animation of Donnan and Harris’s experiment (1911): a Congo red solution separated by a parchment-paper membrane from a sodium chloride solution; at equilibrium the salt is unequally distributed.');
+$('svt').textContent=T('Rosso Congo, membrana e cloruro di sodio','Congo red, membrane and sodium chloride');
+$('sll').textContent=T('NaCl fuori','NaCl outside');
+const A=20; // mEq/L of Congo red charge inside (10 mmol/L of the divalent anion), illustrative
+const RTF=25.7, MMHG=18.6; // 25 °C: RT/F in mV; mmHg per mOsm/L
+let step=0,c=20,prog=0,last=performance.now(),parts=[],seed=7;
+function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+function eq(c){const cl=(-A+Math.sqrt(A*A+4*c*c))/2;return{cl:cl,na:cl+A};}
+const STEPS=[[T('1 · L’apparato','1 · The set-up'),T('A sinistra (lato 1) una soluzione di <b>rosso Congo</b>, un colorante: è il sale di sodio di un grosso anione con due cariche negative, troppo grande per passare. A destra (lato 2) acqua con <b>cloruro di sodio</b>. In mezzo una membrana di <b>carta pergamena</b>: lascia passare acqua, Na⁺ e Cl⁻, non l’anione del rosso Congo.','On the left (side 1) a solution of <b>Congo red</b>, a dye: it is the sodium salt of a large anion with two negative charges, too big to cross. On the right (side 2) water with <b>sodium chloride</b>. In between a <b>parchment-paper</b> membrane: it lets water, Na⁺ and Cl⁻ through, not the Congo red anion.')],
+[T('2 · Il sale entra','2 · The salt enters'),T('Il Cl⁻ è solo a destra: diffonde verso sinistra. Ma non può entrare da solo, perché lascerebbe cariche scoperte: ogni Cl⁻ che entra si porta dietro un Na⁺. Il sale entra a coppie.','Cl⁻ is only on the right: it diffuses to the left. But it cannot enter alone, because it would leave charges uncovered: each Cl⁻ that enters brings a Na⁺ with it. The salt enters in pairs.')],
+[T('3 · L’equilibrio','3 · Equilibrium'),T('L’ingresso si ferma prima che il sale sia uguale ai due lati. A sinistra c’è più Na⁺ (quello del colorante più quello entrato) e meno Cl⁻: il sale è distribuito in modo diseguale. Quello che diventa uguale è il prodotto [Na⁺]·[Cl⁻] ai due lati. Sposta il cursore: con poco sale l’asimmetria è forte, con molto sale si attenua.','The entry stops before the salt is equal on both sides. On the left there is more Na⁺ (the dye’s plus what entered) and less Cl⁻: the salt is unequally distributed. What becomes equal is the product [Na⁺]·[Cl⁻] on the two sides. Move the slider: with little salt the asymmetry is strong, with much salt it fades.')],
+[T('4 · Le conseguenze','4 · The consequences'),T('Due effetti misurabili. Il lato del colorante diventa <b>negativo</b>: è il potenziale di Donnan. E ha più particelle in soluzione: l’acqua entra e il liquido sale nel tubo, è una <b>pressione osmotica in eccesso</b>. Aggiungendo sale l’eccesso cala, come aveva visto Bayliss: per questo misurare la pressione osmotica del rosso Congo dava risultati che sembravano strani.','Two measurable effects. The dye side becomes <b>negative</b>: this is the Donnan potential. And it has more particles in solution: water enters and the liquid rises in the tube, an <b>excess osmotic pressure</b>. Adding salt lowers the excess, as Bayliss had seen: this is why measuring the osmotic pressure of Congo red gave results that looked strange.')]];
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[0];b.onclick=()=>go(i);$('st').appendChild(b);});
+function go(i){step=i;[...$('st').children].forEach((b,j)=>b.classList.toggle('on',j===i));$('cap').innerHTML=STEPS[i][1];$('slw').style.visibility=i>=2?'visible':'hidden';if(i===1)prog=0;if(i>=2)prog=1;if(i===0)prog=0;}
+$('sl').oninput=e=>{c=+e.target.value;};
+const L={x0:30,x1:320},R={x0:360,x1:650},Y0=70,Y1=290,MX=340;
+function mk(t,a,tx,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;(p||$('sv')).appendChild(e);return e;}
+function newP(kind,side){const b=side?R:L;return{k:kind,s:side,x:b.x0+10+rnd()*(b.x1-b.x0-20),y:Y0+12+rnd()*(Y1-Y0-24),vx:(rnd()-.5)*.6,vy:(rnd()-.5)*.6,cross:0};}
+function target(){const e=eq(c);const cl1=step===0?0:step===1?e.cl*prog:e.cl;return{na1:A+cl1,cl1:cl1,r1:A/2,na2:c,cl2:c};}
+const K=0.9; // particles per mmol/L
+function sync(){const t=target();const want={'na,0':t.na1,'cl,0':t.cl1,'r,0':t.r1,'na,1':t.na2,'cl,1':t.cl2};
+for(const key in want){const [k,s]=key.split(','),side=+s,n=Math.round(want[key]*K),have=parts.filter(p=>p.k===k&&p.s===side&&!p.gone);
+ if(have.length<n){for(let i=have.length;i<n;i++){const p=newP(k,side);if(step===1&&side===0&&k!=='r'){p.x=MX+8;p.cross=1;}parts.push(p);}}
+ else if(have.length>n){have.slice(n).forEach(p=>p.gone=1);}}
+parts=parts.filter(p=>!p.gone);}
+function draw(){const sv=$('sv');while(sv.childNodes.length>1)sv.removeChild(sv.lastChild);
+const t=target(),e=eq(c);
+mk('rect',{x:L.x0,y:Y0,width:L.x1-L.x0,height:Y1-Y0,rx:8,fill:'#FDECEC',stroke:'#C9878A'});
+mk('rect',{x:R.x0,y:Y0,width:R.x1-R.x0,height:Y1-Y0,rx:8,fill:'#EEF5FB',stroke:'#8FB3D3'});
+for(let y=Y0;y<Y1;y+=9)mk('line',{x1:MX-6,y1:y,x2:MX+6,y2:y+4,stroke:'#B8A27A','stroke-width':2});
+mk('rect',{x:MX-7,y:Y0,width:14,height:Y1-Y0,fill:'#E9DDBF',opacity:.55});
+mk('text',{x:MX,y:Y0-8,'text-anchor':'middle','font-size':11.5,fill:'#7A6538'},T('carta pergamena','parchment paper'));
+mk('text',{x:(L.x0+L.x1)/2+20,y:Y0-22,'text-anchor':'middle','font-size':13,'font-weight':600,fill:'#8E1D2C'},T('lato 1 · rosso Congo','side 1 · Congo red'));
+mk('text',{x:(R.x0+R.x1)/2,y:Y0-22,'text-anchor':'middle','font-size':13,'font-weight':600,fill:'#185FA5'},T('lato 2 · NaCl','side 2 · NaCl'));
+parts.forEach(p=>{const col=p.k==='na'?'#E0A21B':p.k==='cl'?'#2F7FC0':'#B3243A';
+ if(p.k==='r'){mk('circle',{cx:p.x,cy:p.y,r:7.5,fill:col,opacity:.92});mk('text',{x:p.x,y:p.y+3.5,'text-anchor':'middle','font-size':8.5,fill:'#FFFFFF','font-weight':700},'2−');}
+ else mk('circle',{cx:p.x,cy:p.y,r:3.4,fill:col});});
+if(step===3){const ex=t.na1+t.cl1+t.r1-(t.na2+t.cl2),h=Math.min(55,ex*2.2);
+ mk('rect',{x:L.x0+14,y:Y0-6-h,width:16,height:h+6,fill:'#F4C7C7',stroke:'#C9878A'});mk('text',{x:L.x0+38,y:Y0+18,'font-size':12,fill:'#8E1D2C','font-weight':600,'paint-order':'stroke',stroke:'#FFFFFF','stroke-width':4},T('pressione osmotica in eccesso','excess osmotic pressure')+' Δπ ≈ '+f0(ex*MMHG)+' mmHg');
+ mk('text',{x:L.x1-8,y:Y1-10,'text-anchor':'end','font-size':20,'font-weight':700,fill:'#8E1D2C'},'−');mk('text',{x:R.x0+8,y:Y1-10,'font-size':20,'font-weight':700,fill:'#185FA5'},'+');
+ mk('text',{x:L.x1-24,y:Y1-12,'text-anchor':'end','font-size':12.5,'font-weight':600,fill:'#534AB7','paint-order':'stroke',stroke:'#FFFFFF','stroke-width':4},'Ψ₁ − Ψ₂ ≈ '+f1(RTF*Math.log(t.na2/t.na1))+' mV');}
+mk('circle',{cx:40,cy:312,r:3.4,fill:'#E0A21B'});mk('text',{x:48,y:316,'font-size':11.5,fill:'var(--text-secondary)'},'Na⁺');
+mk('circle',{cx:90,cy:312,r:3.4,fill:'#2F7FC0'});mk('text',{x:98,y:316,'font-size':11.5,fill:'var(--text-secondary)'},'Cl⁻');
+mk('circle',{cx:140,cy:312,r:6,fill:'#B3243A'});mk('text',{x:150,y:316,'font-size':11.5,fill:'var(--text-secondary)'},T('anione del rosso Congo (2−), non passa','Congo red anion (2−), cannot cross'));
+mk('text',{x:670,y:316,'text-anchor':'end','font-size':11,fill:'var(--text-secondary)'},T('valori illustrativi','illustrative values'));
+const nb=$('nb');const M='<span class="mut">μ</span>';
+nb.innerHTML=step<2?'<div>'+T('Lato 1','Side 1')+': Na⁺ <b>'+f0(t.na1)+'</b> · Cl⁻ <b>'+f0(t.cl1)+'</b> mmol/L</div><div>'+T('Lato 2','Side 2')+': Na⁺ <b>'+f0(t.na2)+'</b> · Cl⁻ <b>'+f0(t.cl2)+'</b> mmol/L</div>':
+'<div>'+T('Lato 1','Side 1')+': Na⁺ <b>'+f1(t.na1)+'</b> · Cl⁻ <b>'+f1(t.cl1)+'</b> mmol/L</div><div>'+T('Lato 2','Side 2')+': Na⁺ <b>'+f1(t.na2)+'</b> · Cl⁻ <b>'+f1(t.cl2)+'</b> mmol/L</div>'+
+'<div>[Na⁺]₁·[Cl⁻]₁ = <b>'+f0(t.na1*t.cl1)+'</b><br>[Na⁺]₂·[Cl⁻]₂ = <b>'+f0(t.na2*t.cl2)+'</b> (mmol/L)²</div>'+
+'<div>'+T('rapporto','ratio')+' [Na⁺]₁/[Na⁺]₂ = [Cl⁻]₂/[Cl⁻]₁ = <b>'+(t.na1/t.na2).toFixed(2).replace('.',DEC)+'</b></div>';
+$('slo').textContent=f0(c)+' mmol/L';}
+function loop(now){const dt=Math.min(50,now-last);last=now;
+if(step===1&&prog<1)prog=Math.min(1,prog+dt/4500);
+sync();
+parts.forEach(p=>{const b=p.s?R:L;if(p.cross){p.x-=1.6;if(p.x<b.x1-12){p.cross=0;p.vx=-1.2-Math.random();}}else{p.vx+=(Math.random()-.5)*.25;p.vy+=(Math.random()-.5)*.25;p.vx*=.93;p.vy*=.93;p.x+=p.vx;p.y+=p.vy;
+ if(p.x<b.x0+8){p.x=b.x0+8;p.vx=Math.abs(p.vx);}if(p.x>b.x1-8){p.x=b.x1-8;p.vx=-Math.abs(p.vx);}if(p.y<Y0+8){p.y=Y0+8;p.vy=Math.abs(p.vy);}if(p.y>Y1-8){p.y=Y1-8;p.vy=-Math.abs(p.vy);}}});
+draw();requestAnimationFrame(loop);}
+go(0);requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
