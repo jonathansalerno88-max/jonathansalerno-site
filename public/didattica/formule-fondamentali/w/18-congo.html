@@ -33,89 +33,116 @@ svg text{font-family:"IBM Plex Sans",system-ui,sans-serif}
 </style>
 <h2 class="sr-only" id="sr"></h2>
 <div class="st" id="st"></div>
-<svg id="sv" viewBox="0 0 680 412" width="100%" role="img"><title id="svt"></title></svg>
-<div class="sl" id="slw"><span id="sll"></span><input type="range" id="sl" min="2" max="100" step="1" value="20"><span id="slo" style="min-width:90px;color:var(--text-primary)"></span></div>
+<svg id="sv" viewBox="0 0 680 420" width="100%" role="img"><title id="svt"></title></svg>
+<div class="sl" id="slw"><span id="sll"></span><input type="range" id="sl" min="0" max="3" step="1" value="2"><span id="slo" style="min-width:150px;color:var(--text-primary)"></span></div>
 <p class="cap" id="cap"></p>
 <div class="nb" id="nb"></div>
 <script>
 (function(){
 const IT=document.documentElement.lang==='it',T=(a,b)=>IT?a:b,$=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
 const DEC=IT?',':'.',f1=v=>(Math.round(v*10)/10).toFixed(1).replace('.',DEC).replace('-','−'),f0=v=>String(Math.round(v));
-$('sr').textContent=T('Animazione dell’esperimento di Donnan e Harris (1911): un osmometro con membrana di carta pergamena contiene rosso Congo ed è immerso in una soluzione di cloruro di sodio; all’equilibrio il sale si distribuisce in modo diseguale, il liquido sale nel tubo e tra i due lati compare una differenza di potenziale.','Animation of Donnan and Harris’s experiment (1911): an osmometer with a parchment-paper membrane holds Congo red and is immersed in a sodium chloride solution; at equilibrium the salt is unequally distributed, the liquid rises in the tube and a potential difference appears between the two sides.');
-$('svt').textContent=T('Osmometro con rosso Congo in un becher di cloruro di sodio, con elettrodi e potenziometro','Osmometer with Congo red in a beaker of sodium chloride, with electrodes and potentiometer');
-$('sll').textContent=T('NaCl nel becher','NaCl in the beaker');
-const A=20,RTF=25.7,MMHG=18.6;
-let step=0,c=20,prog=0,last=performance.now(),parts=[],seed=7,lev=0;
+$('sr').textContent=T('Animazione dell’esperimento di Donnan e Harris (1911): un osmometro chiuso da due membrane di carta pergamena contiene rosso Congo ed è sospeso in un barattolo di liquido esterno; un manometro a mercurio misura la pressione osmotica, che cala quando fuori si mette cloruro di sodio perché il sale si distribuisce in modo diseguale.','Animation of Donnan and Harris’s experiment (1911): an osmometer closed by two parchment-paper membranes holds Congo red and hangs in a jar of outer liquid; a mercury manometer measures the osmotic pressure, which falls when sodium chloride is put outside because the salt distributes unequally.');
+$('svt').textContent=T('Osmometro di Donnan e Harris con manometro a mercurio','Donnan and Harris’s osmometer with mercury manometer');
+$('sll').textContent=T('NaCl fuori','NaCl outside');
+// Donnan & Harris 1911, p. 1572: Congo red 1.713 g/100 mL, 17 °C; pressure vs outer NaCl
+const CRm=17.13/696.7*1000, AF=2*CRm, RTF=25.0;
+const CS=[5,10,20,40],NN=['N/200','N/100','N/50','N/25'],MEAS=[259,191,131,82],H0=365;
+let step=0,ci=2,prog=0,last=performance.now(),parts=[],seed=7,lev=0;
 function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
-function eq(c){const cl=(-A+Math.sqrt(A*A+4*c*c))/2;return{cl:cl,na:cl+A};}
-const STEPS=[[T('1 · L’apparato','1 · The set-up'),T('Un <b>osmometro</b>: una cella chiusa in basso da una membrana di <b>carta pergamena</b> e collegata in alto a un tubo di vetro graduato. Dentro la cella (<b>compartimento 1</b>) una soluzione di <b>rosso Congo</b>, un colorante: il sale di sodio di un grosso anione con due cariche negative, troppo grande per attraversare la membrana. La cella è immersa in un becher di <b>cloruro di sodio</b>, che sta fuori dalla cella (<b>compartimento 2</b>). La membrana lascia passare acqua, Na⁺ e Cl⁻.','An <b>osmometer</b>: a cell closed at the bottom by a <b>parchment-paper</b> membrane and connected at the top to a graduated glass tube. Inside the cell (<b>compartment 1</b>) a solution of <b>Congo red</b>, a dye: the sodium salt of a large anion with two negative charges, too big to cross the membrane. The cell is immersed in a beaker of <b>sodium chloride</b>, which lies outside the cell (<b>compartment 2</b>). The membrane lets water, Na⁺ and Cl⁻ through.')],
-[T('2 · Il sale entra','2 · The salt enters'),T('Il Cl⁻ è solo nel becher: diffonde dentro la cella attraverso la membrana. Ma non può entrare da solo, perché lascerebbe cariche scoperte: ogni Cl⁻ che entra si porta dietro un Na⁺. Il sale entra a coppie.','Cl⁻ is only in the beaker: it diffuses into the cell through the membrane. But it cannot enter alone, because it would leave charges uncovered: each Cl⁻ that enters brings a Na⁺ with it. The salt enters in pairs.')],
-[T('3 · L’equilibrio','3 · Equilibrium'),T('L’ingresso si ferma prima che il sale sia uguale ai due lati. Dentro c’è più Na⁺ (quello del colorante più quello entrato) e meno Cl⁻. Quello che diventa uguale è il prodotto [Na⁺]·[Cl⁻] ai due lati. Sposta il cursore e guarda il rapporto [Na⁺]₁/[Na⁺]₂. Con poco sale nel becher la differenza tra i due compartimenti è forte: con 2 mmol/L dentro c’è circa 10 volte il Na⁺ di fuori. Con molto sale si riduce: con 100 mmol/L dentro c’è solo il 10% in più. Il motivo: il Na⁺ del colorante è fisso (20 mmol/L), e più sale aggiungi, più pesa poco rispetto al resto.','The entry stops before the salt is equal on both sides. Inside there is more Na⁺ (the dye’s plus what entered) and less Cl⁻. What becomes equal is the product [Na⁺]·[Cl⁻] on the two sides. Move the slider and watch the ratio [Na⁺]₁/[Na⁺]₂. With little salt in the beaker the difference between the two compartments is large: at 2 mmol/L there is about 10 times as much Na⁺ inside as outside. With much salt it shrinks: at 100 mmol/L there is only 10% more inside. The reason: the dye’s Na⁺ is fixed (20 mmol/L), and the more salt you add, the less it weighs against the rest.')],
-[T('4 · Le conseguenze','4 · The consequences'),T('Dentro la cella ci sono più particelle: l’acqua entra e il liquido sale nel tubo finché il peso della colonna bilancia la <b>pressione osmotica in eccesso</b>. E il compartimento 1 diventa <b>negativo</b>: è il potenziale di Donnan. Sposta il cursore: aggiungendo sale le due cose calano insieme. Il potenziale si avvicina a zero (da circa −59 mV con 2 mmol/L a circa −3 mV con 100 mmol/L), e la pressione in eccesso scende verso quella del solo colorante, perché il suo Na⁺ smette di pesare. È il calo che aveva visto Bayliss. Per misurarlo servono due elettrodi uguali, uno per lato (per esempio elettrodi a calomelano collegati con ponti di KCl), e un potenziometro. Quello nel compartimento 1 è l’<b>elettrodo di misura</b>, quello nel becher è il <b>riferimento</b>, preso come zero: così lo strumento legge Ψ₁ − Ψ₂. I due elettrodi sono identici, il ruolo lo decide la convenzione. È il metodo degli studi successivi. Il lavoro di Donnan e Harris del 1911 riguarda pressione osmotica, conducibilità e distribuzione del sale; il potenziale lo deduce Donnan dalla teoria.','Inside the cell there are more particles: water enters and the liquid rises in the tube until the weight of the column balances the <b>excess osmotic pressure</b>. And compartment 1 becomes <b>negative</b>: this is the Donnan potential. Move the slider: adding salt lowers both together. The potential approaches zero (from about −59 mV at 2 mmol/L to about −3 mV at 100 mmol/L), and the excess pressure falls towards that of the dye alone, because its Na⁺ stops counting. This is the drop Bayliss had seen. Measuring it takes two identical electrodes, one per side (for example calomel electrodes connected through KCl bridges), and a potentiometer. The one in compartment 1 is the <b>measuring electrode</b>, the one in the beaker is the <b>reference</b>, taken as zero: so the instrument reads Ψ₁ − Ψ₂. The two electrodes are identical; convention decides their roles. This is the method of later studies. Donnan and Harris’s 1911 work concerns osmotic pressure, conductivity and salt distribution; Donnan derives the potential from theory.')]];
+function eq(c){const cl=(-AF+Math.sqrt(AF*AF+4*c*c))/2;return{cl:cl,na:cl+AF};}
+const STEPS=[
+[T('1 · L’apparato','1 · The set-up'),T('L’osmometro di Donnan e Harris: un cilindretto di vetro (2 cm di lunghezza, 3,5 cm di diametro, 20 mL) chiuso ai due lati da membrane di <b>carta pergamena</b>, sostenute da piastre d’argento forate. Dentro (<b>compartimento 1</b>) il <b>rosso Congo</b>: il sale disodico di un grosso anione, Na₂R, che la pergamena non lascia passare. L’osmometro è appeso in un barattolo di vetro con circa un litro di liquido (<b>compartimento 2</b>), chiuso da un tappo con tubi a calce sodata, per tenere fuori la CO₂, e tubi per cambiare il liquido. Un tubicino porta a un <b>manometro a mercurio</b> a U (capillare da 1 mm, un braccio aperto all’aria): la pressione si legge come dislivello del mercurio.','Donnan and Harris’s osmometer: a small glass cylinder (2 cm long, 3.5 cm wide, 20 mL) closed on both sides by <b>parchment-paper</b> membranes backed by perforated silver plates. Inside (<b>compartment 1</b>) is <b>Congo red</b>: the disodium salt of a large anion, Na₂R, which parchment does not let through. The osmometer hangs in a glass jar holding about a litre of liquid (<b>compartment 2</b>), closed by a cork with soda-lime tubes, to keep CO₂ out, and tubes for changing the liquid. A small tube leads to a U-shaped <b>mercury manometer</b> (1 mm bore, one arm open to the air): pressure is read as the difference in mercury levels.')],
+[T('2 · Prima stranezza: acqua pura','2 · First oddity: pure water'),T('Fuori solo acqua pura. Il mercurio sale fino a 365 mm (rosso Congo all’1,71%, 17 °C). Nelle loro serie più pulite la pressione è il 95–99% di quella attesa per <b>molecole intere, non dissociate</b>. Eppure la conducibilità dice che il rosso Congo è un sale <b>molto dissociato</b>: in 3 ioni, 2 Na⁺ e R²⁻, la pressione dovrebbe essere circa tripla. Bayliss ne aveva concluso che il colorante non si dissocia. Donnan e Harris rispondono che non è un equilibrio osmotico ordinario: i Na⁺ potrebbero passare la membrana, ma li trattiene una differenza di potenziale.','Outside, only pure water. The mercury rises to 365 mm (Congo red at 1.71%, 17 °C). In their cleanest series the pressure is 95–99% of that expected for <b>whole, undissociated molecules</b>. Yet conductivity says Congo red is a <b>highly dissociated</b> salt: as 3 ions, 2 Na⁺ and R²⁻, the pressure should be about three times higher. Bayliss had concluded that the dye does not dissociate. Donnan and Harris answer that this is not an ordinary osmotic equilibrium: the Na⁺ ions could cross the membrane, but a potential difference holds them back.')],
+[T('3 · Il sale entra','3 · The salt enters'),T('Ora fuori si mette NaCl. Il Cl⁻ diffonde nella cella e, per non lasciare cariche scoperte, ogni Cl⁻ che entra si porta dietro un Na⁺: il sale entra a coppie. Intanto il mercurio scende.','Now NaCl is put outside. Cl⁻ diffuses into the cell and, so as not to leave charges uncovered, each Cl⁻ that enters brings a Na⁺ with it: the salt enters in pairs. Meanwhile the mercury falls.')],
+[T('4 · Seconda stranezza: il sale diseguale','4 · Second oddity: unequal salt'),T('Il fenomeno che Donnan e Harris chiamano «finora del tutto insospettato»: anche se la pergamena lascia passare liberamente Na⁺ e Cl⁻, all’equilibrio <b>fuori c’è più sale che dentro</b>. In una prova, dopo 13 giorni: 5,11 g/L di NaCl fuori e 4,48 dentro, cioè 87 contro 77 mmol/L. Rifanno la prova partendo con più sale dentro, e finisce di nuovo con più sale fuori: è un equilibrio reversibile, non un ritardo. Donnan lo ricava dalla termodinamica: all’equilibrio il lavoro per portare Cl⁻ da fuori a dentro è uguale a quello per portare Na⁺, e quindi [Na⁺]₁·[Cl⁻]₁ = [Na⁺]₂·[Cl⁻]₂. Con i loro numeri la regola prevede 73 mmol/L dentro: vicino ai 77 misurati. Qui sotto le concentrazioni sono calcolate con questa regola.','The phenomenon Donnan and Harris call “hitherto quite unsuspected”: even though parchment lets Na⁺ and Cl⁻ through freely, at equilibrium <b>there is more salt outside than inside</b>. In one run, after 13 days: 5.11 g/L of NaCl outside and 4.48 inside, i.e. 87 versus 77 mmol/L. They repeat it starting with more salt inside, and again it ends with more salt outside: it is a reversible equilibrium, not a delay. Donnan derives it from thermodynamics: at equilibrium the work to carry Cl⁻ from outside to inside equals that to carry Na⁺, hence [Na⁺]₁·[Cl⁻]₁ = [Na⁺]₂·[Cl⁻]₂. With their numbers the rule predicts 73 mmol/L inside: close to the 77 measured. The concentrations below are calculated with this rule.')],
+[T('5 · Le conseguenze','5 · The consequences'),T('Il sale in più che resta fuori esercita una <b>contropressione osmotica</b>: per questo il mercurio scende, e scende di più quanto più sale si mette fuori. I valori del manometro sono quelli misurati da Donnan e Harris. Bayliss pensava che il sale facesse aggregare il colorante; ma la conducibilità della miscela resta quasi la somma delle due, quindi nessuna aggregazione importante, e la distribuzione diseguale basta a spiegare il calo. E il potenziale? <b>Non lo misurano</b>: lo deducono (gli ioni Na⁺ sono «trattenuti da differenze di potenziale»). Il valore nel riquadro è quello previsto dalla regola di Donnan.','The extra salt that stays outside exerts an <b>osmotic counter-pressure</b>: that is why the mercury falls, and falls further the more salt is put outside. The manometer values are those measured by Donnan and Harris. Bayliss thought the salt made the dye aggregate; but the conductivity of the mixture stays almost the sum of the two, so no major aggregation, and the unequal distribution is enough to explain the fall. And the potential? <b>They do not measure it</b>: they infer it (the Na⁺ ions are “prevented by the potential difference”). The value in the box is the one predicted by Donnan’s rule.')]];
 STEPS.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[0];b.onclick=()=>go(i);$('st').appendChild(b);});
-function go(i){step=i;[...$('st').children].forEach((b,j)=>b.classList.toggle('on',j===i));$('cap').innerHTML=STEPS[i][1];$('slw').style.visibility=i>=2?'visible':'hidden';prog=i>=2?1:0;}
-$('sl').oninput=e=>{c=+e.target.value;};
-const BK={x0:40,x1:640,y0:170,y1:375},CE={x0:230,x1:450,y0:200,y1:320},TX=340,TT=40;
-function mk(t,a,tx,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;(p||$('sv')).appendChild(e);return e;}
-function newP(k,side){let x,y;if(side===0){x=CE.x0+9+rnd()*(CE.x1-CE.x0-18);y=CE.y0+9+rnd()*(CE.y1-CE.y0-18);}else{do{x=BK.x0+9+rnd()*(BK.x1-BK.x0-18);y=BK.y0+9+rnd()*(BK.y1-BK.y0-18);}while(x>CE.x0-8&&x<CE.x1+8&&y>CE.y0-8&&y<CE.y1+12);}return{k:k,s:side,x:x,y:y,vx:0,vy:0,cross:0};}
-function target(){const e=eq(c);const cl1=step===0?0:step===1?e.cl*prog:e.cl;return{na1:A+cl1,cl1:cl1,r1:A/2,na2:c,cl2:c};}
-const K1=0.6,K2=1.4;
+function go(i){step=i;[...$('st').children].forEach((b,j)=>b.classList.toggle('on',j===i));$('cap').innerHTML=STEPS[i][1];$('slw').style.visibility=i>=3?'visible':'hidden';prog=i>=3?1:0;}
+$('sl').oninput=e=>{ci=+e.target.value;};
+const JR={x0:50,x1:390,y0:140,y1:392},CE={x0:172,x1:288,y0:222,y1:350},TX=230;
+const ML=476,MR=516,MT=56,MB=345,M0=246,KP=0.42;
+function mk(t,a,tx){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;$('sv').appendChild(e);return e;}
+function inCellBox(x,y,m){return x>CE.x0-m&&x<CE.x1+m&&y>CE.y0-m&&y<CE.y1+m;}
+function newP(k,side){let x,y;if(side===0){x=CE.x0+9+rnd()*(CE.x1-CE.x0-18);y=CE.y0+9+rnd()*(CE.y1-CE.y0-18);}else{do{x=JR.x0+9+rnd()*(JR.x1-JR.x0-18);y=JR.y0+9+rnd()*(JR.y1-JR.y0-18);}while(inCellBox(x,y,14)||(x>TX-12&&x<TX+12));}return{k:k,s:side,x:x,y:y,vx:0,vy:0,cross:0};}
+function target(){const c=CS[ci];if(step<=1)return{na1:AF,cl1:0,r1:CRm,na2:0,cl2:0,c:0};const e=eq(c);const cl1=step===2?e.cl*prog:e.cl;return{na1:AF+cl1,cl1:cl1,r1:CRm,na2:c,cl2:c,c:c};}
+function H(){if(step===0)return 0;if(step===1)return H0;if(step===2)return H0+(MEAS[ci]-H0)*prog;return MEAS[ci];}
+const K1=0.42,K2=1.4;
 function sync(){const t=target();const want={'na,0':t.na1,'cl,0':t.cl1,'r,0':t.r1,'na,1':t.na2,'cl,1':t.cl2};
 for(const key in want){const [k,s]=key.split(','),side=+s,n=Math.round(want[key]*(side?K2:K1)),have=parts.filter(p=>p.k===k&&p.s===side&&!p.gone);
- if(have.length<n){for(let i=have.length;i<n;i++){const p=newP(k,side);if(step===1&&side===0&&k!=='r'){p.x=CE.x0+20+rnd()*(CE.x1-CE.x0-40);p.y=CE.y1+8;p.cross=1;}parts.push(p);}}
+ if(have.length<n){for(let i=have.length;i<n;i++){const p=newP(k,side);if(step===2&&side===0&&k!=='r'){const L=rnd()<.5;p.x=L?CE.x0-12:CE.x1+12;p.y=CE.y0+14+rnd()*(CE.y1-CE.y0-28);p.cross=L?1:-1;}parts.push(p);}}
  else if(have.length>n){have.slice(n).forEach(p=>p.gone=1);}}
 parts=parts.filter(p=>!p.gone);}
 function draw(){const sv=$('sv');while(sv.childNodes.length>1)sv.removeChild(sv.lastChild);
-const t=target(),eqd=step>=2;
-mk('path',{d:'M'+BK.x0+' '+(BK.y0-20)+' V'+BK.y1+' Q'+BK.x0+' '+(BK.y1+12)+' '+(BK.x0+12)+' '+(BK.y1+12)+' H'+(BK.x1-12)+' Q'+BK.x1+' '+(BK.y1+12)+' '+BK.x1+' '+BK.y1+' V'+(BK.y0-20),fill:'none',stroke:'#7D93A6','stroke-width':2.5});
-mk('rect',{x:BK.x0+1.5,y:BK.y0,width:BK.x1-BK.x0-3,height:BK.y1-BK.y0+10,fill:'#EEF5FB'});
-mk('text',{x:BK.x0+12,y:BK.y1-2,'font-size':12.5,'font-weight':600,fill:'#185FA5'},T('compartimento 2 · NaCl nel becher','compartment 2 · NaCl in the beaker'));
-const h=eqd?Math.min(150,Math.max(0,(t.na1+t.cl1+t.r1-t.na2-t.cl2)*3.2)):0;lev+=(h-lev)*.06;
-mk('rect',{x:TX-8,y:TT,width:16,height:CE.y0-TT,fill:'#FFFFFF',stroke:'#7D93A6','stroke-width':1.6});
-const ref=CE.y0-14;mk('rect',{x:TX-6.5,y:ref-lev,width:13,height:CE.y0-ref+lev,fill:'#F2C9CD'});
-for(let y=ref,i=0;y>TT+6;y-=15,i++){mk('line',{x1:TX+8,y1:y,x2:TX+(i%2?13:17),y2:y,stroke:'#7D93A6','stroke-width':1});}
-mk('line',{x1:TX+10,y1:ref,x2:TX+26,y2:ref,stroke:'#55697A','stroke-width':1,'stroke-dasharray':'3 2'});mk('text',{x:TX+30,y:ref+4,'font-size':11,fill:'var(--text-secondary)','paint-order':'stroke',stroke:'#FFFFFF','stroke-width':3},T('livello iniziale','starting level'));
-mk('text',{x:TX+22,y:TT+12,'font-size':11.5,fill:'#55697A'},T('tubo graduato','graduated tube'));
-if(step===3&&lev>4){mk('path',{d:'M'+(TX-14)+' '+ref+' V'+(ref-lev),stroke:'#8E1D2C','stroke-width':1.5});mk('text',{x:TX-18,y:ref-lev/2+4,'text-anchor':'end','font-size':12,'font-weight':600,fill:'#8E1D2C','paint-order':'stroke',stroke:'#FFFFFF','stroke-width':4},'Δπ ≈ '+f0((t.na1+t.cl1+t.r1-t.na2-t.cl2)*MMHG)+' mmHg');}
-mk('path',{d:'M'+CE.x0+' '+CE.y1+' V'+CE.y0+' H'+(TX-8)+' M'+(TX+8)+' '+CE.y0+' H'+CE.x1+' V'+CE.y1,fill:'none',stroke:'#7D93A6','stroke-width':2.5});
-mk('rect',{x:CE.x0+1.5,y:CE.y0+1.5,width:CE.x1-CE.x0-3,height:CE.y1-CE.y0-1.5,fill:'#FDECEC'});
-for(let x=CE.x0;x<CE.x1;x+=9)mk('line',{x1:x,y1:CE.y1-3,x2:x+5,y2:CE.y1+4,stroke:'#B8A27A','stroke-width':2});
-mk('rect',{x:CE.x0,y:CE.y1-4,width:CE.x1-CE.x0,height:9,fill:'#E9DDBF',opacity:.55});
-mk('text',{x:CE.x1+8,y:CE.y1+5,'font-size':11.5,fill:'#7A6538'},T('carta pergamena','parchment paper'));
-
+const t=target();
+// jar and liquid
+mk('rect',{x:JR.x0,y:JR.y0,width:JR.x1-JR.x0,height:JR.y1-JR.y0,fill:'#EEF5FB'});
+mk('path',{d:'M'+JR.x0+' 112 V'+(JR.y1-8)+' Q'+JR.x0+' '+JR.y1+' '+(JR.x0+8)+' '+JR.y1+' H'+(JR.x1-8)+' Q'+JR.x1+' '+JR.y1+' '+JR.x1+' '+(JR.y1-8)+' V112',fill:'none',stroke:'#7D93A6','stroke-width':2.5});
+mk('rect',{x:JR.x0-8,y:98,width:JR.x1-JR.x0+16,height:20,rx:3,fill:'#C9A77C',stroke:'#9C7B52'});
+// cork tubes: C, D (change liquid) and A, B (soda lime)
+[[80,'#7D93A6'],[100,'#7D93A6']].forEach(a=>{mk('rect',{x:a[0]-3,y:70,width:6,height:JR.y0+30-70,fill:'#FFFFFF',stroke:a[1]});mk('rect',{x:a[0]-5,y:64,width:10,height:8,rx:2,fill:'#55697A'});});
+[[340],[362]].forEach(a=>{mk('rect',{x:a[0]-3,y:76,width:6,height:46,fill:'#FFFFFF',stroke:'#7D93A6'});mk('rect',{x:a[0]-6,y:52,width:12,height:26,rx:3,fill:'#E4E7EA',stroke:'#7D93A6'});});
+mk('text',{x:90,y:44,'text-anchor':'middle','font-size':10.5,fill:'#55697A'},T('per cambiare','to change'));
+mk('text',{x:90,y:56,'text-anchor':'middle','font-size':10.5,fill:'#55697A'},T('il liquido','the liquid'));
+mk('text',{x:351,y:30,'text-anchor':'middle','font-size':10.5,fill:'#55697A'},T('calce sodata','soda lime'));
+mk('text',{x:351,y:42,'text-anchor':'middle','font-size':10.5,fill:'#55697A'},T('(niente CO₂)','(no CO₂)'));
+// cell interior
+mk('rect',{x:CE.x0,y:CE.y0,width:CE.x1-CE.x0,height:CE.y1-CE.y0,fill:'#FDECEC'});
+// particles
 parts.forEach(p=>{const col=p.k==='na'?'#E0A21B':p.k==='cl'?'#2F7FC0':'#B3243A';
- if(p.k==='r'){mk('circle',{cx:p.x,cy:p.y,r:7,fill:col,opacity:.92});mk('text',{x:p.x,y:p.y+3.3,'text-anchor':'middle','font-size':8,fill:'#FFFFFF','font-weight':700},'2−');}
- else mk('circle',{cx:p.x,cy:p.y,r:3.2,fill:col});});
-mk('text',{x:CE.x0+44,y:CE.y0+24,'font-size':12.5,'font-weight':600,fill:'#8E1D2C','paint-order':'stroke',stroke:'#FDECEC','stroke-width':4},T('compartimento 1 · rosso Congo','compartment 1 · Congo red'));
-const E1=CE.x0+24,E2=BK.x1-60,MX0=470,MY0=26;
-function electrode(x,ytip){mk('rect',{x:x-6,y:ytip-70,width:12,height:70,rx:5,fill:'#FFFFFF',stroke:'#55697A','stroke-width':1.3});mk('rect',{x:x-4,y:ytip-22,width:8,height:16,rx:3,fill:'#C9CED3'});mk('circle',{cx:x,cy:ytip-3,r:2.4,fill:'#55697A'});}
-mk('path',{d:'M'+E1+' '+(CE.y0-18)+' V'+(MY0+60)+' H'+(MX0+40)+' V'+(MY0+56),fill:'none',stroke:'#B03A3A','stroke-width':1.3});
-mk('path',{d:'M'+E2+' '+(BK.y0-10)+' V'+(MY0+60)+' H'+(MX0+120)+' V'+(MY0+56),fill:'none',stroke:'#3C3C3C','stroke-width':1.3});
-electrode(E1,CE.y0+52);electrode(E2,BK.y0+60);[[E1-10,BK.y0+12,T('elettrodo di misura','measuring electrode'),T('nel compartimento 1','in compartment 1'),'#B03A3A'],[E2-10,BK.y0+24,T('elettrodo di riferimento','reference electrode'),T('nel compartimento 2','in compartment 2'),'#3C3C3C']].forEach(a=>{mk('text',{x:a[0],y:a[1],'text-anchor':'end','font-size':11.5,'font-weight':600,fill:a[4],'paint-order':'stroke',stroke:'#EEF5FB','stroke-width':4},a[2]);mk('text',{x:a[0],y:a[1]+14,'text-anchor':'end','font-size':10.5,fill:'#55697A','paint-order':'stroke',stroke:'#EEF5FB','stroke-width':4},a[3]);});mk('text',{x:MX0+46,y:MY0+72,'text-anchor':'start','font-size':10.5,'font-weight':700,fill:'#B03A3A'},'V');mk('text',{x:MX0+126,y:MY0+72,'text-anchor':'start','font-size':10.5,'font-weight':700,fill:'#3C3C3C'},'COM');
-mk('rect',{x:MX0,y:MY0,width:160,height:56,rx:8,fill:'#2C2C2A'});
-mk('rect',{x:MX0+12,y:MY0+10,width:136,height:26,rx:4,fill:'#C9E7C3'});
-mk('text',{x:MX0+80,y:MY0+29,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#173404','font-family':'ui-monospace,Menlo,monospace'},eqd?f1(RTF*Math.log(t.na2/t.na1))+' mV':'— mV');
-mk('text',{x:MX0+80,y:MY0+49,'text-anchor':'middle','font-size':10.5,fill:'#D3D1C7'},T('potenziometro · Ψ₁ − Ψ₂','potentiometer · Ψ₁ − Ψ₂'));
-mk('text',{x:MX0+80,y:MY0+90,'text-anchor':'middle','font-size':10.5,fill:'#55697A','paint-order':'stroke',stroke:'#FFFFFF','stroke-width':3},T('elettrodi a calomelano con ponti di KCl','calomel electrodes with KCl bridges'));
-mk('circle',{cx:46,cy:402,r:3.2,fill:'#E0A21B'});mk('text',{x:54,y:406,'font-size':11.5,fill:'var(--text-secondary)'},'Na⁺');
-mk('circle',{cx:94,cy:402,r:3.2,fill:'#2F7FC0'});mk('text',{x:102,y:406,'font-size':11.5,fill:'var(--text-secondary)'},'Cl⁻');
-mk('circle',{cx:142,cy:402,r:6,fill:'#B3243A'});mk('text',{x:152,y:406,'font-size':11.5,fill:'var(--text-secondary)'},T('anione del rosso Congo (2−), non passa','Congo red anion (2−), cannot cross'));
-mk('text',{x:670,y:406,'text-anchor':'end','font-size':11,fill:'var(--text-secondary)'},T('valori illustrativi','illustrative values'));
+ if(p.k==='r'){mk('circle',{cx:p.x,cy:p.y,r:6.5,fill:col,opacity:.92});mk('text',{x:p.x,y:p.y+3,'text-anchor':'middle','font-size':7.5,fill:'#FFFFFF','font-weight':700},'2−');}
+ else mk('circle',{cx:p.x,cy:p.y,r:3,fill:col});});
+// cell walls: glass top/bottom, membranes left/right with silver plates and rings
+mk('rect',{x:CE.x0-2,y:CE.y0-4,width:CE.x1-CE.x0+4,height:5,fill:'#C7D3DD',stroke:'#7D93A6'});
+mk('rect',{x:CE.x0-2,y:CE.y1-1,width:CE.x1-CE.x0+4,height:5,fill:'#C7D3DD',stroke:'#7D93A6'});
+[CE.x0,CE.x1].forEach((x,i)=>{const o=i?1:-1;
+ mk('rect',{x:x-2,y:CE.y0,width:4,height:CE.y1-CE.y0,fill:'#E9DDBF'});
+ mk('line',{x1:x+o*5,y1:CE.y0-2,x2:x+o*5,y2:CE.y1+2,stroke:'#8C969F','stroke-width':3,'stroke-dasharray':'7 4'});
+ mk('rect',{x:x+(o>0?3:-12),y:CE.y0-10,width:9,height:16,rx:2,fill:'#8C969F'});mk('rect',{x:x+(o>0?3:-12),y:CE.y1-6,width:9,height:16,rx:2,fill:'#8C969F'});});
+// side tube up through cork to manometer
+mk('path',{d:'M'+TX+' '+CE.y0+' V'+MT+' H'+ML+' V'+(MT+4),fill:'none',stroke:'#7D93A6','stroke-width':9,'stroke-linejoin':'round'});
+mk('path',{d:'M'+TX+' '+CE.y0+' V'+MT+' H'+ML+' V'+(MT+4),fill:'none',stroke:'#F6DADD','stroke-width':5,'stroke-linejoin':'round'});
+// manometer
+const hT=H();lev+=(hT-lev)*.06;const dy=lev*KP/2,yl=M0+dy,yr=M0-dy;
+mk('path',{d:'M'+ML+' '+MT+' V'+MB+' A'+((MR-ML)/2)+' '+((MR-ML)/2)+' 0 0 0 '+MR+' '+MB+' V'+(MT-20),fill:'none',stroke:'#7D93A6','stroke-width':10,'stroke-linecap':'round'});
+mk('path',{d:'M'+ML+' '+MT+' V'+MB+' A'+((MR-ML)/2)+' '+((MR-ML)/2)+' 0 0 0 '+MR+' '+MB+' V'+(MT-20),fill:'none',stroke:'#FFFFFF','stroke-width':6,'stroke-linecap':'round'});
+mk('path',{d:'M'+ML+' '+MT+' V'+yl,fill:'none',stroke:'#F6DADD','stroke-width':6});
+mk('path',{d:'M'+ML+' '+yl+' V'+MB+' A'+((MR-ML)/2)+' '+((MR-ML)/2)+' 0 0 0 '+MR+' '+MB+' V'+yr,fill:'none',stroke:'#8E979F','stroke-width':6});
+mk('text',{x:(ML+MR)/2,y:MT-30,'text-anchor':'middle','font-size':11.5,'font-weight':600,fill:'#55697A'},T('manometro a mercurio','mercury manometer'));
+mk('text',{x:MR+12,y:MT-14,'font-size':10.5,fill:'#55697A'},T('aperto all’aria','open to the air'));
+mk('line',{x1:ML-14,y1:M0,x2:MR+14,y2:M0,stroke:'#55697A','stroke-width':1,'stroke-dasharray':'3 2'});
+mk('text',{x:ML-18,y:M0+4,'text-anchor':'end','font-size':10.5,fill:'var(--text-secondary)'},T('livello di partenza','starting level'));
+if(lev>3){const xb=MR+18;mk('path',{d:'M'+xb+' '+yr+' H'+(xb+6)+' V'+yl+' H'+xb,fill:'none',stroke:'#8E1D2C','stroke-width':1.4});
+ mk('text',{x:xb+12,y:(yl+yr)/2,'font-size':12.5,'font-weight':700,fill:'#8E1D2C'},'Δh ≈ '+f0(lev)+' mm Hg');
+ if(step>=3||step===1)mk('text',{x:xb+12,y:(yl+yr)/2+15,'font-size':10.5,fill:'#8E1D2C'},T('misurato','measured'));}
+if(step>=3&&lev>3){const yw=M0-H0*KP/2;mk('line',{x1:MR-6,y1:yw,x2:MR+16,y2:yw,stroke:'#8E979F','stroke-width':1,'stroke-dasharray':'2 2'});mk('text',{x:MR+20,y:yw+4,'font-size':10,fill:'var(--text-secondary)'},T('con acqua pura: 365','pure water: 365'));}
+// labels
+mk('text',{x:TX,y:CE.y1-12,'text-anchor':'middle','font-size':11.5,'font-weight':600,fill:'#8E1D2C','paint-order':'stroke',stroke:'#FDECEC','stroke-width':4},T('compartimento 1','compartment 1'));
+mk('text',{x:TX,y:CE.y1+24,'text-anchor':'middle','font-size':10.5,fill:'#7A6538','paint-order':'stroke',stroke:'#EEF5FB','stroke-width':4},T('pergamena su argento forato, ai due lati','parchment on perforated silver, both sides'));
+mk('text',{x:JR.x0+80,y:JR.y0+20,'font-size':12,'font-weight':600,fill:'#185FA5','paint-order':'stroke',stroke:'#EEF5FB','stroke-width':4},step<=1?T('compartimento 2 · acqua pura','compartment 2 · pure water'):T('compartimento 2 · NaCl ','compartment 2 · NaCl ')+NN[ci]);
+// predicted potential
+if(step===4){const X=548,Y=318;mk('rect',{x:X,y:Y,width:126,height:58,rx:8,fill:'#F3EAFB',stroke:'#6A3A96'});
+ mk('text',{x:X+63,y:Y+16,'text-anchor':'middle','font-size':10.5,fill:'#6A3A96'},T('Ψ₁ − Ψ₂ previsto','predicted Ψ₁ − Ψ₂'));
+ mk('text',{x:X+63,y:Y+35,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#4A2470'},f1(-RTF*Math.log(t.na1/t.na2))+' mV');
+ mk('text',{x:X+63,y:Y+50,'text-anchor':'middle','font-size':9.5,fill:'#6A3A96'},T('non misurato nel 1911','not measured in 1911'));}
+// legend
+mk('circle',{cx:56,cy:408,r:3,fill:'#E0A21B'});mk('text',{x:63,y:412,'font-size':11.5,fill:'var(--text-secondary)'},'Na⁺');
+mk('circle',{cx:102,cy:408,r:3,fill:'#2F7FC0'});mk('text',{x:109,y:412,'font-size':11.5,fill:'var(--text-secondary)'},'Cl⁻');
+mk('circle',{cx:150,cy:408,r:6,fill:'#B3243A'});mk('text',{x:160,y:412,'font-size':11.5,fill:'var(--text-secondary)'},T('anione del rosso Congo (2−), non passa','Congo red anion (2−), cannot cross'));
 const nb=$('nb');
-nb.innerHTML=!eqd?'<div>'+T('Comp. 1 (cella)','Comp. 1 (cell)')+': Na⁺ <b>'+f0(t.na1)+'</b> · Cl⁻ <b>'+f0(t.cl1)+'</b> mmol/L</div><div>'+T('Comp. 2 (becher)','Comp. 2 (beaker)')+': Na⁺ <b>'+f0(t.na2)+'</b> · Cl⁻ <b>'+f0(t.cl2)+'</b> mmol/L</div>':
-'<div>'+T('Comp. 1 (cella)','Comp. 1 (cell)')+': Na⁺ <b>'+f1(t.na1)+'</b> · Cl⁻ <b>'+f1(t.cl1)+'</b> mmol/L</div><div>'+T('Comp. 2 (becher)','Comp. 2 (beaker)')+': Na⁺ <b>'+f1(t.na2)+'</b> · Cl⁻ <b>'+f1(t.cl2)+'</b> mmol/L</div>'+
-'<div>[Na⁺]₁·[Cl⁻]₁ = <b>'+f0(t.na1*t.cl1)+'</b><br>[Na⁺]₂·[Cl⁻]₂ = <b>'+f0(t.na2*t.cl2)+'</b> (mmol/L)²</div>'+
-'<div>'+T('rapporto','ratio')+' [Na⁺]₁/[Na⁺]₂ = [Cl⁻]₂/[Cl⁻]₁ = <b>'+(t.na1/t.na2).toFixed(2).replace('.',DEC)+'</b></div>';
-$('slo').textContent=f0(c)+' mmol/L';}
+nb.innerHTML=step<=1?'<div>'+T('Comp. 1 (cella)','Comp. 1 (cell)')+': '+T('rosso Congo','Congo red')+' <b>'+f1(CRm)+'</b> mmol/L, Na⁺ <b>'+f1(AF)+'</b> mmol/L</div><div>'+T('Comp. 2 (barattolo): acqua pura','Comp. 2 (jar): pure water')+'</div>':
+'<div>'+T('Comp. 1 (cella)','Comp. 1 (cell)')+': Na⁺ <b>'+f1(t.na1)+'</b> · Cl⁻ <b>'+f1(t.cl1)+'</b> mmol/L</div><div>'+T('Comp. 2 (barattolo)','Comp. 2 (jar)')+': Na⁺ <b>'+f1(t.na2)+'</b> · Cl⁻ <b>'+f1(t.cl2)+'</b> mmol/L</div>'+
+(step>=3?'<div>[Na⁺]₁·[Cl⁻]₁ = <b>'+f0(t.na1*t.cl1)+'</b><br>[Na⁺]₂·[Cl⁻]₂ = <b>'+f0(t.na2*t.cl2)+'</b> (mmol/L)²</div>'+
+'<div>'+T('rapporto','ratio')+' [Na⁺]₁/[Na⁺]₂ = [Cl⁻]₂/[Cl⁻]₁ = <b>'+(t.na1/t.na2).toFixed(2).replace('.',DEC)+'</b></div>':'');
+$('slo').textContent=NN[ci]+' = '+CS[ci]+' mmol/L';}
 function loop(now){const dt=Math.min(50,now-last);last=now;
-if(step===1&&prog<1)prog=Math.min(1,prog+dt/4500);
+if(step===2&&prog<1)prog=Math.min(1,prog+dt/4500);
 sync();
-parts.forEach(p=>{if(p.cross){p.y-=1.5;if(p.y<CE.y1-12){p.cross=0;p.vy=-1.2-Math.random();}return;}
+parts.forEach(p=>{if(p.cross){p.x+=1.4*p.cross;if((p.cross>0&&p.x>CE.x0+12)||(p.cross<0&&p.x<CE.x1-12)){p.vx=1.2*p.cross;p.cross=0;}return;}
  p.vx+=(Math.random()-.5)*.25;p.vy+=(Math.random()-.5)*.25;p.vx*=.93;p.vy*=.93;const nx=p.x+p.vx,ny=p.y+p.vy;
- if(p.s===0){p.x=Math.min(CE.x1-8,Math.max(CE.x0+8,nx));p.y=Math.min(CE.y1-9,Math.max(CE.y0+8,ny));if(p.x!==nx)p.vx*=-1;if(p.y!==ny)p.vy*=-1;}
- else{let x=Math.min(BK.x1-8,Math.max(BK.x0+8,nx)),y=Math.min(BK.y1+4,Math.max(BK.y0+8,ny));if(x>CE.x0-8&&x<CE.x1+8&&y>CE.y0-8&&y<CE.y1+12){x=p.x;y=p.y;p.vx*=-1;p.vy*=-1;}p.x=x;p.y=y;}});
+ if(p.s===0){p.x=Math.min(CE.x1-8,Math.max(CE.x0+8,nx));p.y=Math.min(CE.y1-8,Math.max(CE.y0+8,ny));if(p.x!==nx)p.vx*=-1;if(p.y!==ny)p.vy*=-1;}
+ else{let x=Math.min(JR.x1-8,Math.max(JR.x0+8,nx)),y=Math.min(JR.y1-8,Math.max(JR.y0+8,ny));if(inCellBox(x,y,12)||(x>TX-10&&x<TX+10&&y<CE.y0)){x=p.x;y=p.y;p.vx*=-1;p.vy*=-1;}p.x=x;p.y=y;}});
 draw();requestAnimationFrame(loop);}
-go(0);requestAnimationFrame(loop);
+$('sl').value=ci;go(0);requestAnimationFrame(loop);
 })();
 </script>
 </body>
