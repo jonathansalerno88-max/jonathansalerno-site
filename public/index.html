@@ -166,6 +166,19 @@ dl.meta{margin:0; display:grid; grid-template-columns:auto 1fr; gap:.55rem 1.4re
 dl.meta dt{color:var(--faint); font-size:.8125rem; font-family:var(--mono); padding-top:.15rem}
 dl.meta dd{margin:0}
 
+/* ── grid of tiles ──────────────────────── */
+.tiles{display:grid; grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr)); gap:.85rem}
+a.tile{display:flex; flex-direction:column; gap:.4rem; padding:1rem 1rem .9rem; text-decoration:none;
+  border:1px solid var(--rule); border-radius:14px; background:color-mix(in srgb,var(--paper) 92%,var(--link) 8%);
+  color:var(--ink); font-weight:400; transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+a.tile:hover{transform:translateY(-2px); border-color:var(--link); box-shadow:0 6px 18px rgba(20,86,168,.12)}
+a.tile:focus-visible{outline:2px solid var(--link); outline-offset:3px; border-radius:14px}
+a.tile .ic{width:28px; height:28px; color:var(--link)}
+a.tile .tt{font-family:var(--serif); font-weight:500; font-size:1.0625rem; line-height:1.25; color:var(--link)}
+a.tile .td{color:var(--mut); font-size:.84rem; line-height:1.5; text-align:left; -webkit-hyphens:none; hyphens:none}
+a.tile .go{margin-top:auto; padding-top:.3rem; font-size:.8rem; font-weight:600; color:var(--link)}
+@media (prefers-reduced-motion:reduce){a.tile{transition:none} a.tile:hover{transform:none}}
+
 footer{
   margin-top:clamp(3rem,8vw,4.5rem); padding-top:1.1rem;
   border-top:1px solid var(--rule); color:var(--faint); font-size:.8125rem;
@@ -249,30 +262,25 @@ footer p{margin:0}
   <section>
     <h2>Software</h2>
 
-    <div class="entry">
-      <div class="hd">
-        <h3><a href="https://diariosalute.org/en/">Diario Salute</a></h3>
-      </div>
-      <p class="d">Structured tracking of physiological measurements, built so that what a patient
-      records between visits arrives at their doctor in a form that can actually be read.</p>
-    </div>
-
-    <div class="entry">
-      <div class="hd">
-        <h3><a href="calculators/">Calculators</a></h3>
-      </div>
-      <p class="d">Alcohol, body mass index, pack-years and weekly physical activity. Each
-      measure is shown with the definition it depends on, the threshold that follows from it,
-      and the source. In six languages.</p>
-    </div>
-
-    <div class="entry">
-      <div class="hd">
-        <h3><a href="catalytic-plane/">Catalytic Plane Reader</a></h3>
-      </div>
-      <p class="d">Put in a native and a modulated K<sub>m</sub>–V<sub>max</sub> pair and see the same
-      displacement drawn four ways at once: saturation curve, Lineweaver–Burk, the catalytic plane,
-      and the circle-and-triangle geometry.</p>
+    <div class="tiles">
+      <a class="tile" href="https://diariosalute.org/en/">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12h4l2-5 4 10 2.5-6.5 1.5 1.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="tt">Diario Salute</span>
+        <span class="td">Physiological measurements recorded between visits, arriving at the doctor in a form that can actually be read.</span>
+        <span class="go">Open &#8594;</span>
+      </a>
+      <a class="tile" href="calculators/">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5" stroke="currentColor" stroke-width="1.6"/><rect x="8" y="5.5" width="8" height="3.5" rx=".8" stroke="currentColor" stroke-width="1.4"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="tt">Calculators</span>
+        <span class="td">Alcohol, body mass index, pack-years and weekly physical activity, each with its definition, threshold and source. In six languages.</span>
+        <span class="go">Open &#8594;</span>
+      </a>
+      <a class="tile" href="catalytic-plane/">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 3v17.5H21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3.5 20.5 15 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="15.6" cy="8.4" r="2.6" fill="currentColor"/></svg>
+        <span class="tt">Catalytic Plane Reader</span>
+        <span class="td">A native and a modulated K<sub>m</sub>&#8211;V<sub>max</sub> pair, drawn four ways at once: saturation curve, Lineweaver&#8211;Burk, the catalytic plane and its geometry.</span>
+        <span class="go">Open &#8594;</span>
+      </a>
     </div>
   </section>
 
