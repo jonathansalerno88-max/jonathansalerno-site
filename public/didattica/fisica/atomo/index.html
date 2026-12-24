@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L'atomo: da Democrito agli orbitali — Jonathan Salerno</title>
+<link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<meta name="description" content="La storia dell'atomo con animazioni: Democrito, Dalton, Thomson, Geiger–Marsden e Rutherford, Bohr e le righe dell'idrogeno, Chadwick e il neutrone, il saggio alla fiamma.">
+<meta name="author" content="Jonathan Salerno">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316222E'/%3E%3Cpath d='M5 27 L27 5' stroke='%23476274' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%235B9BE5'/%3E%3Ccircle cx='14.6' cy='11.2' r='2.4' fill='%23F08A3C'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="La legge di Fick: la diffusione">
+<meta property="og:description" content="La legge di Fick (1855) dice quanta sostanza passa per diffusione, cioè per il movimento netto di molecole da dove sono più concentrate a dove lo sono meno, per semplice agitazione termica.">
+<style>
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-greek-400-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'IBM Plex Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Serif';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Serif';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --paper:#FBFCFD; --ink:#16222E; --mut:#55697A; --faint:#8696A4;
+  --rule:#DDE4EA; --link:#1456A8; --mark:#B5520C; --axis:#9DACB9; --card:#F1F4F7;
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E151B; --ink:#E2E9EF; --mut:#9BAAB7; --faint:#6C7D8C;
+  --rule:#27343F; --link:#6FA8EA; --mark:#F08A3C; --axis:#50616F; --card:#16212A;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#0E151B; --ink:#E2E9EF; --mut:#9BAAB7; --faint:#6C7D8C;
+  --rule:#27343F; --link:#6FA8EA; --mark:#F08A3C; --axis:#50616F; --card:#16212A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+  font-size:17px; line-height:1.62; -webkit-font-smoothing:antialiased}
+.page{max-width:47rem; margin:0 auto; padding:clamp(2rem,6vw,4.5rem) 16px clamp(3rem,8vw,6rem)}
+a{color:var(--link); font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--link); outline-offset:3px; border-radius:2px}
+
+.back{font-size:.875rem; margin:0 0 1.6rem}
+.kicker{font-family:var(--mono); font-size:.75rem; color:var(--faint); letter-spacing:.04em; margin:0 0 .4rem}
+h1{font-family:var(--serif); font-weight:500; font-size:clamp(2.2rem,6vw,3rem); line-height:1.08;
+  letter-spacing:-.02em; margin:0 0 .9rem}
+.lede{max-width:38rem; color:var(--ink); font-size:1.0625rem}
+.lede p{margin:0 0 .8rem}
+
+nav.toc{margin:2rem 0 0; padding:1rem 1.2rem; background:var(--card); border-radius:10px}
+nav.toc h2{margin:0 0 .5rem; padding:0; border:0; font-family:var(--sans); font-weight:600; font-size:.8125rem; color:var(--mut); letter-spacing:.005em}
+nav.toc ol{margin:0; padding-left:1.4rem; font-size:.9375rem; columns:2 17rem; column-gap:2rem}
+nav.toc li{margin:.15rem 0; break-inside:avoid}
+nav.toc a{font-weight:500}
+.part{margin:clamp(3.4rem,8vw,5rem) 0 -1rem; padding-top:1rem; border-top:2px solid var(--ink)}
+.part .pn{display:block; font-family:var(--mono); font-size:.75rem; letter-spacing:.06em; color:var(--faint); text-transform:uppercase}
+.part .pt{display:block; font-family:var(--serif); font-size:clamp(1.5rem,4vw,1.9rem); line-height:1.15; margin-top:.2rem}
+.xref{font-size:.9rem; color:var(--mut); background:var(--card); border-left:3px solid var(--link); border-radius:0 6px 6px 0; padding:.5rem .8rem; margin:0 0 1rem; max-width:38rem}
+.xref b{color:var(--ink)}
+h3[id],h2[id]{scroll-margin-top:1rem}
+nav.toc .tg{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.6rem 2rem}
+nav.toc .tp{font-size:.75rem; font-family:var(--mono); color:var(--faint); letter-spacing:.04em; margin:0 0 .25rem; text-transform:uppercase}
+nav.toc .tg ol{columns:auto}
+nav.toc li ul{margin:.1rem 0 .25rem; padding-left:1.1rem; font-size:.875rem; list-style:disc}
+nav.toc li ul li{margin:.05rem 0}
+nav.toc li ul a{font-weight:400}
+
+section{margin-top:clamp(2.8rem,7vw,4rem); scroll-margin-top:1rem}
+h2{font-family:var(--serif); font-weight:500; font-size:clamp(1.6rem,4.5vw,2rem); line-height:1.15; color:var(--ink);
+  margin:0 0 1rem; padding-bottom:.5rem; border-bottom:1px solid var(--rule); letter-spacing:-.015em}
+h3{font-family:var(--serif); font-weight:500; font-size:1.3rem; line-height:1.25; margin:0 0 .8rem; letter-spacing:-.01em}
+section p, section ul, section ol{max-width:38rem}
+section p{margin:0 0 .85rem}
+section ul{padding-left:1.2rem; margin:0 0 .9rem}
+section li{margin:.25rem 0}
+.formula{font-family:var(--mono); font-size:.9rem; background:var(--card); border-radius:6px;
+  padding:.55rem .8rem; display:inline-block; margin:.1rem 0 .9rem}
+.try{font-size:.9375rem; color:var(--mut); border-left:3px solid var(--axis); padding:.1rem 0 .1rem .9rem; margin:1rem 0}
+.try ul,.try ol{margin:.35rem 0 0; padding-left:1.3rem}
+.try li{margin:.15rem 0}
+.try b{color:var(--ink); font-weight:600}
+
+figure.w{margin:1.4rem 0 1.2rem}
+figure.w iframe{display:block; width:100%; height:560px; border:1px solid var(--rule);
+  border-radius:10px; background:#FBFCFD}
+figure.w iframe.h-simple{height:600px}
+figure.w iframe.h-game{height:1240px}
+figure.w iframe.h-sfida{height:1475px}
+figure.w iframe.h-film{height:1300px}
+figure.w iframe.h-micro{height:1075px}
+figure.w iframe.h-em{height:760px}
+figure.w iframe.h-lz{height:895px}
+figure.w iframe.h-pers{height:1505px}
+@media (max-width:600px){figure.w iframe.h-simple{height:900px} figure.w iframe.h-game{height:1900px} figure.w iframe.h-sfida{height:2615px} figure.w iframe.h-film{height:2300px} figure.w iframe.h-pers{height:1795px} figure.w iframe.h-micro{height:1720px} figure.w iframe.h-em{height:1300px} figure.w iframe.h-lz{height:1600px}}
+figure.w figcaption{font-size:.8125rem; color:var(--faint); margin-top:.45rem}
+figure.w figcaption a{font-weight:500}
+
+table{border-collapse:collapse; font-size:.9rem; margin:.4rem 0 1rem; width:100%; max-width:38rem}
+.tscroll{overflow-x:auto; max-width:100%}
+.tscroll table{max-width:none; min-width:34rem}
+.tscroll td{white-space:nowrap}
+.tscroll.tw table{min-width:40rem}
+.tscroll.tw td{white-space:normal;vertical-align:top}
+.tscroll.tw td:first-child{font-weight:600}
+.tscroll.tw td{white-space:normal}
+th,td{text-align:left; padding:.45rem .6rem; border-bottom:1px solid var(--rule); vertical-align:top}
+th{font-weight:600; color:var(--mut); font-size:.8125rem}
+
+ul.qty{list-style:none; padding:0; margin:0 0 1.1rem; max-width:38rem}
+ul.qty>li{display:grid; grid-template-columns:9.5rem 1fr; gap:.4rem 1rem; align-items:start; margin:0 0 1.1rem}
+ul.qty figure{margin:.2rem 0 0}
+ul.qty .qsvg{display:block; width:100%; height:auto; background:var(--card); border-radius:8px}
+ul.qty figcaption{font-size:.75rem; line-height:1.35; color:var(--faint); margin-top:.3rem}
+ul.qty figure{position:relative; container-type:inline-size}
+ul.qty .qsvg{cursor:pointer}
+ul.qty .qsvg:focus-visible{outline:2px solid var(--link); outline-offset:2px}
+ul.qty figure.paused .qsvg *{animation-play-state:paused!important}
+ul.qty figure::after{content:""; position:absolute; top:calc(75cqw - 1.45rem); right:.35rem; width:1.1rem; height:1.1rem; border-radius:50%; background-color:var(--paper); opacity:0; transition:opacity .2s;
+  background-image:linear-gradient(var(--mut),var(--mut)),linear-gradient(var(--mut),var(--mut)); background-size:2px 8px,2px 8px; background-position:6px 50%,10px 50%; background-repeat:no-repeat; pointer-events:none}
+ul.qty figure.paused::after{opacity:.9}
+.qnote{font-size:.9375rem; background:var(--card); border-radius:8px; padding:.6rem .85rem; margin:.7rem 0 0}
+.qnote ul{margin:.3rem 0 .45rem; padding-left:1.2rem}
+.qnote li{margin:.1rem 0}
+.qtake{max-width:38rem; border:1.5px solid var(--link); border-radius:10px; padding:.8rem 1rem .4rem; margin:0 0 1.4rem; font-size:.9375rem}
+.qtake .qtt{font-family:var(--serif); font-size:1.15rem; margin:0 0 .5rem}
+.qtake p{margin:0 0 .4rem}
+.qtake ul{margin:0 0 .6rem; padding-left:1.2rem}
+.qtake li{margin:.15rem 0}
+.qtake .formula{display:block; margin:.2rem 0 .5rem; white-space:normal}
+#proiettore,#movimento{margin-top:2.6rem; scroll-margin-top:1rem}
+.qsub{list-style:disc; padding-left:1.2rem; margin:.35rem 0 0}
+.qsub li{margin:.2rem 0}
+.dim{font-size:.875rem; color:var(--mut); border-left:3px solid var(--q-int); background:var(--card); border-radius:0 6px 6px 0; padding:.35rem .7rem .3rem; margin:.5rem 0 .2rem; max-width:38rem}
+.dim b{color:var(--ink); font-weight:600}
+details.dim summary{cursor:pointer; color:var(--ink); font-weight:600; padding:.1rem 0}
+details.dim summary:focus-visible{outline:2px solid var(--link); outline-offset:2px; border-radius:2px}
+details.dim:not([open]){padding-bottom:.35rem}
+.dim ul{margin:.15rem 0 0; padding-left:1.1rem; list-style:disc}
+.dim li{margin:.15rem 0}
+figure.w.qcalc{margin:.9rem 0 .2rem; max-width:none!important}
+ul.qty figure.w::after{display:none}
+.qci{margin:.9rem 0 0; font-size:.95rem}
+.qhint{font-size:.8125rem; color:var(--faint); margin:-.4rem 0 1rem}
+@media (max-width:30rem){ul.qty>li{grid-template-columns:1fr} ul.qty figure{max-width:15rem}}
+:root{--q-flux:#534AB7; --q-int:#185FA5; --q-ill:#B5520C; --q-lum:#0F6E56}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--q-flux:#A39BF0; --q-int:#6FA8EA; --q-ill:#F08A3C; --q-lum:#4FC9A6}}
+:root[data-theme="dark"]{--q-flux:#A39BF0; --q-int:#6FA8EA; --q-ill:#F08A3C; --q-lum:#4FC9A6}
+.qsvg .q-t{font:600 10px var(--mono)}
+.qsvg .q-body{fill:var(--paper); stroke:var(--mut); stroke-width:1.2}
+.qsvg .q-wave{fill:none; stroke:var(--q-flux); stroke-width:2; transform-box:fill-box; transform-origin:center; animation:qwave 2.6s ease-out infinite}
+@keyframes qwave{from{transform:scale(.25); opacity:.9} to{transform:scale(1); opacity:0}}
+.qsvg .q-rays line{stroke-dasharray:4 4; animation:qflow 1s linear infinite}
+.qsvg .q-rays2 line{animation:qflow 1s linear infinite}
+@keyframes qflow{to{stroke-dashoffset:-8}}
+.qsvg .q-fl{transform-box:fill-box; transform-origin:50% 100%; animation:qfl 1.3s ease-in-out infinite alternate}
+@keyframes qfl{from{transform:scale(1,1)} 50%{transform:scale(.94,1.08)} to{transform:scale(1.03,.95)}}
+.u{font-family:var(--mono); font-size:.8em; color:var(--mut); white-space:nowrap; font-weight:400}
+ol.refs{font-size:.875rem; color:var(--mut); padding-left:1.2rem}
+ol.refs li{margin:.45rem 0}
+.caveat{font-size:.875rem; color:var(--mut)}
+.tp{position:relative;cursor:help}.tp:hover::after{content:attr(data-tip);position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:7px;background:#16222E;color:#FFFFFF;font:500 .8125rem/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 10px;border-radius:8px;white-space:pre-line;width:max-content;max-width:300px;z-index:30;text-align:left;box-shadow:0 3px 10px rgba(0,0,0,.25)}.tp:hover{text-decoration:underline dotted;text-underline-offset:4px}
+
+footer{margin-top:clamp(3rem,8vw,4.5rem); padding-top:1.1rem; border-top:1px solid var(--rule);
+  color:var(--faint); font-size:.8125rem}
+footer p{margin:0}
+footer p.lic{margin-top:.5rem; font-size:.8125rem; line-height:1.5}
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:1rem; font-size:.875rem; margin:0 0 1.6rem}
+.lang{position:relative}
+.lang summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:.4rem; padding:.35rem .7rem;
+  border:1px solid var(--rule); border-radius:8px; background:var(--card,transparent); color:var(--ink); font-weight:600; font-size:.875rem}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"▾"; font-size:.75rem; color:var(--mut)}
+.lang[open] summary::after{content:"▴"}
+.lang ul{position:absolute; right:0; top:calc(100% + 4px); margin:0; padding:.3rem; list-style:none; background:var(--paper);
+  border:1px solid var(--rule); border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,.14); min-width:9.5rem; z-index:10}
+.lang li a{display:block; padding:.4rem .6rem; border-radius:6px; text-decoration:none; color:var(--ink); font-weight:500}
+.lang li a:hover,.lang li a:focus-visible{background:var(--card,rgba(127,127,127,.12))}
+.lang li a[aria-current]{color:var(--link); font-weight:600}
+.lang li a[aria-current]::after{content:" ✓"}
+.tright{display:flex; align-items:center; gap:.5rem}
+.sup ul{min-width:15rem; max-width:calc(100vw - 2rem)}
+@media (max-width:600px){.tright{position:relative} details.sup{position:static} .sup li a{white-space:normal!important}}
+.sup li a{white-space:nowrap}
+.sup li a{display:flex; align-items:center; gap:.5rem}
+.sup li a svg{flex:none}
+.sup li a[aria-current]::after{content:none}
+@media (max-width:480px){.sup .sl{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}}
+
+/* Contact form (dialog opened from the Contact menu) */
+dialog.cf{width:min(32rem,calc(100vw - 2rem)); border:1px solid var(--rule); border-radius:12px; padding:1.1rem 1.2rem 1rem;
+  background:var(--paper); color:var(--ink); box-shadow:0 12px 40px rgba(0,0,0,.25)}
+dialog.cf::backdrop{background:rgba(14,21,27,.45)}
+dialog.cf h2{margin:0 0 .2rem; padding:0; border:0; font-size:1.15rem; color:var(--ink); text-transform:none; letter-spacing:0; font-family:var(--sans)}
+dialog.cf p.cf-sub{margin:0 0 .8rem; color:var(--mut); font-size:.875rem}
+dialog.cf label{display:block; font-size:.875rem; font-weight:600; margin:.6rem 0 .25rem}
+dialog.cf label span{font-weight:400; color:var(--faint)}
+dialog.cf input,dialog.cf textarea{width:100%; box-sizing:border-box; font:inherit; font-size:.9375rem; color:var(--ink); background:var(--card);
+  border:1px solid var(--rule); border-radius:8px; padding:.5rem .6rem}
+dialog.cf textarea{min-height:8rem; resize:vertical}
+dialog.cf input:focus-visible,dialog.cf textarea:focus-visible{outline:2px solid var(--link); outline-offset:1px}
+dialog.cf .cf-hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+dialog.cf .cf-priv{font-size:.8125rem; color:var(--mut); margin:.7rem 0 0}
+dialog.cf .cf-row{display:flex; gap:.6rem; justify-content:flex-end; align-items:center; margin-top:.9rem; flex-wrap:wrap}
+dialog.cf button{font:inherit; font-size:.9375rem; border-radius:8px; padding:.45rem .9rem; cursor:pointer; border:1px solid var(--rule); background:var(--card); color:var(--ink)}
+dialog.cf button.cf-send{background:var(--link); border-color:var(--link); color:#fff; font-weight:600}
+dialog.cf button:disabled{opacity:.6; cursor:default}
+dialog.cf .cf-msg{margin:.7rem 0 0; font-size:.9rem}
+dialog.cf .cf-msg.ok{color:#3B8A1E}dialog.cf .cf-msg.no{color:#C0392B}
+
+/* Phones: figures that fit a phone (.ph: narrow, or stacked into panels by w/stack.js) stay in the page; each other figure becomes a card that opens it full screen */
+.fcard{display:none}
+@media (max-width:600px){
+  figure.w iframe:not(.ph){display:none!important}
+  .fcard{display:flex; align-items:center; gap:.8rem; width:100%; text-align:left; font:inherit; color:var(--ink);
+    background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--link); border-radius:10px; padding:.8rem .9rem; cursor:pointer}
+  .fcard .fi{flex:none; width:2.4rem; height:2.4rem; border-radius:50%; background:var(--link); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1rem}
+  .fcard .ft{display:block; font-weight:600; font-size:.95rem; line-height:1.35}
+  .fcard .fo{display:block; color:var(--link); font-size:.85rem; font-weight:600; margin-top:.2rem}
+}
+dialog.fx{width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:var(--paper); color:var(--ink)}
+dialog.fx::backdrop{background:rgba(14,21,27,.6)}
+dialog.fx .fxbar{display:flex; align-items:center; gap:.6rem; padding:.5rem .8rem; border-bottom:1px solid var(--rule); height:3rem; box-sizing:border-box}
+dialog.fx .fxbar b{flex:1; min-width:0; font-size:.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+dialog.fx .fxbar button{font:inherit; font-size:.9rem; font-weight:600; border:1px solid var(--rule); background:var(--card); color:var(--ink); border-radius:8px; padding:.35rem .8rem; cursor:pointer}
+dialog.fx .fxhint{font-size:.78rem; color:var(--mut); padding:.3rem .8rem; margin:0}
+/* the figure keeps its wide layout (at least 720 px) and is scaled to fit; + and − zoom it, one finger pans */
+dialog.fx .fxw{height:calc(100dvh - 5.2rem); overflow:auto; -webkit-overflow-scrolling:touch; background:#FBFCFD}
+dialog.fx .fxs{position:relative}
+dialog.fx iframe{display:block; position:absolute; left:0; top:0; width:720px; border:0; background:#FBFCFD; transform-origin:0 0}
+dialog.fx .fxbar .fxz{padding:.35rem .6rem; min-width:2.4rem}
+dialog.fx #fxzv{font-size:.78rem; color:var(--mut); min-width:2.6rem; text-align:center}
+@media (orientation:landscape){dialog.fx .fxhint{display:none} dialog.fx .fxw{height:calc(100dvh - 3rem)}}
+details.bibd>summary{list-style:none;cursor:pointer}details.bibd>summary::-webkit-details-marker{display:none}details.bibd>summary h2{display:flex;align-items:baseline;gap:.5rem}details.bibd>summary h2::after{content:'▾';margin-left:auto;font-family:var(--sans);font-size:1rem;color:var(--mut);transition:transform .2s;transform:rotate(-90deg)}details.bibd[open]>summary h2::after{transform:none}details.bibd .bibn{font-family:var(--sans);font-size:.8125rem;font-weight:500;color:var(--mut);letter-spacing:0}details.bibd>summary:hover h2{color:var(--link)}
+:where(.page) :where(p,li){text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+
+.lxb{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .5rem;margin:.6rem 0 .3rem;font-size:1.06rem;background:none;border:0;padding:0;font-family:inherit;line-height:1.3;font-weight:700;color:#6A3A96;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;text-align:left}
+.lxb:focus-visible{outline:2px solid #6A3A96;outline-offset:3px;border-radius:4px}
+.lxic{width:1.7em;height:1.7em;flex:none}
+.lxic circle{animation:lxbub 2.4s ease-in infinite}.lxic .b2{animation-delay:.8s}.lxic .b3{animation-delay:1.6s}
+@keyframes lxbub{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{opacity:.9}100%{transform:translateY(-12px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lxic circle{animation:none}}
+.lxtag{display:inline-block;white-space:nowrap;font-size:.7rem;font-weight:700;color:#FFFFFF;background:#6A3A96;border-radius:10px;padding:2px 8px;letter-spacing:.02em;text-decoration:none}
+dialog.lxd{width:min(60rem,96vw);max-height:94vh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--rule);border-radius:12px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+dialog.lxd::backdrop{background:rgba(14,21,27,.55)}
+.lxd .lxh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;background:var(--paper);border-bottom:1px solid var(--rule)}
+.lxd .lxh b{flex:1;font-family:var(--serif);font-weight:500;font-size:1.2rem;color:#6A3A96}
+.lxd .lxh button{font:inherit;font-size:.9rem;padding:.3rem .8rem;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.lxd .lxbody{padding:.4rem 1rem 1rem}
+.lxd .lxbody p{max-width:none;text-align:justify;hyphens:auto}
+.lxd h3{margin:1.2rem 0 .4rem;font-size:1.1rem}
+.lxd figure.w{margin:.6rem 0 1rem}
+.fbox{border:1px solid var(--rule);border-left:5px solid #534AB7;border-radius:8px;padding:.6rem 1rem .8rem;margin:1.4rem 0;max-width:40rem}
+.fbox h3{margin-top:.4rem}
+.ebox{border:1px solid var(--rule);border-left:5px solid #B07D12;border-radius:8px;padding:.6rem 1rem .8rem;margin:1.4rem 0;max-width:40rem}
+.ebox h3{margin-top:.4rem}
+.feq{text-align:center;font-size:1.3rem;margin:.9rem 0;line-height:1.5}
+ul.leg{list-style:disc;padding-left:1.2rem;margin:.2rem 0 1rem}
+ul.leg li{margin:.25rem 0}
+.c1{color:#534AB7}.c2{color:#0F6E56}.c3{color:#D85A30}.c4{color:#BA7517}.c5{color:#185FA5}.c6{color:#993556}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c1{color:#A39BF0}:root:not([data-theme="light"]) .c2{color:#4FC9A6}:root:not([data-theme="light"]) .c3{color:#F08A6C}:root:not([data-theme="light"]) .c4{color:#E8B25A}:root:not([data-theme="light"]) .c5{color:#6FA8EA}:root:not([data-theme="light"]) .c6{color:#E58FB0}}
+details.der{margin:.6rem 0 .2rem;font-size:.9375rem}
+details.der summary{cursor:pointer;font-weight:600;color:var(--link)}
+details.der p{margin:.5rem 0 0}
+figure.w iframe.h-a00{height:690px} figure.w iframe.h-a0{height:1300px} figure.w iframe.h-a1{height:470px} figure.w iframe.h-a2{height:470px} figure.w iframe.h-a3{height:590px}
+figure.w iframe.h-a4{height:700px} figure.w iframe.h-a5{height:560px} figure.w iframe.h-a6{height:560px}
+@media (max-width:600px){figure.w iframe.h-a1{height:560px} figure.w iframe.h-a2{height:560px} figure.w iframe.h-a3{height:640px} figure.w iframe.h-a4{height:820px} figure.w iframe.h-a5{height:600px} figure.w iframe.h-a6{height:620px}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <a href="/">Jonathan Salerno</a>
+  <div class="tright">
+  <details class="lang sup">
+    <summary aria-label="Contatti e sostegno"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg> <span class="sl">Contatti</span></summary>
+    <ul>
+      <li><a href="/bio/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Chi sono</a></li>
+      <li><a data-contact href="mailto:info@eraofprevention.com?subject=L%27atomo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Segnala errori o mandami le tue idee</a></li>
+      <li><a href="https://buy.stripe.com/7sYfZh0rzgJTb9a7TG3Nm01" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg> Sostieni la cultura senza pubblicità né tracciamento</a></li>
+    </ul>
+  </details>
+
+  </div>
+</div>
+
+<header>
+  <p class="kicker"><a href="/didattica/">SUPPORTO ALLO STUDIO</a> · <a href="../">FISICA</a></p>
+  <h1>L'atomo: da Democrito agli orbitali</h1>
+</header>
+
+<section id="intro">
+  <h3>Che cos'è e a cosa serve</h3>
+  <p><b>Che cos'è.</b> La storia di come abbiamo capito di che cosa è fatta la materia. In venticinque secoli l'atomo passa da un'idea filosofica, l'ἄτομος di Democrito, a un nucleo minuscolo circondato da elettroni che si comportano come onde. Ogni tappa è un esperimento che smentisce il modello precedente.</p>
+  <p><b>A cosa serve.</b> A capire perché ogni elemento emette e assorbe solo certi colori, che è la base della spettroscopia e di molti esami di laboratorio, e che cosa c'è dentro un nucleo, che è la base di medicina nucleare, radioterapia e radioprotezione.</p>
+</section>
+
+<nav class="toc" aria-label="Indice">
+  <h2>In questa pagina</h2>
+  <ol>
+    <li><a href="#democrito">Democrito: ciò che non si può tagliare</a></li>
+    <li><a href="#dalton">Dalton: le proporzioni multiple</a></li>
+    <li><a href="#thomson">Thomson: il panettone</a></li>
+    <li><a href="#rutherford">Geiger, Marsden e Rutherford: il nucleo</a></li>
+    <li><a href="#bohr">Bohr: i livelli e le righe dell'idrogeno</a></li>
+    <li><a href="#chadwick">Chadwick: il neutrone</a></li>
+    <li><a href="#orbitali">Dall'orbita all'orbitale</a></li>
+    <li><a href="#medicina">Il collegamento con la medicina</a></li>
+  </ol>
+  <p style="margin:.6rem 0 0;font-size:.9375rem"><a href="#fonti">Fonti</a></p>
+</nav>
+
+<section id="democrito">
+  <h2>1 · Democrito: ciò che non si può tagliare</h2>
+  <p>Nel V secolo a.C. Leucippo e il suo allievo Democrito si chiedono che cosa succede se si taglia un pezzo di materia a metà, e poi ancora a metà, senza fermarsi mai. La loro risposta è che prima o poi si arriva a un pezzetto che non si può più dividere: l'<b>ἄτομος</b> (átomos), «ciò che non si può tagliare». Gli atomi, per loro, si muovono nel vuoto e si combinano in modi diversi, formando le cose.</p>
+  <p>Era un ragionamento, non un esperimento: nessuno poteva vedere un atomo. Per oltre duemila anni l'idea restò una delle tante filosofie della natura.</p>
+  <figure class="w">
+    <iframe class="h-a00" src="../w/00-lavoisier.html" title="Dal flogisto alla bilancia di Lavoisier" loading="lazy"></iframe>
+    <figcaption>Il flogisto, le pesate francesi, le quattro pesate di Lavoisier con il suo registro e il nome dell’ossigeno; poi, in una scena immaginaria, Lavoisier ritrova lo stesso principio in un frammento di Parmenide. <a href="../w/00-lavoisier.html">Apri a tutto schermo</a></figcaption>
+  </figure>
+  <button type="button" class="lxb" data-lx="lxd-bilance" aria-haspopup="dialog"><svg class="lxic" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 4h10M17 4v11L7.5 32.5A3.2 3.2 0 0 0 10.3 37h19.4a3.2 3.2 0 0 0 2.8-4.5L23 15V4" fill="#FFFFFF" stroke="#6A3A96" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M11.2 26h17.6l3.7 6.5a3.2 3.2 0 0 1-2.8 4.5H10.3a3.2 3.2 0 0 1-2.8-4.5z" fill="#F2B62E" opacity=".9"/><circle class="b1" cx="17" cy="31" r="1.6" fill="#FFFFFF"/><circle class="b2" cx="23" cy="29" r="1.2" fill="#FFFFFF"/><circle class="b3" cx="20" cy="33" r="1" fill="#FFFFFF"/></svg><span>Perché in Francia si pesava così bene? Tasse, monete, polvere da sparo</span><span class="lxtag">excursus di laboratorio</span></button>
+
+  <dialog class="lxd" id="lxd-bilance" aria-labelledby="lxd-bilance-t">
+    <div class="lxh"><b id="lxd-bilance-t">Le bilance di Lavoisier</b><button type="button" data-lxclose>✕ Chiudi</button></div>
+    <div class="lxbody">
+      <p><b>Che cos'è e a cosa serve.</b> Tutta la chimica di Lavoisier si regge su una bilancia: se un conto non torna di qualche centesimo di grammo, il ragionamento crolla. Nella Francia del Settecento pesare con precisione non era un lusso da scienziati. Serviva a riscuotere tasse, a controllare le monete e a fabbricare polvere da sparo, e da questi mestieri arrivano gli strumenti e gli artigiani che Lavoisier userà.</p>
+      <p><b>Le tasse.</b> Lavoisier era un <i>fermier général</i>: comprava dal re il diritto di riscuotere le imposte su sale, tabacco e merci in entrata a Parigi. È un mestiere fatto di pesate e di registri in cui entrate e uscite devono pareggiare, lo stesso metodo che porterà in laboratorio. Secondo alcune biografie, all'ufficio del dazio di Parigi aveva a disposizione una delle bilance più precise d'Europa, pensata per scoprire le frodi.</p>
+      <p><b>Le monete.</b> Una moneta d'oro o d'argento vale quanto il metallo prezioso che contiene. I saggiatori della Zecca la pesavano prima e dopo averla fusa e purificata, con bilance sensibili a frazioni di grano. Nel 1776 l'accademico Mathieu Tillet pubblica uno studio proprio sui metodi dei saggiatori per stabilire il titolo dell'oro.</p>
+      <p><b>La polvere da sparo, cioè i cannoni.</b> L'idea dei cannoni è giusta, ma arriva subito dopo l'esperimento dello stagno. Nel 1775 lo Stato crea la Régie des poudres et salpêtres, perché l'appaltatore privato non riusciva a fornire abbastanza salnitro, e Lavoisier ne diventa uno dei direttori. Va a vivere all'Arsenale di Parigi, dove allestisce il laboratorio più attrezzato d'Europa. La polvere migliora perché si controllano purezza e proporzioni dei tre ingredienti (salnitro, zolfo e carbone), cioè pesando.</p>
+      <p><b>Gli artigiani.</b> Parigi aveva costruttori di strumenti eccezionali, spesso sostenuti dall'Accademia delle scienze. Pierre Bernard Mégnié costruisce per Lavoisier il gasometro e due bilance di precisione. Nel 1788 Nicolas Fortin gli costruisce una grande bilancia con un braccio di circa un metro, sensibile a circa un centesimo di grano, cioè circa 0,6 mg: diventa il modello delle bilance di precisione per i trent'anni successivi. Pochi anni dopo Fortin regola il chilogrammo campione di platino del nuovo sistema metrico, nel 1799.</p>
+      <p><b>Una precisazione.</b> La Francia non era l'unico paese con buone bilance: in Inghilterra pesavano con cura anche Black e Cavendish. La differenza di Lavoisier è un'altra: pesa <i>tutto</i>, prima e dopo, compresi i gas, e pretende che il conto torni. E le bilance migliori, come quella di Fortin, arrivano dopo il 1774: l'esperimento dello stagno lo fece con strumenti meno raffinati, ma con il metodo già completo.</p>
+    </div>
+  </dialog>
+  <p>Democrito risponde a Parmenide di Elea, che pochi decenni prima aveva dimostrato, solo ragionando, che niente può nascere dal nulla e quindi niente può cambiare. Democrito accetta quasi tutte le sue regole e ne rifiuta una sola: per lui il vuoto esiste.</p>
+  <figure class="w">
+    <iframe class="h-a0" src="../w/00-stele.html" title="La stele di Parmenide: che cosa ne pensava Democrito" loading="lazy"></iframe>
+    <figcaption>I frammenti di Parmenide incisi su una stele; cliccane uno per leggere la risposta di Democrito e che cosa ne sappiamo oggi. <a href="../w/00-stele.html">Apri a tutto schermo</a></figcaption>
+  </figure>
+  <figure class="w">
+    <iframe class="h-a1" src="../w/01-democrito.html" title="Tagliare la materia fino all'atomo" loading="lazy"></iframe>
+    <figcaption>Taglia a metà un foglio d’oro di 1 cm, lascia lì una metà e ritaglia l’altra: dopo 50 tagli il pezzo in mano è un solo atomo. <a href="../w/01-democrito.html">Apri a tutto schermo</a></figcaption>
+  </figure>
+  <div class="ebox">
+    <h3>Un'intuizione giusta per le ragioni sbagliate?</h3>
+    <p><b>Niente strumenti, e non sarebbero serviti.</b> Ai tempi di Democrito non c'era modo di ingrandire. Al più si conosceva una «pietra trasparente» con cui accendere il fuoco concentrando il sole, citata nelle <i>Nuvole</i> di Aristofane (423 a.C.). Che una sfera di vetro piena d'acqua faccia sembrare più grandi le lettere lo scrive Seneca, nelle <i>Naturales quaestiones</i> (I.6.5), circa cinque secoli dopo. Ma nessuna lente avrebbe aiutato: un atomo d'oro è quasi mille volte più piccolo di ciò che la luce visibile permette di distinguere, come mostra la lente nell'animazione. Il primo strumento che fa vedere i singoli atomi di una superficie è il microscopio a effetto tunnel di Gerd Binnig e Heinrich Rohrer (1982).</p>
+    <p><b>Una giustificazione c'era, ma non era quella buona.</b> Gli atomisti non arrivano agli atomi osservando: ci arrivano con un argomento, che conosciamo da Aristotele (<i>De generatione et corruptione</i> I.2). Se un corpo fosse divisibile in ogni suo punto, dividendolo fino in fondo resterebbero punti senza grandezza, o niente; e con cose senza grandezza non si ricompone un corpo. Quindi devono esistere pezzi indivisibili. Per gli standard del tempo era un argomento serio, ma Aristotele ne aveva altri altrettanto seri per una materia continua, e per quasi duemila anni prevalse lui. Oggi sappiamo che dividere all'infinito non è contraddittorio: la matematica del continuo funziona. La materia è fatta di atomi per ragioni (la chimica, la meccanica quantistica) che con l'argomento di Democrito non hanno nulla a che fare.</p>
+    <p><b>Vero, ma per fortuna.</b> Anche «vero» va preso con cautela: gli atomi di Democrito erano eterni, immutabili e di infinite forme, e questo è falso. Regge la tesi di fondo: la materia è fatta di unità discrete, e il pezzo più piccolo che è ancora oro esiste. In termini di epistemologia è un caso di <b>fortuna epistemica</b>: una credenza giustificata e vera, ma vera per motivi che la giustificazione non coglie, come nei controesempi con cui Edmund Gettier (1963) mise in crisi la definizione della conoscenza come «credenza vera giustificata».</p>
+    <p><b>La giustificazione empirica arriva tardi.</b> <a href="#dalton">Dalton</a> (1808) usa gli atomi per spiegare i rapporti fissi dei composti, ma per tutto l'Ottocento molti li considerano solo un modo comodo di fare i conti; Ernst Mach e Wilhelm Ostwald ne dubitano ancora intorno al 1900. A chiudere la questione sono Albert Einstein (1905), che lega il moto browniano all'urto delle molecole, e Jean Perrin (1908–1909), che lo misura e ne ricava il numero di Avogadro. Ironia della storia: nel 1897 <a href="#thomson">Thomson</a> aveva già scoperto che l'«atomo» contiene elettroni, cioè che si divide. Il nome di Democrito è rimasto attaccato al livello sbagliato.</p>
+  </div>
+</section>
+
+<section id="dalton">
+  <h2>2 · Dalton: le proporzioni multiple</h2>
+  <p>All'inizio dell'Ottocento John Dalton trasforma l'idea in chimica misurabile. Nel <i>New System of Chemical Philosophy</i> (1808) propone che ogni elemento sia fatto di atomi tutti uguali, con una propria massa, e che i composti nascano da atomi interi che si uniscono in rapporti semplici.</p>
+  <p>La prova più chiara è la <b>legge delle proporzioni multiple</b>: quando due elementi formano più composti, le masse dell'uno che si legano alla stessa massa dell'altro stanno fra loro come numeri interi piccoli. Con un esempio moderno: per 12 g di carbonio servono 16 g di ossigeno nel monossido (CO) e 32 g nell'anidride carbonica (CO₂). Il rapporto 16 : 32 è 1 : 2. Se la materia fosse continua, nulla vieterebbe un composto con 24 g; ma mezzo atomo non esiste.</p>
+  <figure class="w">
+    <iframe class="h-a2" src="../w/02-dalton.html" title="Dalton: le proporzioni multiple" loading="lazy"></iframe>
+    <figcaption>Prova a legare uno, due o «uno e mezzo» atomi di ossigeno a un atomo di carbonio. <a href="../w/02-dalton.html">Apri a tutto schermo</a></figcaption>
+  </figure>
+</section>
+
+<section id="thomson">
+  <h2>3 · Thomson: il panettone</h2>
+  <p>Nel 1897 J. J. Thomson scopre l'elettrone, una particella carica negativamente e molto più leggera di qualunque atomo (lo vedremo nella pagina sull'elettrone). Allora l'atomo non è indivisibile: contiene elettroni. E siccome nel complesso è neutro, deve contenere anche una carica positiva.</p>
+  <p>Nel 1904 Thomson propone il suo modello: una sfera di carica positiva distribuita in modo uniforme, con dentro gli elettroni, come l'uvetta nel panettone (in inglese <i>plum pudding</i>). È un modello sensato, e per qualche anno è il più accreditato.</p>
+</section>
+
+<section id="rutherford">
+  <h2>4 · Geiger, Marsden e Rutherford: il nucleo</h2>
+  <p>A Manchester, Ernest Rutherford studia le particelle α: nuclei di elio, carichi positivamente, pesanti e veloci, emessi da sostanze radioattive. Nel 1909 chiede a Hans Geiger e al giovane Ernest Marsden di controllare se qualche α rimbalza indietro quando colpisce una lamina di metallo. Con il modello di Thomson non dovrebbe succedere: la carica positiva, spalmata in tutto l'atomo, è troppo diffusa per fermare una particella così energica.</p>
+  <p>Invece succede. Geiger e Marsden contano i lampi su uno schermo di solfuro di zinco e trovano che, con il platino, circa una α su 8000 torna indietro. Nel 1911 Rutherford dà la spiegazione: quasi tutta la massa e tutta la carica positiva dell'atomo stanno in un <b>nucleo</b> minuscolo al centro; il resto è quasi vuoto. Quasi tutte le α passano dritte; le poche che arrivano vicino a un nucleo vengono respinte con forza. Nel 1913 Geiger e Marsden confermano in dettaglio le sue previsioni.</p>
+  <figure class="w">
+    <iframe class="h-a3" src="../w/03-rutherford.html" title="La lamina d'oro con i due modelli" loading="lazy"></iframe>
+    <figcaption>Spara le α prima con il modello di Thomson, poi con quello di Rutherford, e guarda lo schermo che scintilla. <a href="../w/03-rutherford.html">Apri a tutto schermo</a></figcaption>
+  </figure>
+
+  <div class="fbox">
+  <h3>Quanto è piccolo il nucleo: la distanza minima di avvicinamento</h3>
+  <p><b>Che cos'è e a cosa serve.</b> Una α lanciata dritta contro un nucleo rallenta, perché le due cariche positive si respingono, si ferma e torna indietro. Il punto in cui si ferma è la distanza minima a cui arriva. Siccome rimbalza senza «toccare» niente, il nucleo deve essere più piccolo di questa distanza: è il modo con cui Rutherford stimò per primo la sua grandezza.</p>
+  <p class="feq"><b class="c1">r<sub>min</sub></b> = <b class="c2">1/(4πε₀)</b> · 2 · <b class="c3">Z</b> · <b class="c4">e</b>² / <b class="c5">E<sub>k</sub></b></p>
+  <ul class="leg">
+    <li><b class="c1">r<sub>min</sub></b> = distanza minima di avvicinamento [L], m (spesso in fm: 1 fm = 10⁻¹⁵ m)</li>
+    <li><b class="c2">ε₀</b> = costante dielettrica del vuoto, 8,854·10⁻¹² [M⁻¹ L⁻³ T⁴ I²], F/m (F = C/V, farad)</li>
+    <li>2 = carica della particella α, in unità di e (adimensionale)</li>
+    <li><b class="c3">Z</b> = numero atomico del bersaglio, cioè le cariche positive del nucleo (adimensionale); per l'oro Z = 79</li>
+    <li><b class="c4">e</b> = carica elementare, 1,602·10⁻¹⁹ [I T], C (C = A·s, coulomb)</li>
+    <li><b class="c5">E<sub>k</sub></b> = energia cinetica della α [M L² T⁻²], J (J = kg·m²/s², joule); in MeV: 1 MeV = 1,602·10⁻¹³ J</li>
+  </ul>
+  <p><b>Un esempio, passo per passo.</b> Una α da 7,7 MeV contro l'oro:</p>
+  <ol>
+    <li>Scorciatoia utile: <b class="c2">1/(4πε₀)</b> · <b class="c4">e</b>² = 1,44 MeV·fm</li>
+    <li><b class="c1">r<sub>min</sub></b> = 1,44 MeV·fm × 2 × <b class="c3">79</b> / <b class="c5">7,7 MeV</b></li>
+    <li><b class="c1">r<sub>min</sub></b> ≈ 29,5 fm ≈ <b class="c1">3·10⁻¹⁴ m</b></li>
+    <li>Un atomo d'oro è largo circa 3·10⁻¹⁰ m: il nucleo è almeno 10 000 volte più piccolo dell'atomo. Se l'atomo fosse uno stadio, il nucleo sarebbe una formica a centrocampo.</li>
+  </ol>
+  <details class="der"><summary>Da dove viene la formula</summary>
+  <p>Conservazione dell'energia. Lontano dal nucleo la α ha solo energia cinetica <b class="c5">E<sub>k</sub></b>. Nel punto in cui si ferma ha solo energia potenziale elettrica, quella di due cariche (2e e Ze) alla distanza <b class="c1">r<sub>min</sub></b>: U = <b class="c2">1/(4πε₀)</b> · (2e)(Z<b class="c4">e</b>) / <b class="c1">r<sub>min</sub></b>. Ponendo <b class="c5">E<sub>k</sub></b> = U e ricavando <b class="c1">r<sub>min</sub></b> si ottiene la formula. Si trascura il rinculo del nucleo d'oro, che è circa 50 volte più pesante della α.</p>
+  </details>
+  </div>
+</section>
+
+<section id="bohr">
+  <h2>5 · Bohr: i livelli e le righe dell'idrogeno</h2>
+  <p>Il nucleo di Rutherford crea un problema. Un elettrone che gira attorno al nucleo, secondo la fisica classica, dovrebbe irraggiare energia continuamente e precipitare a spirale sul nucleo in una frazione di secondo. Gli atomi invece sono stabili. E c'è un secondo indizio: un gas di idrogeno eccitato non emette tutti i colori, ma solo alcune righe precise. Nel 1885 Johann Balmer, un insegnante di Basilea, aveva trovato per tentativi una formula che le riproduceva, senza sapere perché.</p>
+  <p>Nel 1913 Niels Bohr propone una soluzione radicale: l'elettrone può stare solo su certi livelli di energia, numerati n = 1, 2, 3…, e su quelli non irraggia. Emette luce solo quando salta da un livello più alto a uno più basso, e l'energia del fotone è esattamente la differenza fra i due livelli. Da qui escono, con un solo conto, tutte le righe dell'idrogeno: quelle visibili di Balmer e quelle ultraviolette e infrarosse delle serie di Lyman e di Paschen.</p>
+  <figure class="w">
+    <iframe class="h-a4" src="../w/04-bohr.html" title="Bohr: livelli di energia e righe dell'idrogeno" loading="lazy"></iframe>
+    <figcaption>Fai saltare l'elettrone da un livello all'altro e guarda dove cade la riga nello spettro. <a href="../w/04-bohr.html">Apri a tutto schermo</a></figcaption>
+  </figure>
+
+  <div class="fbox">
+  <h3>I livelli di Bohr e la formula di Rydberg</h3>
+  <p><b>Che cos'è e a cosa serve.</b> La prima formula dà l'energia di ogni livello dell'idrogeno; la seconda, la formula di Rydberg, dà la lunghezza d'onda della luce emessa in un salto. Servono a prevedere i colori di un gas eccitato, e mostrano che l'energia nell'atomo è «a gradini».</p>
+  <p class="feq"><b class="c1">E<sub>n</sub></b> = −13,6 eV / <b class="c2">n</b>² &nbsp;&nbsp;&nbsp; 1 / <b class="c3">λ</b> = <b class="c4">R<sub>H</sub></b> · (1/<b class="c5">n₁</b>² − 1/<b class="c6">n₂</b>²)</p>
+  <ul class="leg">
+    <li><b class="c1">E<sub>n</sub></b> = energia del livello n [M L² T⁻²], eV (1 eV = 1,602·10⁻¹⁹ J, J = kg·m²/s²); è negativa perché l'elettrone è legato: a 0 eV è libero</li>
+    <li><b class="c2">n</b> = numero quantico principale, 1, 2, 3… (adimensionale)</li>
+    <li><b class="c3">λ</b> = lunghezza d'onda della luce emessa [L], m (in nm: 1 nm = 10⁻⁹ m)</li>
+    <li><b class="c4">R<sub>H</sub></b> = costante di Rydberg per l'idrogeno, 1,0968·10⁷ [L⁻¹], m⁻¹</li>
+    <li><b class="c5">n₁</b> = livello di arrivo, più basso (adimensionale)</li>
+    <li><b class="c6">n₂</b> = livello di partenza, più alto (adimensionale)</li>
+  </ul>
+  <p><b>Un esempio, passo per passo.</b> La riga rossa di Balmer, salto da 3 a 2:</p>
+  <ol>
+    <li><b class="c1">E₃</b> = −13,6 / <b class="c2">3</b>² = −1,51 eV; <b class="c1">E₂</b> = −13,6 / <b class="c2">2</b>² = −3,40 eV</li>
+    <li>Energia del fotone: −1,51 − (−3,40) = 1,89 eV</li>
+    <li>Con Rydberg: 1/<b class="c3">λ</b> = <b class="c4">1,0968·10⁷</b> m⁻¹ × (1/<b class="c5">2</b>² − 1/<b class="c6">3</b>²) = 1,0968·10⁷ × 0,1389 = 1,523·10⁶ m⁻¹</li>
+    <li><b class="c3">λ</b> = 1 / 1,523·10⁶ m⁻¹ = 6,563·10⁻⁷ m = <b class="c3">656,3 nm</b>, il rosso dell'idrogeno. Controprova con l'energia: λ = hc / E = 1239,8 eV·nm / 1,89 eV ≈ 656 nm.</li>
+  </ol>
+  <details class="der"><summary>Da dove viene −13,6 eV</summary>
+  <p>Bohr impose che il momento angolare dell'elettrone fosse un multiplo intero di h/2π. Unendo questa condizione all'attrazione elettrica fra elettrone e protone si ricava E<sub>n</sub> = −m<sub>e</sub>e⁴ / (8ε₀²h²n²). Con i valori delle costanti (massa dell'elettrone m<sub>e</sub>, carica e, costante di Planck h, ε₀) il numero davanti a 1/n² vale 13,6 eV. Oggi sappiamo che le orbite di Bohr non esistono (vedi <a href="#orbitali">sotto</a>), ma i livelli di energia che prevede per l'idrogeno sono quelli giusti.</p>
+  </details>
+  </div>
+</section>
+
+<section id="chadwick">
+  <h2>6 · Chadwick: il neutrone</h2>
+  <p>Resta un conto che non torna. Il nucleo di elio ha carica 2 ma massa circa 4 volte quella del protone; l'oro ha carica 79 ma massa circa 197. Che cosa porta la massa in più? Rutherford ipotizza già nel 1920 una particella neutra, ma una particella senza carica non lascia tracce ed è difficilissima da vedere.</p>
+  <p>Nel 1930 Bothe e Becker scoprono che il berillio, colpito dalle α del polonio, emette una radiazione neutra e penetrante. Nel 1932 Irène Curie-Joliot e Frédéric Joliot trovano che questa radiazione fa schizzare protoni da una sostanza ricca di idrogeno, la paraffina, e pensano a raggi γ di altissima energia. James Chadwick, a Cambridge, rifà i conti: dei fotoni dovrebbero avere un'energia di circa 50 MeV, troppo per quella reazione. Molto più semplice ammettere una particella neutra con massa quasi uguale a quella del protone: il <b>neutrone</b>.</p>
+  <figure class="w">
+    <iframe class="h-a5" src="../w/05-chadwick.html" title="Chadwick e il neutrone" loading="lazy"></iframe>
+    <figcaption>L'apparato e il ragionamento di Chadwick, in cinque passi. <a href="../w/05-chadwick.html">Apri a tutto schermo</a></figcaption>
+  </figure>
+</section>
+
+<section id="orbitali">
+  <h2>7 · Dall'orbita all'orbitale</h2>
+  <p>Il modello di Bohr funziona benissimo per l'idrogeno, ma già con l'elio sbaglia, e non spiega perché gli elettroni dovrebbero girare su orbite precise. La risposta arriva fra il 1924 e il 1926: Louis de Broglie propone che l'elettrone sia anche un'onda, ed Erwin Schrödinger scrive l'equazione che descrive quell'onda. Le orbite spariscono: al loro posto ci sono gli <b>orbitali</b>, che non dicono dove l'elettrone si trova ma con che probabilità lo troveremmo in ogni punto attorno al nucleo.</p>
+  <div class="xref">Come si arriva all'elettrone-onda e che cosa significa davvero un orbitale: nelle pagine sull'<b>elettrone</b> e nel bonus <b>«L'orbitale è un luogo fisico?»</b> (in preparazione).</div>
+
+  <button type="button" class="lxb" data-lx="lxd-fiamma" aria-haspopup="dialog"><svg class="lxic" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 4h10M17 4v11L7.5 32.5A3.2 3.2 0 0 0 10.3 37h19.4a3.2 3.2 0 0 0 2.8-4.5L23 15V4" fill="#FFFFFF" stroke="#6A3A96" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M11.2 26h17.6l3.7 6.5a3.2 3.2 0 0 1-2.8 4.5H10.3a3.2 3.2 0 0 1-2.8-4.5z" fill="#F2B62E" opacity=".9"/><circle class="b1" cx="17" cy="31" r="1.6" fill="#FFFFFF"/><circle class="b2" cx="23" cy="29" r="1.2" fill="#FFFFFF"/><circle class="b3" cx="20" cy="33" r="1" fill="#FFFFFF"/></svg><span>Il saggio alla fiamma: ogni elemento ha la sua firma di colori</span><span class="lxtag">excursus di laboratorio</span></button>
+
+  <dialog class="lxd" id="lxd-fiamma" aria-labelledby="lxd-fiamma-t">
+    <div class="lxh"><b id="lxd-fiamma-t">Il saggio alla fiamma e lo spettroscopio</b><button type="button" data-lxclose>✕ Chiudi</button></div>
+    <div class="lxbody">
+      <p><b>Che cos'è e a cosa serve.</b> Si prende un filo di platino o di nichel-cromo pulito, lo si bagna in una soluzione del sale da analizzare e lo si mette nella fiamma di un becco Bunsen. La fiamma si colora: gialla con il sodio, rossa con il litio e lo stronzio, lilla con il potassio, verde-azzurra con il rame. Nel 1860 Gustav Kirchhoff e Robert Bunsen guardano quella luce attraverso un prisma e scoprono che ogni elemento dà righe in posizioni sue, sempre le stesse: una firma. Con questo metodo scoprono due elementi nuovi, il cesio e il rubidio. Mezzo secolo dopo, il modello di Bohr spiegherà perché: ogni riga è un salto fra due livelli di energia, e i livelli sono diversi per ogni atomo.</p>
+      <figure class="w"><iframe class="h-a6" src="../w/06-fiamma.html" title="Il saggio alla fiamma e lo spettroscopio" loading="lazy"></iframe></figure>
+      <p><b>In laboratorio clinico.</b> Il fotometro a fiamma misurava sodio, potassio e litio nel siero e nelle urine proprio così: si spruzza il campione in una fiamma e si misura quanta luce esce alla lunghezza d'onda dell'elemento. Oggi per sodio e potassio si usano soprattutto gli elettrodi iono-selettivi; il principio sopravvive nella spettroscopia di assorbimento atomico, usata per esempio per il piombo nel sangue.</p>
+      <p style="font-size:.85rem;color:var(--mut)">Le righe atomiche sono quelle del database del NIST; le bande larghe di calcio, stronzio e rame vengono da molecole che si formano nella fiamma e sono disegnate in modo indicativo.</p>
+    </div>
+  </dialog>
+</section>
+
+<section id="medicina">
+  <h2>8 · Il collegamento con la medicina</h2>
+  <ul>
+    <li><b>Spettroscopia e laboratorio.</b> Ogni sostanza assorbe ed emette a lunghezze d'onda sue: è il principio della spettrofotometria, del fotometro a fiamma e dell'assorbimento atomico.</li>
+    <li><b>Pulsossimetro.</b> L'emoglobina ossigenata e quella non ossigenata assorbono in modo diverso la luce rossa e quella infrarossa; dal rapporto fra le due si ricava la saturazione.</li>
+    <li><b>Il nucleo.</b> Protoni e neutroni decidono se un nucleo è stabile o radioattivo: è la base di medicina nucleare, PET e radioterapia, che vedremo nelle pagine sulle interazioni fra fotoni e materia.</li>
+  </ul>
+</section>
+
+<section id="fonti">
+  <details class="bibd"><summary><h2>Fonti <span class="bibn">(25 voci)</span></h2></summary>
+  <ol class="refs">
+    <li>Aristofane. <i>Nuvole</i>, vv. 766–772 (la «pietra trasparente» per accendere il fuoco). 423 a.C. <a href="https://atlas.perseus.tufts.edu/library/passage/urn:cts:greekLit:tlg0019.tlg003.perseus-eng2:769b-825/text">Perseus Digital Library</a></li>
+    <li>Aristotele. <i>De generatione et corruptione</i> I.2, 316a–317a (l'argomento degli atomisti contro la divisibilità all'infinito).</li>
+    <li>Seneca. <i>Naturales quaestiones</i> I.6.5 («litterae quamvis minutae et obscurae per vitream pilam aqua plenam maiores clarioresque cernuntur»). <a href="https://www.thelatinlibrary.com/sen/sen.qn1.shtml">The Latin Library</a></li>
+    <li>Einstein A. Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen. <i>Annalen der Physik</i> 1905;322(8):549–560. <a href="https://doi.org/10.1002/andp.19053220806">doi:10.1002/andp.19053220806</a></li>
+    <li>Perrin J. Mouvement brownien et réalité moléculaire. <i>Annales de chimie et de physique</i> 1909;8e série, 18:1–114.</li>
+    <li>Binnig G, Rohrer H, Gerber Ch, Weibel E. Surface studies by scanning tunneling microscopy. <i>Physical Review Letters</i> 1982;49(1):57–61. <a href="https://doi.org/10.1103/PhysRevLett.49.57">doi:10.1103/PhysRevLett.49.57</a></li>
+    <li>Gettier EL. Is justified true belief knowledge? <i>Analysis</i> 1963;23(6):121–123. <a href="https://doi.org/10.1093/analys/23.6.121">doi:10.1093/analys/23.6.121</a></li>
+    <li>Rey J. <i>Essays of Jean Rey, doctor of medicine, on an enquiry into the cause wherefore tin and lead increase in weight on calcination</i> (Bazas, 1630). Edinburgh: Alembic Club Reprints n. 11; 1895.</li>
+    <li>Guyton de Morveau LB. <i>Digressions académiques</i>. Dijon; 1772.</li>
+    <li>Lavoisier AL. Mémoire sur la calcination de l'étain dans les vaisseaux fermés et sur la cause de l'augmentation de poids qu'acquiert ce métal pendant cette opération. <i>Mémoires de l'Académie royale des sciences</i> 1774. Dati in: <a href="https://web.lemoyne.edu/GIUNTA/classicalcs/lavoisier.html">Giunta CJ, Classic Chemistry, Le Moyne College</a></li>
+    <li>Lavoisier AL. <i>Traité élémentaire de chimie</i>. Paris; 1789.</li>
+    <li>Guerlac H. <i>Lavoisier – The Crucial Year: The Background and Origin of His First Experiments on Combustion in 1772</i>. Ithaca: Cornell University Press; 1961.</li>
+    <li>Bret P. Lavoisier à la régie des poudres: le savant, le financier, l'administrateur et le pédagogue. 1994. <a href="https://shs.hal.science/halshs-00002883">halshs-00002883</a></li>
+    <li>Whipple Museum of the History of Science, Cambridge. Bilancia chimica di precisione di Fortin, 1790 (n. 2230). <a href="https://collections.whipplemuseum.cam.ac.uk/objects/11452">collections.whipplemuseum.cam.ac.uk</a></li>
+    <li>Dalton J. <i>A New System of Chemical Philosophy</i>, parte I. Manchester: R. Bickerstaff; 1808.</li>
+    <li>Thomson JJ. On the structure of the atom. <i>Philosophical Magazine</i> 1904;7(39):237–265. <a href="https://doi.org/10.1080/14786440409463107">doi:10.1080/14786440409463107</a></li>
+    <li>Geiger H, Marsden E. On a diffuse reflection of the α-particles. <i>Proceedings of the Royal Society A</i> 1909;82(557):495–500. <a href="https://doi.org/10.1098/rspa.1909.0054">doi:10.1098/rspa.1909.0054</a></li>
+    <li>Rutherford E. The scattering of α and β particles by matter and the structure of the atom. <i>Philosophical Magazine</i> 1911;21(125):669–688. <a href="https://doi.org/10.1080/14786440508637080">doi:10.1080/14786440508637080</a></li>
+    <li>Geiger H, Marsden E. The laws of deflexion of α particles through large angles. <i>Philosophical Magazine</i> 1913;25(148):604–623. <a href="https://doi.org/10.1080/14786440408634197">doi:10.1080/14786440408634197</a> (riporta il valore di circa 1/8000 per il platino)</li>
+    <li>Balmer JJ. Notiz über die Spectrallinien des Wasserstoffs. <i>Annalen der Physik</i> 1885;261(5):80–87. <a href="https://doi.org/10.1002/andp.18852610506">doi:10.1002/andp.18852610506</a></li>
+    <li>Bohr N. On the constitution of atoms and molecules. <i>Philosophical Magazine</i> 1913;26(151):1–25. <a href="https://doi.org/10.1080/14786441308634955">doi:10.1080/14786441308634955</a></li>
+    <li>Chadwick J. Possible existence of a neutron. <i>Nature</i> 1932;129:312. <a href="https://doi.org/10.1038/129312a0">doi:10.1038/129312a0</a> (riporta la stima di Curie-Joliot e Joliot di circa 50 MeV e la velocità dei protoni)</li>
+    <li>Chadwick J. The existence of a neutron. <i>Proceedings of the Royal Society A</i> 1932;136(830):692–708. <a href="https://doi.org/10.1098/rspa.1932.0112">doi:10.1098/rspa.1932.0112</a></li>
+    <li>Kirchhoff G, Bunsen R. Chemische Analyse durch Spectralbeobachtungen. <i>Annalen der Physik</i> 1860;186(6):161–189. <a href="https://doi.org/10.1002/andp.18601860602">doi:10.1002/andp.18601860602</a></li>
+    <li>NIST Atomic Spectra Database (righe di sodio, litio, potassio, calcio, stronzio, rame, idrogeno). <a href="https://physics.nist.gov/PhysRefData/ASD/lines_form.html">physics.nist.gov</a></li>
+  </ol>
+  </details>
+</section>
+
+<footer>
+  <p>Jonathan Salerno · Firenze · <a href="/">jonathansalerno.org</a></p>
+  <p class="lic">© 2026 Jonathan Salerno. Testi e disegni interattivi sono distribuiti con licenza
+  <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/deed.it">Creative Commons
+  Attribuzione – Non commerciale 4.0 Internazionale (CC BY-NC 4.0)</a>: puoi condividerli e adattarli
+  citando l'autore, non a scopo commerciale. I dati e le opere di terzi restano dei rispettivi autori
+  (vedi Fonti).</p>
+</footer>
+
+</div>
+<script>
+/* Each figure is a page of its own in an iframe from this site, so the frame
+   can be sized to its content and kept in step as the figure changes. */
+(function(){
+  var frames = document.querySelectorAll('figure.w iframe');
+  Array.prototype.forEach.call(frames, function(f){
+    function fit(){
+      try{
+        var d = f.contentDocument;
+        if (d && d.documentElement) f.style.height = Math.ceil(d.documentElement.offsetHeight) + 2 + 'px';
+      }catch(e){}
+    }
+    f.addEventListener('load', function(){
+      fit();
+      try{
+        if ('ResizeObserver' in window) new ResizeObserver(fit).observe(f.contentDocument.body);
+      }catch(e){}
+    });
+  });
+})();
+</script>
+<script>document.querySelectorAll('details.more').forEach(function(d){d.addEventListener('toggle',function(){[60,500,1500].forEach(function(ms){setTimeout(function(){d.querySelectorAll('iframe').forEach(function(f){try{var h=f.contentDocument.documentElement.offsetHeight;if(h>50)f.style.height=Math.ceil(h)+2+'px';}catch(e){}});},ms);});});});</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('details.lang[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});</script>
+<script>
+/* In-page links: the interactive figures load lazily and grow while they load,
+   pushing the target down after the jump. Jump instantly, then keep the target
+   in place for a few seconds while the layout settles, unless the reader scrolls. */
+(function(){
+  var stop=true;
+  function pin(id){
+    var t=document.getElementById(id); if(!t) return;
+    stop=false; var t0=performance.now();
+    t.scrollIntoView({behavior:'instant',block:'start'});
+    (function step(){
+      if(stop) return;
+      var top=t.getBoundingClientRect().top, want=parseFloat(getComputedStyle(t).scrollMarginTop)||0;
+      if(Math.abs(top-want)>3) t.scrollIntoView({behavior:'instant',block:'start'});
+      if(performance.now()-t0<4000) requestAnimationFrame(step); else stop=true;
+    })();
+  }
+  ['wheel','touchstart','keydown'].forEach(function(ev){addEventListener(ev,function(){stop=true},{passive:true})});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a[href^="#"]'); if(!a) return;
+    var id=decodeURIComponent(a.getAttribute('href').slice(1)); if(!id||!document.getElementById(id)) return;
+    e.preventDefault();
+    var d=a.closest('details'); if(d) d.removeAttribute('open');
+    history.pushState(null,'','#'+id); pin(id);
+  });
+  if(location.hash) addEventListener('load',function(){pin(decodeURIComponent(location.hash.slice(1)))});
+})();
+</script>
+<dialog class="cf" id="cf" aria-labelledby="cf-t">
+<form id="cf-f" novalidate>
+  <h2 id="cf-t">Segnala errori o mandami le tue idee</h2>
+  <p class="cf-sub">Ti rispondo all’indirizzo che scrivi qui sotto.</p>
+  <label for="cf-n">Nome <span>(facoltativo)</span></label><input id="cf-n" name="name" maxlength="100" autocomplete="name">
+  <label for="cf-e">La tua email</label><input id="cf-e" name="email" type="email" maxlength="200" autocomplete="email" required>
+  <label for="cf-m">Messaggio</label><textarea id="cf-m" name="message" maxlength="5000" required></textarea>
+  <div class="cf-hp" aria-hidden="true"><label for="cf-w">Website</label><input id="cf-w" name="website" tabindex="-1" autocomplete="off"></div>
+  <p class="cf-priv">Uso nome ed email solo per risponderti: il messaggio arriva nella mia casella e non viene salvato da nessun’altra parte.</p>
+  <p class="cf-msg" id="cf-s" role="status" aria-live="polite"></p>
+  <div class="cf-row"><button type="button" id="cf-x">Annulla</button><button type="submit" class="cf-send" id="cf-b">Invia</button></div>
+</form>
+</dialog>
+<script>(function(){
+var T={"cancel": "Annulla", "send": "Invia", "sending": "Invio…", "ok": "Grazie! Il messaggio è arrivato. Ti rispondo appena posso.", "err": "Non sono riuscito a inviarlo. Riprova, oppure scrivimi a", "errmail": "Controlla l’indirizzo email.", "errmsg": "Scrivi un messaggio un po’ più lungo.", "close": "Chiudi"},d=document.getElementById('cf'),f=document.getElementById('cf-f'),s=document.getElementById('cf-s'),b=document.getElementById('cf-b'),x=document.getElementById('cf-x'),t0=0;
+if(!d||typeof d.showModal!=='function')return; // old browsers keep the plain mailto link
+document.querySelectorAll('a[data-contact]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();
+ var m=a.closest('details');if(m)m.removeAttribute('open');
+ if(d.dataset.done){f.reset();s.textContent='';s.className='cf-msg';b.hidden=false;b.disabled=false;x.textContent=T.cancel;delete d.dataset.done;}
+ t0=Date.now();d.showModal();document.getElementById('cf-e').focus();});});
+x.addEventListener('click',function(){d.close();});
+f.addEventListener('submit',function(e){e.preventDefault();
+ var em=f.email.value.trim(),ms=f.message.value.trim();
+ if(!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(em)){s.className='cf-msg no';s.textContent=T.errmail;f.email.focus();return;}
+ if(ms.length<5){s.className='cf-msg no';s.textContent=T.errmsg;f.message.focus();return;}
+ b.disabled=true;b.textContent=T.sending;s.className='cf-msg';s.textContent='';
+ fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.name.value,email:em,message:ms,website:f.website.value,elapsed:Date.now()-t0,page:location.pathname})})
+ .then(function(r){return r.json().catch(function(){return{ok:false}}).then(function(j){if(!r.ok||!j.ok)throw j;return j;})})
+ .then(function(){s.className='cf-msg ok';s.textContent=T.ok;b.hidden=true;x.textContent=T.close;d.dataset.done='1';})
+ .catch(function(j){s.className='cf-msg no';s.innerHTML='';
+   if(j&&j.error==='email'){s.textContent=T.errmail;}else if(j&&j.error==='message'){s.textContent=T.errmsg;}
+   else{s.appendChild(document.createTextNode(T.err+' '));var a=document.createElement('a');a.href='mailto:info@eraofprevention.com';a.textContent='info@eraofprevention.com';s.appendChild(a);s.appendChild(document.createTextNode('.'));}
+   b.disabled=false;b.textContent=T.send;});});
+})();</script>
+<dialog class="fx" id="fx" aria-labelledby="fxt"><div class="fxbar"><b id="fxt"></b><button type="button" class="fxz" id="fxm" aria-label="Rimpicciolisci">−</button><span id="fxzv"></span><button type="button" class="fxz" id="fxp" aria-label="Ingrandisci">+</button><button type="button" id="fxc">✕ Chiudi</button></div><p class="fxhint">Ingrandisci con + e −, spostati con un dito. In orizzontale la vedi più grande.</p><div class="fxw" id="fxw"><div class="fxs" id="fxs"><iframe id="fxf" title=""></iframe></div></div></dialog>
+<script>
+/* Phones: replace each wide interactive figure (not .ph) with a card; the figure opens full screen in a dialog,
+   so the page stays short and nothing scrolls sideways. The hidden frames never load. */
+(function(){
+  var T={"open": "Apri l'esperimento"},d=document.getElementById('fx'),fr=document.getElementById('fxf');
+  if(!d||typeof d.showModal!=='function')return;
+  document.querySelectorAll('figure.w iframe:not(.ph)').forEach(function(f){
+    var b=document.createElement('button');b.type='button';b.className='fcard';
+    b.innerHTML='<span class="fi" aria-hidden="true">▶</span><span><span class="ft"></span><span class="fo"></span></span>';
+    b.querySelector('.ft').textContent=f.title;b.querySelector('.fo').textContent=T.open+' →';
+    b.addEventListener('click',function(){document.getElementById('fxt').textContent=f.title;fr.title=f.title;FIT=true;fr.src=f.getAttribute('src');d.showModal();lay();w.scrollTop=0;w.scrollLeft=0;});
+    f.parentNode.insertBefore(b,f);
+  });
+  document.getElementById('fxc').addEventListener('click',function(){d.close();});
+  // zoom: the frame is laid out at least 720 px wide (the figure's wide layout) and scaled
+  var w=document.getElementById('fxw'),sz=document.getElementById('fxs'),Z=1,FIT=true,ro=null;
+  function base(){return Math.max(720,w.clientWidth)}
+  function fitZ(){return w.clientWidth/base()}
+  function lay(){var W=base(),H=w.clientHeight;if(FIT)Z=fitZ();
+    try{H=Math.max(H/Z,fr.contentDocument.documentElement.offsetHeight+2)}catch(e){}
+    fr.style.width=W+'px';fr.style.height=H+'px';fr.style.transform='scale('+Z+')';
+    sz.style.width=Math.ceil(W*Z)+'px';sz.style.height=Math.ceil(H*Z)+'px';
+    document.getElementById('fxzv').textContent=Math.round(Z*100)+'%';}
+  function zoom(k){var cx=(w.scrollLeft+w.clientWidth/2)/Z,cy=(w.scrollTop+w.clientHeight/2)/Z;
+    Z=Math.max(fitZ(),Math.min(2,Z*k));FIT=Z<=fitZ()+1e-3;lay();
+    w.scrollLeft=cx*Z-w.clientWidth/2;w.scrollTop=cy*Z-w.clientHeight/2;}
+  document.getElementById('fxp').addEventListener('click',function(){zoom(1.25)});
+  document.getElementById('fxm').addEventListener('click',function(){zoom(0.8)});
+  fr.addEventListener('load',function(){lay();try{if(ro)ro.disconnect();if('ResizeObserver' in window){ro=new ResizeObserver(lay);ro.observe(fr.contentDocument.body);}}catch(e){}});
+  addEventListener('resize',function(){if(d.open)lay();});
+  d.addEventListener('close',function(){fr.src='about:blank';FIT=true;if(ro)ro.disconnect();});
+})();
+</script>
+<script>(function(){var o=function(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var e=document.getElementById(h);if(!e)return;var d=e.tagName==='SECTION'?e.querySelector('details.bibd'):e.closest('details.bibd');if(d)d.open=true;};window.addEventListener('hashchange',o);document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('a[href^="#"]'))setTimeout(o,0);});o();})();</script>
+<script>
+/* Lab excursus: the purple link opens its panel over the page, without scrolling it. */
+(function(){
+  document.querySelectorAll('[data-lx]').forEach(function(b){
+    var d=document.getElementById(b.getAttribute('data-lx'));
+    if(!d||typeof d.showModal!=='function'){b.hidden=true;return;}
+    b.addEventListener('click',function(){d.showModal();});
+    d.addEventListener('click',function(e){if(e.target===d)d.close();});
+    d.querySelectorAll('[data-lxclose]').forEach(function(c){c.addEventListener('click',function(){d.close();});});
+  });
+})();
+</script>
+</body>
+</html>

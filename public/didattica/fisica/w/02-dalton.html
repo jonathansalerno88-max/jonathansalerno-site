@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dalton: le proporzioni multiple</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+body{margin:0;padding:8px 10px 10px}
+.pn{border:1px solid var(--border);border-radius:10px;background:#FFFFFF;padding:10px 12px;color:#16222E}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.big{font:700 17px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-width:150px;min-height:46px;padding:8px 16px;border-radius:10px;border:2px solid #1456A8;background:#EAF2FB;color:#1456A8;cursor:pointer}
+.bt{font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-height:40px;padding:6px 12px;border-radius:9px;border:2px solid #C9D2DA;background:#FFFFFF;color:#16222E;cursor:pointer}
+.bt.on{border-color:#1456A8;background:#EAF2FB;color:#1456A8}
+.rd{font-size:14px;line-height:1.5;margin:8px 2px 2px;min-height:4.6em}
+</style>
+</head>
+<body>
+<div class="pn">
+ <div class="ctl">
+  <button class="big" id="play" type="button"></button>
+  <span style="font-size:13px;color:#55697A">ossigeno per ogni atomo di carbonio:</span>
+  <button class="bt" data-k="1" type="button">1 atomo</button>
+  <button class="bt" data-k="1.5" type="button">1 atomo e mezzo?</button>
+  <button class="bt" data-k="2" type="button">2 atomi</button>
+ </div>
+ <svg id="sv" viewBox="0 0 720 290" role="img" aria-label="Carbonio e ossigeno che si combinano in rapporti interi"></svg>
+ <p class="rd" id="rd"></p>
+</div>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',sv=document.getElementById('sv');
+function mk(n,a,t,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;(p||sv).appendChild(e);return e;}
+var k=1,play=false,timer=null,seq=[1,2,1.5],si=0;
+var C='#55697A',O='#D85A30';
+function atom(x,y,r,col,lab){mk('circle',{cx:x,cy:y,r:r,fill:col,stroke:'#16222E','stroke-opacity':.25});mk('text',{x:x,y:y+5,'text-anchor':'middle',fill:'#FFFFFF','font-size':Math.round(r*0.8),'font-weight':700},lab);}
+function draw(){
+ sv.textContent='';
+ mk('rect',{x:0,y:0,width:720,height:290,fill:'#FBFCFD'});
+ // left: the molecule
+ mk('text',{x:180,y:24,'text-anchor':'middle','class':'th'},'la molecola');
+ if(k===1){atom(150,120,34,C,'C');atom(214,120,30,O,'O');mk('text',{x:180,y:190,'text-anchor':'middle','class':'th'},'CO, monossido di carbonio');}
+ else if(k===2){atom(180,120,34,C,'C');atom(116,120,30,O,'O');atom(244,120,30,O,'O');mk('text',{x:180,y:190,'text-anchor':'middle','class':'th'},'CO₂, anidride carbonica');}
+ else{atom(150,120,34,C,'C');atom(214,120,30,O,'O');
+  mk('path',{d:'M 262 120 m 0 -30 a 30 30 0 0 1 0 60 z',fill:O,opacity:.45,stroke:'#A32D2D','stroke-dasharray':'4 3'});
+  mk('line',{x1:240,y1:86,x2:300,y2:154,stroke:'#A32D2D','stroke-width':4});mk('line',{x1:300,y1:86,x2:240,y2:154,stroke:'#A32D2D','stroke-width':4});
+  mk('text',{x:180,y:190,'text-anchor':'middle','class':'th',fill:'#A32D2D'},'mezzo atomo non esiste');}
+ // right: the balance of masses per 12 g of carbon
+ var bx=380,by=40,bw=300;
+ mk('text',{x:bx+bw/2,y:24,'text-anchor':'middle','class':'th'},'le masse, per 12 g di carbonio');
+ var scale=4;
+ mk('rect',{x:bx,y:by+20,width:12*scale,height:26,fill:C});mk('text',{x:bx+6,y:by+38,fill:'#FFFFFF','font-size':12,'font-weight':700},'12 g C');
+ [[1,'CO'],[2,'CO₂']].forEach(function(r,i){var yy=by+70+i*48,m=16*r[0];
+  mk('text',{x:bx,y:yy+18,'class':'ts'},r[1]+':');mk('rect',{x:bx+44,y:yy,width:m*scale,height:26,fill:O,opacity:k===r[0]?1:.35});
+  mk('text',{x:bx+50+m*scale,y:yy+18,'class':'th',fill:O},m+' g di O');});
+ var y3=by+70+2*48;
+ mk('text',{x:bx,y:y3+18,'class':'ts'},'1,5 O:');mk('rect',{x:bx+44,y:y3,width:24*scale,height:26,fill:'none',stroke:'#A32D2D','stroke-dasharray':'5 4'});
+ mk('text',{x:bx+50+24*scale,y:y3+18,'class':'th',fill:'#A32D2D'},'24 g: nessun composto');
+ mk('text',{x:bx,y:y3+58,'class':'th'},'16 g : 32 g = 1 : 2 → un rapporto fra numeri interi');
+}
+var cap={1:'Un atomo di carbonio con un atomo di ossigeno: monossido di carbonio. Per ogni 12 g di carbonio servono 16 g di ossigeno.',
+ 2:'Un atomo di carbonio con due atomi di ossigeno: anidride carbonica. Per gli stessi 12 g di carbonio servono 32 g di ossigeno, esattamente il doppio.',
+ 1.5:'E una via di mezzo, con 24 g di ossigeno? Nessun composto ha questo rapporto: un atomo non si può spezzare a metà. Le masse di ossigeno che si legano alla stessa massa di carbonio stanno fra loro come numeri interi piccoli (1 : 2). È la legge delle proporzioni multiple, e per Dalton era la prova che la materia è fatta di atomi interi.'};
+function set(v){k=v;document.querySelectorAll('.bt[data-k]').forEach(function(b){b.classList.toggle('on',parseFloat(b.dataset.k)===k);});draw();document.getElementById('rd').textContent=cap[k];}
+function ui(){document.getElementById('play').textContent=play?'⏸ pausa':'▶ guarda i tre casi';}
+function stop(){play=false;clearInterval(timer);timer=null;ui();}
+document.getElementById('play').onclick=function(){if(play){stop();return;}play=true;ui();si=0;set(seq[si]);timer=setInterval(function(){si++;if(si>=seq.length){stop();return;}set(seq[si]);},3800);};
+document.querySelectorAll('.bt[data-k]').forEach(function(b){b.onclick=function(){stop();set(parseFloat(b.dataset.k));};});
+set(1);ui();
+})();
+</script>
+</body>
+</html>

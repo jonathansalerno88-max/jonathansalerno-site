@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quanta massa sparisce? E = mc²</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+body{margin:0;padding:8px 10px 10px}
+.pn{border:1px solid var(--border);border-radius:10px;background:#FFFFFF;padding:10px 12px;color:#16222E}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.big{font:700 17px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-width:150px;min-height:46px;padding:8px 16px;border-radius:10px;border:2px solid #1456A8;background:#EAF2FB;color:#1456A8;cursor:pointer}
+.bt{font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-height:40px;padding:6px 12px;border-radius:9px;border:2px solid #C9D2DA;background:#FFFFFF;color:#16222E;cursor:pointer}
+.bt.on{border-color:#1456A8;background:#EAF2FB;color:#1456A8}
+.steps{margin:8px 2px 0;padding-left:1.3rem;font-size:14px;line-height:1.6}
+.steps li{margin:2px 0}
+.cE{color:#534AB7}.cm{color:#D85A30}.cc{color:#0F6E56}
+.rd{font-size:14px;line-height:1.55;margin:8px 2px 0}
+</style>
+</head>
+<body>
+<div class="pn">
+ <div class="ctl">
+  <button class="big" id="play" type="button"></button>
+  <span id="btns" style="display:flex;flex-wrap:wrap;gap:6px"></span>
+ </div>
+ <svg id="sv" viewBox="0 0 720 290" role="img" aria-label="Massa che sparisce in cinque processi, su scala logaritmica, confrontata con la sensibilità della bilancia di Fortin"></svg>
+ <ol class="steps" id="steps"></ol>
+ <p class="rd" id="rd"></p>
+</div>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',sv=document.getElementById('sv');
+function mk(n,a,t,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;(p||sv).appendChild(e);return e;}
+var c2=8.98755e16;
+var P=[
+{k:'C',b:'12 g di carbone che brucia',E:393.5e3,M:0.044,tot:'dei 44 g di CO₂',
+ r:'Bruciando, 12 g di carbonio e 32 g di ossigeno diventano 44 g di anidride carbonica e liberano 393,5 kJ. La massa che sparisce è di pochi miliardesimi di grammo: centomila volte meno di ciò che vedeva la bilancia di Fortin. Per questo Lavoisier trovò che la massa si conserva: in chimica è vero quasi alla perfezione.'},
+{k:'G',b:'1 g di glucosio ossidato',E:15.56e3,M:0.001,tot:'del grammo di glucosio',
+ r:'Nelle nostre cellule un grammo di glucosio, ossidato fino ad anidride carbonica e acqua, libera circa 15,6 kJ. La massa corrispondente è meno di un miliardesimo di grammo.'},
+{k:'D',b:'il cibo di un giorno (2000 kcal)',E:8.368e6,M:null,tot:'',
+ r:'In un giorno un adulto ricava dal cibo circa 2000 kcal, cioè 8,4 MJ. Tutta quell\'energia corrisponde a meno di un decimo di microgrammo di massa: il corpo non «dimagrisce» per E = mc², ma perché espira carbonio come CO₂ ed elimina acqua.'},
+{k:'U',b:'fissione di 1 g di uranio-235',E:8.21e10,M:0.001,tot:'del grammo di uranio',
+ r:'Nella fissione di un grammo di uranio-235 sparisce quasi un milligrammo, circa lo 0,09 % della massa: abbastanza perché la bilancia di Fortin lo vedrebbe. Qui la legge di Lavoisier non vale più, ma il bilancio dell\'energia, massa compresa, torna.'},
+{k:'P',b:'elettrone + positrone (PET)',E:1.6374e-13,M:1.8218e-30,tot:'della coppia',
+ r:'Nella PET un positrone emesso dal tracciante incontra un elettrone: le due particelle spariscono del tutto e al loro posto partono due fotoni da 511 keV in direzioni opposte, che lo scanner rileva. Qui sparisce il 100 % della massa, trasformata in energia.'}
+];
+var sel=0,play=false,timer=null,FORTIN=6e-7;
+var B=document.getElementById('btns');
+P.forEach(function(p,k){var b=document.createElement('button');b.type='button';b.className='bt';b.textContent=p.b;b.onclick=function(){stop();set(k);};B.appendChild(b);});
+function sci(x,d){if(x===0)return '0';var e=Math.floor(Math.log10(x)),m=x/Math.pow(10,e);
+ return m.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d})+'·10'+sup(e);}
+function sup(e){var s=String(e),M={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return s.split('').map(function(ch){return M[ch];}).join('');}
+function mass(x){function n(v){return v.toLocaleString('it-IT',{maximumSignificantDigits:3});}
+ if(x>=1e-3)return n(x*1e3)+' g';if(x>=1e-7)return n(x*1e6)+' mg';if(x>=1e-9)return n(x*1e9)+' µg';
+ if(x>=1e-14)return n(x*1e12)+' ng';return sci(x,2)+' kg';}
+function words(n){function f(v){return v.toLocaleString('it-IT',{maximumSignificantDigits:2});}
+ if(n>=1e24)return sci(n,1);if(n>=1e21)return f(n/1e21)+' mila miliardi di miliardi';if(n>=1e18)return f(n/1e18)+' miliardi di miliardi';
+ if(n>=1e15)return f(n/1e15)+' milioni di miliardi';if(n>=1e12)return f(n/1e12)+' mila miliardi';if(n>=1e9)return f(n/1e9)+' miliardi';
+ if(n>=1e6)return f(n/1e6)+' milioni';return Number(n.toPrecision(3)).toLocaleString('it-IT');}
+function draw(){
+ sv.textContent='';mk('rect',{x:0,y:0,width:720,height:290,fill:'#FBFCFD'});
+ var x0=210,x1=700,lo=-31,hi=-3;function X(v){return x0+(x1-x0)*(Math.log10(v)-lo)/(hi-lo);}
+ mk('text',{x:x0,y:20,'font-size':13,fill:'#55697A'},'massa che sparisce (scala logaritmica: ogni tacca vale 1000 volte la precedente)');
+ for(var e=lo+1;e<=hi;e+=3){var xx=X(Math.pow(10,e));mk('line',{x1:xx,y1:34,x2:xx,y2:250,stroke:'#EEF2F5'});
+  mk('text',{x:xx,y:268,'text-anchor':'middle','font-size':11,fill:'#55697A'},'10'+sup(e)+' kg');}
+ var fx=X(FORTIN);mk('line',{x1:fx,y1:34,x2:fx,y2:250,stroke:'#B07D12','stroke-width':2,'stroke-dasharray':'6 4'});
+ mk('text',{x:fx-6,y:46,'text-anchor':'end','font-size':12,fill:'#8A5A0B','font-weight':600},'bilancia di Fortin, 1788: 0,6 mg');
+ mk('text',{x:fx-6,y:60,'text-anchor':'end','font-size':11,fill:'#8A5A0B'},'a destra la vede, a sinistra no');
+ P.forEach(function(p,k){var dm=p.E/c2,y=78+k*36,on=k===sel;
+  mk('text',{x:x0-8,y:y+16,'text-anchor':'end','font-size':12.5,fill:on?'#16222E':'#55697A','font-weight':on?700:400},p.b);
+  mk('rect',{x:x0,y:y,width:Math.max(2,X(dm)-x0),height:24,rx:3,fill:on?'#D85A30':'#F5C4B3'});
+  mk('text',{x:X(dm)+6,y:y+16,'font-size':12.5,fill:on?'#993C1D':'#55697A','font-weight':on?700:400},mass(dm));});
+ var p=P[sel],dm=p.E/c2,S=document.getElementById('steps');S.innerHTML='';
+ function li(h){var e=document.createElement('li');e.innerHTML=h;S.appendChild(e);}
+ li('Energia liberata: <b class="cE">E</b> = <b class="cE">'+sci(p.E,3)+' J</b>');
+ var ms=mass(dm);li('Massa che sparisce: <b class="cm">Δm</b> = <b class="cE">E</b> / <b class="cc">c</b>² = <b class="cE">'+sci(p.E,3)+' J</b> / <b class="cc">8,988·10¹⁶ m²/s²</b> = <b class="cm">'+sci(dm,2)+' kg</b>'+(/kg$/.test(ms)?'':' = <b class="cm">'+ms+'</b>'));
+ if(p.M){var fr=dm/p.M*100;
+  li('Rispetto alla massa '+p.tot+': '+(fr>=0.01?fr.toLocaleString('it-IT',{maximumSignificantDigits:3})+' %':'una parte su '+words(p.M/dm)));}
+ if(p.k==='P')li('Due particelle non si pesano su una bilancia; ma qui la massa che sparisce è tutta quella che c\'era.');
+ else li(dm>=FORTIN?'La bilancia di Fortin (0,6 mg) la vedrebbe.':'Per vederla servirebbe una bilancia '+words(FORTIN/dm)+(FORTIN/dm>=1e6?' di':'')+' volte più sensibile di quella di Fortin.');
+ document.getElementById('rd').textContent=p.r;
+ B.querySelectorAll('.bt').forEach(function(b,k){b.classList.toggle('on',k===sel);});}
+function set(k){sel=k;draw();}
+function ui(){document.getElementById('play').textContent=play?'⏸ pausa':'▶ guarda i cinque casi';}
+function stop(){play=false;clearInterval(timer);timer=null;ui();}
+document.getElementById('play').onclick=function(){if(play){stop();return;}play=true;ui();set(0);timer=setInterval(function(){if(sel>=P.length-1){stop();return;}set(sel+1);},5000);};
+set(0);ui();
+})();
+</script>
+</body>
+</html>

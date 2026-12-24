@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La stele di Parmenide: che cosa ne pensava Democrito</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+body{margin:0;padding:8px 10px 10px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.big{font:700 17px/1.2 "IBM Plex Sans",system-ui,sans-serif;min-width:170px;min-height:46px;padding:8px 16px;border-radius:10px;border:2px solid #1456A8;background:#EAF2FB;color:#1456A8;cursor:pointer}
+.bt{font:600 13px/1.2 "IBM Plex Sans",system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:9px;border:2px solid #C9D2DA;background:#FFFFFF;color:#16222E;cursor:pointer}
+.hint{font-size:13px;color:#55697A}
+.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:760px){.wrap{grid-template-columns:1fr}}
+/* the stone */
+.stele{position:relative;padding:40px 22px 26px;border-radius:6px;color:#D9D2C3;
+ background:
+  radial-gradient(circle at 20% 15%,rgba(255,255,255,.06),transparent 40%),
+  radial-gradient(circle at 80% 70%,rgba(0,0,0,.25),transparent 50%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .78 0 0 0 0 .74 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+  linear-gradient(170deg,#3B3E44,#2A2C31 55%,#232529);
+ clip-path:polygon(0 26px,5% 12px,10% 20px,16% 4px,22% 14px,28% 0,100% 0,100% 100%,0 100%);
+ box-shadow:inset 0 0 40px rgba(0,0,0,.55)}
+.ttl{text-align:center;font-weight:600;letter-spacing:.32em;font-size:15px;margin:0 0 4px;color:#E4DDCD;text-shadow:0 -1px 0 rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.12)}
+.sub{text-align:center;font-size:11.5px;letter-spacing:.08em;color:#A9A293;margin:0 0 14px}
+.band{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid rgba(0,0,0,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);padding:11px 8px 12px;margin:0;color:inherit;font:inherit;cursor:pointer;border-radius:4px;position:relative;transition:background .2s}
+.band:hover{background:rgba(255,255,255,.045)}
+.band.sel{background:rgba(242,201,76,.10);outline:2px solid rgba(242,201,76,.75);outline-offset:-2px}
+.band:focus-visible{outline:2px solid #F2C94C;outline-offset:-2px}
+.ref{font-size:11px;letter-spacing:.1em;color:#A9A293;display:flex;justify-content:space-between;gap:8px}
+.ref .tag{font-weight:600;color:#C9C1AF}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px;vertical-align:middle;opacity:0;transition:opacity .3s}
+.band.seen .dot{opacity:1}
+.caps{font-size:16px;line-height:1.45;letter-spacing:.14em;word-break:break-all;margin:4px 0 4px;color:#E2DBCB;text-shadow:0 -1px 0 rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.13);min-height:1.45em}
+.caps span{opacity:.13}
+.caps span.on{opacity:1;transition:opacity .12s}
+.min{font-size:14.5px;font-style:italic;color:#CFC7B6;margin:0 0 3px;opacity:0;max-height:0;overflow:hidden;transition:opacity .6s,max-height .6s}
+.it{font-size:14px;color:#BDB5A4;margin:0;opacity:0;max-height:0;overflow:hidden;transition:opacity .6s,max-height .6s}
+.band.done .it,.band.sel .min{opacity:1;max-height:320px}
+.stele .card{margin:6px 0 10px}
+@media (max-width:520px){.ttl{letter-spacing:.18em;font-size:14px}.stele{padding:44px 12px 20px}.caps{font-size:15px;letter-spacing:.1em}}
+.chisel{position:absolute;width:7px;height:7px;border-radius:50%;background:#FFE7A3;box-shadow:0 0 8px 3px rgba(255,214,110,.8);pointer-events:none;opacity:0;transform:translate(-50%,-50%)}
+/* Democritus side */
+.side{position:relative}
+.side .card{transition:margin-top .35s}
+.card{border:1px solid #DDE4EA;border-left:6px solid #9DACB9;border-radius:10px;background:#FFFFFF;padding:12px 14px 12px;color:#16222E}
+.card h3{font-size:16px;margin:2px 0 6px}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:3px 10px;border-radius:999px;color:#fff}
+.card p{margin:8px 0;font-size:14.5px;line-height:1.5}
+.q{margin:10px 0 6px;padding:8px 10px;background:#F6F3EC;border-radius:8px;font-size:14px}
+.q .gr{font-style:italic;color:#4A3F2A}
+.q .src{display:block;font-size:12px;color:#55697A;margin-top:4px}
+.today{font-size:13.5px;color:#334A5E;border-top:1px dashed #C9D2DA;padding-top:8px;margin-top:10px}
+.today b{color:#1456A8}
+.empty{color:#55697A;font-size:14.5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:13px;color:#55697A}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.sum{margin-top:10px;font-size:14px;line-height:1.5;padding:9px 11px;border-radius:8px;background:#EEF2F5;display:none}
+.sum.on{display:block}
+</style>
+</head>
+<body>
+<div class="ctl">
+ <button class="big" id="play" type="button">▶ incidi la stele</button>
+ <button class="bt" id="rst" type="button">ricomincia</button>
+ <span class="hint">Clicca un frammento: risponde Democrito.</span>
+</div>
+<div class="wrap">
+ <div class="stele" id="stele">
+  <div class="ttl">ΠΑΡΜΕΝΙΔΗΣ · ΠΕΡΙ ΦΥΣΕΩΣ</div>
+  <div class="sub">PARMENIDE, «SULLA NATURA» · FRAMMENTI (DIELS-KRANZ 28)</div>
+ </div>
+ <div class="side" id="side">
+  <div class="card" id="card"><p class="empty">Sulla stele, come nella stele di Rosetta, lo stesso testo in più scritture: il greco inciso in maiuscole senza spazi, come nelle iscrizioni, e la traduzione italiana. Il frammento che scegli mostra anche il greco in minuscolo, con gli accenti.<br><br>Clicca un frammento per vedere che cosa ne pensava Democrito.</p></div>
+  <div class="legend" id="legend"></div>
+  <div class="sum" id="sum"><b>Il bilancio.</b> Democrito accetta tutto ciò che Parmenide dice dell'essere (pieno, eterno, indivisibile) ma lo applica a ogni singolo atomo. Rifiuta solo ciò che nega il vuoto e il movimento. Non è un anti-Parmenide: è Parmenide frantumato in infiniti pezzi.</div>
+ </div>
+</div>
+<script>
+(function(){
+var V={no:{c:'#B23A3A',t:'Democrito: no'},part:{c:'#B7791F',t:'Democrito: in parte'},atom:{c:'#2F855A',t:'Democrito: sì, per ogni atomo'}};
+var F=[
+{ref:'B2, 3 e 7–8',tit:'Il non essere non si può conoscere',
+ gr:'ἡ μὲν ὅπως ἔστιν τε καὶ ὡς οὐκ ἔστι μὴ εἶναι, … οὔτε γὰρ ἂν γνοίης τό γε μὴ ἐὸν (οὐ γὰρ ἀνυστόν) οὔτε φράσαις.',
+ it:'«La prima via: che è, e che non è possibile che non sia… Ciò che non è non potresti conoscerlo (non è cosa fattibile), né dirlo.»',
+ v:'no',d:'Per Democrito il non essere si conosce benissimo, ed esiste: è il vuoto. La realtà ha due principi, il pieno e il vuoto, e il vuoto è proprio «ciò che non è».',
+ q:'«Leucippo e il suo compagno Democrito dicono che gli elementi sono il pieno e il vuoto, e chiamano l’uno essere e l’altro non essere.»',qg:'τὸ πλῆρες καὶ τὸ κενόν',qs:'Aristotele, Metafisica A 4, 985b',
+ o:'«Non è» non indica un oggetto chiamato Nulla: è una negazione. Lo mostrano Platone nel Sofista e Russell nel 1905.'},
+{ref:'B3',tit:'Pensare ed essere sono lo stesso',
+ gr:'τὸ γὰρ αὐτὸ νοεῖν ἐστίν τε καὶ εἶναι.',
+ it:'«Infatti lo stesso è pensare ed essere.»',
+ v:'part',d:'D’accordo che la verità si raggiunge pensando e non guardando: gli atomi non si vedono. Ma per lui si può pensare anche il vuoto, che Parmenide escludeva.',
+ q:'«Ci sono due forme di conoscenza, una genuina e una oscura. Alla oscura appartengono tutte queste: vista, udito, odorato, gusto, tatto.»',qg:'γνησίη · σκοτίη',qs:'Sesto Empirico, Contro i matematici VII 139 (DK 68 B11)',
+ o:'Pensare una cosa non basta a farla esistere: si pensano benissimo anche gli unicorni e il flogisto. Che cosa esiste si decide misurando.'},
+{ref:'B6, 1–2',tit:'Il nulla non è',
+ gr:'χρὴ τὸ λέγειν τε νοεῖν τ᾽ ἐὸν ἔμμεναι· ἔστι γὰρ εἶναι, μηδὲν δ᾽ οὐκ ἔστιν.',
+ it:'«Bisogna che ciò che si dice e si pensa sia: l’essere infatti è, il nulla non è.»',
+ v:'no',d:'Risponde con un gioco di parole: inventa δέν, «il qualcosa», togliendo il μη- a μηδέν, «il niente». Il qualcosa sono gli atomi, il niente è il vuoto, ed esistono tutti e due allo stesso modo.',
+ q:'«Il qualcosa non è più del niente.»',qg:'μὴ μᾶλλον τὸ δὲν ἢ τὸ μηδὲν εἶναι',qs:'Plutarco, Contro Colote 1109A (DK 68 B156)',
+ o:'Lo spazio senza materia esiste (Torricelli lo crea nel 1643), ma non è il nulla: è attraversato da campi con effetti misurabili.'},
+{ref:'B7, 1 e 5',tit:'Giudica con la ragione',
+ gr:'οὐ γὰρ μήποτε τοῦτο δαμῇ εἶναι μὴ ἐόντα· … κρῖναι δὲ λόγῳ πολύδηριν ἔλεγχον.',
+ it:'«Mai si potrà imporre che le cose che non sono siano… Giudica con la ragione la prova molto discussa.»',
+ v:'part',d:'Accetta che la ragione vada oltre i sensi. Ma dà la parola ai sensi, che rispondono alla ragione: senza di noi non avresti nessuna prova. Il frammento ce l’ha conservato un medico, Galeno.',
+ q:'«Misera mente, prendi da noi le prove e poi ci abbatti? Abbatterci sarà la tua caduta.»',qg:'',qs:'Galeno, Sull’esperienza medica XV 7 (DK 68 B125)',
+ o:'È lo schema della scienza: la teoria va oltre ciò che si vede, ma l’ultima parola spetta all’esperimento.'},
+{ref:'B8, 3–4 e 7–8',tit:'Non nasce e non muore',
+ gr:'ὡς ἀγένητον ἐὸν καὶ ἀνώλεθρόν ἐστιν, οὖλον μουνογενές τε καὶ ἀτρεμὲς ἠδ᾽ ἀτέλεστον· … οὔτ᾽ ἐκ μὴ ἐόντος ἐάσσω φάσθαι σ᾽ οὐδὲ νοεῖν.',
+ it:'«L’essere è non nato e imperituro, intero, unico, immobile e senza fine… Che venga da ciò che non è, non ti permetterò né di dirlo né di pensarlo.»',
+ v:'atom',d:'Vale per ogni atomo: gli atomi non nascono e non muoiono mai. Nascere e morire riguardano solo le cose che vediamo, cioè atomi che si uniscono o si separano.',
+ q:'«Niente nasce da ciò che non è, e niente si dissolve in ciò che non è.»',qg:'',qs:'Diogene Laerzio, Vite dei filosofi IX 44',
+ o:'Vale in chimica (Lavoisier, 1789) e, in generale, per le grandezze che si conservano, come energia e carica. Non per le particelle: nel decadimento beta e nella produzione di coppie nascono e scompaiono.'},
+{ref:'B8, 22',tit:'Non si può dividere',
+ gr:'οὐδὲ διαιρετόν ἐστιν, ἐπεὶ πᾶν ἐστιν ὁμοῖον·',
+ it:'«Né è divisibile, perché è tutto uguale.»',
+ v:'atom',d:'Vale per ogni atomo: è pieno e uniforme, senza vuoto dentro, e per questo non si può tagliare. Da qui il nome: ἄ-τομος, «che non si taglia».',
+ q:'',qg:'',qs:'',
+ o:'L’atomo si divide: Thomson scopre l’elettrone nel 1897. Indivisibili, per quanto ne sappiamo oggi, sono elettroni e quark.'},
+{ref:'B8, 24',tit:'Tutto è pieno',
+ gr:'οὐδέ τι χειρότερον, πᾶν δ᾽ ἔμπλεόν ἐστιν ἐόντος.',
+ it:'«…né in qualche parte di meno: tutto è pieno di essere.»',
+ v:'no',d:'È il punto esatto in cui si separano. Tra un atomo e l’altro c’è il vuoto, e senza vuoto niente potrebbe muoversi né essere separato da qualcos’altro.',
+ q:'«Principi di tutte le cose sono gli atomi e il vuoto; tutto il resto è opinione.»',qg:'ἀρχὰς εἶναι τῶν ὅλων ἀτόμους καὶ κενόν, τὰ δ᾽ ἄλλα πάντα νενομίσθαι',qs:'Diogene Laerzio, Vite dei filosofi IX 44',
+ o:'L’atomo è quasi tutto vuoto: il nucleo è circa 100 000 volte più piccolo dell’atomo (Rutherford, 1911).'},
+{ref:'B8, 26',tit:'Immobile',
+ gr:'αὐτὰρ ἀκίνητον μεγάλων ἐν πείρασι δεσμῶν',
+ it:'«E immobile, nei limiti di grandi catene…»',
+ v:'no',d:'Gli atomi si muovono da sempre nel vuoto: si urtano, si agganciano e si separano. Il cambiamento che vediamo è questo movimento, e nient’altro.',
+ q:'Leucippo pensava di avere argomenti che, dicendo cose d’accordo con i sensi, non avrebbero eliminato né la nascita, né la morte, né il movimento, né la molteplicità delle cose.',qg:'',qs:'Aristotele, Sulla generazione e la corruzione I 8, 325a (parafrasi)',
+ o:'In chimica il cambiamento è davvero atomi che si ricombinano, e per questo la bilancia di Lavoisier torna.'},
+{ref:'B8, 38–41',tit:'Sono solo nomi',
+ gr:'τῷ πάντ᾽ ὄνομ(α) ἔσται, ὅσσα βροτοὶ κατέθεντο πεποιθότες εἶναι ἀληθῆ, γίγνεσθαί τε καὶ ὄλλυσθαι, εἶναί τε καὶ οὐχί, καὶ τόπον ἀλλάσσειν διά τε χρόα φανὸν ἀμείβειν.',
+ it:'«Perciò saranno solo nomi tutte le cose che i mortali hanno stabilito, convinti che fossero vere: nascere e perire, essere e non essere, cambiare luogo e mutare il colore brillante.»',
+ v:'part',d:'Metà sì e metà no. D’accordo sul colore: anche per lui colore, dolce e amaro sono solo convenzione. Non sul luogo: cambiare posto è l’unica cosa davvero reale, perché è il movimento degli atomi.',
+ q:'«Per convenzione il dolce, per convenzione l’amaro, per convenzione il caldo, per convenzione il freddo, per convenzione il colore; in verità, atomi e vuoto.»',qg:'νόμῳ χροιή … ἐτεῇ δὲ ἄτομα καὶ κενόν',qs:'Sesto Empirico, Contro i matematici VII 135 (DK 68 B9)',
+ o:'Un singolo atomo d’oro non è giallo: il colore nasce da come molti atomi insieme assorbono la luce.'}
+];
+function caps(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[᾽’'(),.·;…]/g,'').replace(/\s+/g,'').toUpperCase().replace(/Σ(?=$)/,'Σ');}
+var stele=document.getElementById('stele'),bands=[],ch=document.createElement('div');ch.className='chisel';
+F.forEach(function(f,i){var b=document.createElement('button');b.type='button';b.className='band';b.setAttribute('aria-label','Frammento '+f.ref+': '+f.tit);
+ var c=caps(f.gr);
+ b.innerHTML='<div class="ref"><span><span class="tag">DK 28 '+f.ref+'</span> · '+f.tit+'</span><span class="dot" style="background:'+V[f.v].c+'"></span></div><div class="caps">'+c.split('').map(function(x){return '<span>'+x+'</span>';}).join('')+'</div><p class="min" lang="grc">'+f.gr+'</p><p class="it">'+f.it+'</p>';
+ b.onclick=function(){reveal(i);show(i);};
+ stele.appendChild(b);bands.push(b);});
+stele.appendChild(ch);
+// legend
+var lg=document.getElementById('legend');['no','part','atom'].forEach(function(k){var n=F.filter(function(f){return f.v===k;}).length;lg.insertAdjacentHTML('beforeend','<span><i style="background:'+V[k].c+'"></i>'+V[k].t+' ('+n+')</span>');});
+var seen={};
+function reveal(i){var b=bands[i];b.querySelectorAll('.caps span').forEach(function(s){s.classList.add('on');});b.classList.add('done');}
+function show(i){var f=F[i],v=V[f.v];bands.forEach(function(b,j){b.classList.toggle('sel',j===i);});bands[i].classList.add('seen');seen[i]=1;
+ var h='<span class="pill" style="background:'+v.c+'">'+v.t+'</span><h3>'+f.tit+'</h3><p>'+f.d+'</p>';
+ if(f.q||f.qs)h+='<div class="q">'+(f.q?f.q:'')+(f.qg?'<br><span class="gr" lang="grc">'+f.qg+'</span>':'')+'<span class="src">'+(f.qs||'')+'</span></div>';
+ else h+='<div class="q">Nessun frammento di Democrito su questo punto: lo sappiamo dalle testimonianze, a partire da Aristotele.</div>';
+ h+='<div class="today"><b>E oggi?</b> '+f.o+'</div>';
+ var card=document.getElementById('card');card.style.borderLeftColor=v.c;card.innerHTML=h;
+ if(Object.keys(seen).length===F.length)document.getElementById('sum').classList.add('on');
+ var side=document.getElementById('side');if(window.innerWidth<=760){bands[i].after(card);card.scrollIntoView({block:'nearest',behavior:'smooth'});}else{if(card.parentNode!==side)side.insertBefore(card,side.firstChild);var st=document.getElementById('stele');var top=bands[i].offsetTop-8;var maxTop=st.offsetHeight-card.offsetHeight-90;card.style.marginTop=Math.max(0,Math.min(top,maxTop))+'px';}
+}
+// engraving animation
+var play=false,bi=0,ci=0,acc=0,last=null,RATE=38,pause=0;
+function cur(){return bands[bi]?bands[bi].querySelectorAll('.caps span'):[];}
+function step(ts){var dt=last===null?0:Math.min(0.05,(ts-last)/1000);last=ts;
+ if(!play){ch.style.opacity=0;return;}
+ if(pause>0){pause-=dt;requestAnimationFrame(step);return;}
+ while(bi<bands.length&&bands[bi].classList.contains('done')&&ci===0){bi++;}
+ acc+=dt*RATE;var sp=cur();
+ while(acc>=1&&bi<bands.length){acc-=1;if(ci<sp.length){sp[ci].classList.add('on');var r=sp[ci].getBoundingClientRect(),R=stele.getBoundingClientRect();ch.style.left=(r.right-R.left)+'px';ch.style.top=(r.top-R.top+r.height*0.55)+'px';ch.style.opacity=1;ci++;}
+  if(ci>=sp.length){bands[bi].classList.add('done');bi++;ci=0;pause=0.5;sp=cur();break;}}
+ if(bi>=bands.length){play=false;ch.style.opacity=0;ui();return;}
+ requestAnimationFrame(step);}
+function ui(){document.getElementById('play').textContent=play?'⏸ pausa':(bi>=bands.length?'▶ incidi di nuovo':bi>0||ci>0?'▶ riprendi':'▶ incidi la stele');}
+function reset(){play=false;bi=0;ci=0;acc=0;pause=0;bands.forEach(function(b){b.classList.remove('done','sel','seen');b.querySelectorAll('.caps span').forEach(function(s){s.classList.remove('on');});});seen={};document.getElementById('sum').classList.remove('on');
+ var card=document.getElementById('card');var side=document.getElementById('side');if(card.parentNode!==side)side.insertBefore(card,side.firstChild);card.style.marginTop='0px';card.style.borderLeftColor='#9DACB9';card.innerHTML='<p class="empty">Clicca un frammento per vedere che cosa ne pensava Democrito.</p>';ch.style.opacity=0;ui();}
+document.getElementById('play').onclick=function(){if(play){play=false;ui();return;}if(bi>=bands.length)reset();
+ while(bi<bands.length&&bands[bi].classList.contains('done')){bi++;ci=0;}
+ if(bi>=bands.length){ui();return;}play=true;last=null;ui();requestAnimationFrame(step);};
+document.getElementById('rst').onclick=reset;
+// start engraving when the widget comes into view
+var started=false;
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting&&!started){started=true;play=true;last=null;ui();requestAnimationFrame(step);}},{threshold:0.3}).observe(stele);}
+ui();
+})();
+</script>
+</body>
+</html>

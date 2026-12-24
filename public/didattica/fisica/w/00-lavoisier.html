@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dal flogisto alla bilancia di Lavoisier</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+body{margin:0;padding:8px 10px 10px}
+.pn{border:1px solid var(--border);border-radius:10px;background:#FFFFFF;padding:10px 12px;color:#16222E}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.big{font:700 17px/1.2 "IBM Plex Sans",system-ui,sans-serif;min-width:150px;min-height:46px;padding:8px 16px;border-radius:10px;border:2px solid #1456A8;background:#EAF2FB;color:#1456A8;cursor:pointer}
+.bt{font:600 13px/1.2 "IBM Plex Sans",system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:9px;border:2px solid #C9D2DA;background:#FFFFFF;color:#16222E;cursor:pointer}
+.ch{font:600 12.5px/1.2 "IBM Plex Sans",system-ui,sans-serif;padding:6px 10px;border-radius:999px;border:1.5px solid #C9D2DA;background:#FFFFFF;color:#334A5E;cursor:pointer}
+.ch.on{border-color:#1456A8;background:#EAF2FB;color:#1456A8}
+canvas{display:block;width:100%;height:auto;border-radius:8px}
+.rd{font-size:14.5px;line-height:1.5;margin:8px 2px 2px;min-height:4.6em}
+.note{font-size:12.5px;color:#55697A;margin:6px 2px 0}
+</style>
+</head>
+<body>
+<div class="pn">
+ <div class="ctl">
+  <button class="big" id="play" type="button">▶ guarda</button>
+  <button class="bt" id="rst" type="button">ricomincia</button>
+ </div>
+ <div class="ctl" id="chips"></div>
+ <div class="ctl"><input id="sl" type="range" min="0" max="60" step="0.05" value="0" style="flex:1;min-width:160px" aria-label="tempo della scena"></div>
+ <canvas id="cv" width="1440" height="820" aria-label="Il flogisto, le pesate francesi che mostrano la calce più pesante del metallo, le quattro pesate di Lavoisier con il suo registro, e il ricordo della stele di Parmenide."></canvas>
+ <p class="rd" id="rd"></p>
+ <p class="note">I numeri sono quelli del resoconto di Lavoisier sullo stagno calcinato in vaso chiuso (1774). Il finale è una scena immaginaria: non sappiamo se Lavoisier abbia mai pensato a Parmenide.</p>
+</div>
+<script>
+(function(){
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');ctx.scale(2,2);
+var SPEED=0.7,W=720,H=410,T=60,t=0,play=false,last=null;
+var BX=330,BY=150,ARM=105,FX=600,FY=250;
+var CH=[[0,'1 · Il flogisto'],[6.5,'2 · Le pesate francesi'],[13,'3 · Le pesate di Lavoisier'],[32,'4 · Altri metalli, e senza aria'],[40,'5 · Il nome: ossigeno'],[43.6,'6 · «Rien ne se crée»'],[46.6,'7 · La stele']];
+function cl(x,a,b){return Math.max(a,Math.min(b,x));}
+function ease(s){s=cl(s,0,1);return s*s*(3-2*s);}
+function seg(a,b){return ease((t-a)/(b-a));}
+function lerp(a,b,k){return a+(b-a)*k;}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function txt(s,x,y,f,c,a){ctx.font=f;ctx.fillStyle=c;ctx.textAlign=a||'left';ctx.fillText(s,x,y);}
+var F='"IBM Plex Sans",system-ui,sans-serif';
+// ---------- timeline ----------
+// 0–6.5 phlogiston idea · 6.5–13 French weighings · 13–28 Lavoisier's four weighings · 28–31 speech · 31–38 stele · 38–41 final
+function state(){var s={};
+ s.lav=seg(12.6,13.4);
+ s.step3=t>=22.6&&t<26.6; s.run2=t>=26.6;
+ s.toF=s.run2?0:seg(15.6,16.6)*(1-seg(19.6,20.6));
+ s.flame=(t>16.4&&t<19.8)?1:0;
+ s.calx=s.run2?1:cl((t-16.6)/3,0,1);
+ s.open=s.step3?1:s.run2?seg(27.4,28.4):0;
+ s.air=24-Math.round(5*s.calx)+Math.round(5*s.open);
+ s.ang=s.step3?0:lerp(0,0.18,s.toF)-0.11*(s.run2?s.open:0);
+ s.rows=t<14?0:t<21?1:t<23.8?2:t<28.6?3:t<29.8?4:5;
+ s.metals=seg(32,32.6)*(1-seg(35.6,36));s.noair=seg(36,36.6)*(1-seg(39.6,40));
+ s.name=seg(40,40.6)*(1-seg(43.2,43.6));
+ s.think=seg(49.2,50.4);s.stele=seg(50.2,50.8);s.carve=cl((t-51)/4,0,1);s.final=seg(58,59);
+ return s;}
+// ---------- scenery ----------
+function room(){ctx.fillStyle='#F6F0E4';ctx.fillRect(0,0,W,H);ctx.fillStyle='#EDE4D3';for(var i=0;i<W;i+=48)ctx.fillRect(i,0,2,300);
+ ctx.fillStyle='#8A6A45';ctx.fillRect(170,300,520,14);ctx.fillStyle='#6F5435';ctx.fillRect(190,314,12,96);ctx.fillRect(660,314,12,96);
+ ctx.fillStyle='#E3D7C2';ctx.fillRect(0,395,W,15);}
+function lavoisier(s){if(s.lav<=0)return;ctx.save();ctx.globalAlpha=s.lav;
+ var x=95,y=300;
+ ctx.fillStyle='#2B2B33';ctx.fillRect(x-14,y+20,11,78);ctx.fillRect(x+4,y+20,11,78);
+ ctx.fillStyle='#EDEAE2';ctx.fillRect(x-14,y+46,11,30);ctx.fillRect(x+4,y+46,11,30);
+ ctx.fillStyle='#1E1E22';ctx.fillRect(x-17,y+94,17,6);ctx.fillRect(x+3,y+94,19,6);
+ ctx.fillStyle='#2C3E66';ctx.beginPath();ctx.moveTo(x-30,y+40);ctx.lineTo(x-24,y-62);ctx.quadraticCurveTo(x,y-78,x+24,y-62);ctx.lineTo(x+32,y+40);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#3A5285';ctx.fillRect(x-2,y-60,4,96);ctx.fillStyle='#C9A54A';for(var i=0;i<5;i++){ctx.beginPath();ctx.arc(x+7,y-50+i*17,2,0,7);ctx.fill();}
+ var reach=1-s.think*0.7;
+ ctx.strokeStyle='#2C3E66';ctx.lineWidth=11;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x+16,y-50);ctx.quadraticCurveTo(x+50,y-30,lerp(x+40,x+70,reach),lerp(y-10,y-40,reach));ctx.stroke();ctx.lineCap='butt';
+ ctx.fillStyle='#F1D2B6';ctx.beginPath();ctx.arc(lerp(x+40,x+72,reach),lerp(y-8,y-42,reach),6,0,7);ctx.fill();
+ ctx.fillStyle='#FFFFFF';ctx.beginPath();ctx.moveTo(x-9,y-70);ctx.lineTo(x+9,y-70);ctx.lineTo(x+4,y-46);ctx.lineTo(x-4,y-46);ctx.fill();
+ ctx.save();ctx.translate(x+2,y-96);ctx.rotate(-0.18*s.think);
+ ctx.fillStyle='#F1D2B6';ctx.beginPath();ctx.ellipse(0,0,19,23,0,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(17,-2);ctx.lineTo(23,6);ctx.lineTo(17,9);ctx.fill();
+ ctx.fillStyle='#16222E';ctx.beginPath();ctx.arc(10,-3,2,0,7);ctx.fill();ctx.strokeStyle='#9C6B55';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(11,12,5,0.2,1.4);ctx.stroke();
+ ctx.fillStyle='#F2F2F0';ctx.beginPath();ctx.ellipse(-6,-10,20,18,-0.2,Math.PI*0.95,Math.PI*2.15);ctx.fill();ctx.beginPath();ctx.ellipse(-16,4,9,16,0,0,7);ctx.fill();
+ ctx.strokeStyle='#D9D9D4';ctx.lineWidth=1.4;for(var k=0;k<3;k++){ctx.beginPath();ctx.arc(-16,-4+k*9,6,0.5,5.3);ctx.stroke();}
+ ctx.fillStyle='#2B2B33';ctx.beginPath();ctx.moveTo(-24,10);ctx.lineTo(-32,14);ctx.lineTo(-24,18);ctx.fill();
+ ctx.restore();ctx.restore();}
+function beamPans(a){var L={x:BX-ARM*Math.cos(a),y:BY-ARM*Math.sin(a)},R={x:BX+ARM*Math.cos(a),y:BY+ARM*Math.sin(a)};
+ ctx.fillStyle='#7A5C2E';ctx.fillRect(BX-34,292,68,8);ctx.fillStyle='#B08D45';ctx.fillRect(BX-5,BY,10,142);
+ ctx.beginPath();ctx.moveTo(BX,BY-14);ctx.lineTo(BX-8,BY+4);ctx.lineTo(BX+8,BY+4);ctx.fill();
+ ctx.strokeStyle='#8C6B2F';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(L.x,L.y);ctx.lineTo(R.x,R.y);ctx.stroke();
+ ctx.save();ctx.translate(BX,BY);ctx.rotate(a);ctx.strokeStyle='#A32D2D';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-36);ctx.stroke();ctx.restore();
+ function pan(p){ctx.strokeStyle='#8C6B2F';ctx.lineWidth=1.2;var py=p.y+70;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-34,py);ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+34,py);ctx.stroke();
+  ctx.fillStyle='#B08D45';ctx.beginPath();ctx.ellipse(p.x,py,40,7,0,0,7);ctx.fill();return {x:p.x,y:py};}
+ return [pan(L),pan(R)];}
+function weights(p){[[-22,16],[0,20],[22,13]].forEach(function(w){ctx.fillStyle='#C9A54A';ctx.fillRect(p.x+w[0]-8,p.y-w[1]-3,16,w[1]);ctx.fillStyle='#A88430';ctx.fillRect(p.x+w[0]-3,p.y-w[1]-8,6,5);});}
+function furnace(flame){ctx.fillStyle='#9B4A2E';ctx.fillRect(FX-45,FY,90,50);ctx.strokeStyle='#7A3622';ctx.lineWidth=1;
+ for(var r=0;r<4;r++)for(var c=0;c<4;c++)ctx.strokeRect(FX-45+c*22.5+(r%2?11:0),FY+r*12.5,22.5,12.5);
+ ctx.fillStyle='#2B2020';ctx.fillRect(FX-14,FY+24,28,20);
+ if(flame){for(var i=0;i<5;i++){var fx=FX-20+i*10,h=17+2.5*Math.sin(t*3.5+i*1.7);ctx.fillStyle=i%2?'#F2A93B':'#E8632B';ctx.beginPath();ctx.moveTo(fx-6,FY);ctx.quadraticCurveTo(fx,FY-h*1.4,fx+6,FY);ctx.fill();}}}
+function lump(x,y,calx){ctx.fillStyle='#B9C0C6';ctx.beginPath();ctx.ellipse(x,y,16,6,0,0,7);ctx.fill();ctx.fillStyle='#DDE2E6';ctx.beginPath();ctx.ellipse(x-4,y-2,6,2,0,0,7);ctx.fill();
+ if(calx>0){ctx.fillStyle='rgba(60,60,64,'+(0.95*calx)+')';ctx.beginPath();ctx.moveTo(x-17*calx-2,y+3);ctx.quadraticCurveTo(x,y-14*calx-3,x+17*calx+2,y+3);ctx.fill();}}
+function retort(cx,cy,s,noTin){ctx.save();
+ ctx.fillStyle='rgba(205,228,240,0.45)';ctx.strokeStyle='#7FA2B8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,30,0,7);ctx.fill();ctx.stroke();
+ ctx.save();ctx.translate(cx,0);ctx.scale(-1,1);ctx.translate(-cx,0);
+ ctx.beginPath();ctx.moveTo(cx+18,cy-24);ctx.quadraticCurveTo(cx+40,cy-48,cx+78,cy-40);ctx.lineTo(cx+78,cy-34);ctx.quadraticCurveTo(cx+44,cy-40,cx+26,cy-18);ctx.stroke();
+ if(s.open<0.05){ctx.fillStyle='#7FA2B8';ctx.beginPath();ctx.arc(cx+80,cy-37,4,0,7);ctx.fill();}
+ else{ctx.strokeStyle='#A32D2D';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx+84,cy-44);ctx.lineTo(cx+90,cy-30);ctx.stroke();}
+ ctx.restore();
+ for(var i=0;i<s.air;i++){var an=i*2.39+t*(0.18+0.01*i),r=8+((i*7)%17);ctx.fillStyle='#7FA2B8';ctx.beginPath();ctx.arc(cx+Math.cos(an)*r,cy-6+Math.sin(an)*r*0.7,1.8,0,7);ctx.fill();}
+ if(noTin){ctx.restore();return;}
+ ctx.fillStyle='#B9C0C6';ctx.beginPath();ctx.ellipse(cx,cy+20,18,6,0,0,7);ctx.fill();
+ ctx.fillStyle='rgba(40,40,44,'+(0.9*s.calx)+')';ctx.beginPath();ctx.ellipse(cx,cy+17,18*s.calx+2,4*s.calx+1,0,0,7);ctx.fill();
+ ctx.restore();}
+function header(s){ctx.fillStyle='rgba(255,255,255,.82)';rr(10,8,s.length*7.6+24,26,8);ctx.fill();txt(s,22,26,'700 14px '+F,'#334A5E','left');}
+// ---------- phase 1: phlogiston ----------
+function phase1(){var k=cl((t-0.6)/4.5,0,1);
+ header('Inizio Settecento: la teoria del flogisto (Stahl)');
+ furnace(true);
+ // crucible
+ ctx.fillStyle='#C9B8A0';ctx.beginPath();ctx.moveTo(FX-30,FY-34);ctx.lineTo(FX+30,FY-34);ctx.lineTo(FX+22,FY);ctx.lineTo(FX-22,FY);ctx.closePath();ctx.fill();
+ lump(FX,FY-30,k);
+ // phlogiston wisps leaving
+ for(var i=0;i<7;i++){var ph=((t*0.45+i/7)%1);if(t<0.6)break;var x=FX-18+i*6+Math.sin(ph*9+i)*8,y=FY-38-ph*130;
+  ctx.strokeStyle='rgba(226,72,40,'+(0.85*(1-ph))+')';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+7,y-8,x,y-16);ctx.quadraticCurveTo(x-7,y-24,x,y-32);ctx.stroke();}
+ txt('flogisto',FX+42,FY-120,'italic 700 15px '+F,'#C2412A','left');
+ // equation
+ var a=seg(2.2,3.2);ctx.save();ctx.globalAlpha=a;
+ ctx.fillStyle='#FFFFFF';rr(190,70,330,70,12);ctx.fill();ctx.strokeStyle='#C9D2DA';ctx.lineWidth=1;ctx.stroke();
+ txt('metallo  →  calce  +  flogisto',355,112,'700 20px '+F,'#16222E','center');
+ txt('scaldando, il metallo perde flogisto',355,132,'13px '+F,'#55697A','center');
+ ctx.restore();}
+// ---------- phase 2: French weighings ----------
+function phase2(){var a=0.12*seg(8.4,9.6);var P=beamPans(a);
+ header('Francia: Jean Rey (1630), Guyton de Morveau (1772)');
+ lump(P[0].x,P[0].y-6,0);lump(P[1].x,P[1].y-6,1);
+ txt('metallo',P[0].x,P[0].y+24,'600 13px '+F,'#334A5E','center');txt('la sua calce',P[1].x,P[1].y+24,'600 13px '+F,'#334A5E','center');
+ // the balance tips: calx side down
+ var q=seg(9.8,10.6);if(q>0){ctx.save();ctx.globalAlpha=q;
+  ctx.fillStyle='#FFFFFF';rr(470,60,236,96,12);ctx.fill();ctx.strokeStyle='#A32D2D';ctx.lineWidth=1.5;ctx.stroke();
+  txt('?',500,120,'700 46px '+F,'#A32D2D','center');
+  txt('Ha perso flogisto…',590,92,'600 14px '+F,'#16222E','center');txt('eppure pesa di più!',590,114,'700 15px '+F,'#A32D2D','center');
+  txt('come se avesse preso qualcosa',590,138,'13px '+F,'#55697A','center');ctx.restore();}
+ furnace(false);}
+// ---------- phase 3: Lavoisier ----------
+var CP='#1456A8',Cp='#C05A14',Cx='#A32D2D';
+function icoRetort(x,y,c){ctx.strokeStyle=c;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,5.5,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(x-3,y-4.5);ctx.quadraticCurveTo(x-6,y-9,x-12,y-8);ctx.stroke();}
+function icoLump(x,y,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y+1,6.5,3.2,0,0,7);ctx.fill();}
+function val(parts,xr,y,f){ctx.font=f;var w=0;parts.forEach(function(p){w+=ctx.measureText(p[0]).width;});var x=xr-w;ctx.textAlign='left';
+ parts.forEach(function(p){ctx.fillStyle=p[1];ctx.fillText(p[0],x,y);x+=ctx.measureText(p[0]).width;});}
+function ledger(s){if(s.rows<=0)return;
+ var x=440,y=10,w=272,B='700 13.5px '+F;
+ var rows=[[1,'storta chiusa, prima',[['P',CP]]],[1,'storta chiusa, dopo il fuoco',[['P',CP]]],[0,'solo il metallo, dopo il fuoco',[['p',Cp],[' + ','#16222E'],['x',Cx]]],[1,'da capo: aperta, metallo dentro',[['P',CP],[' + ','#16222E'],['x',Cx]]]];
+ var hgt=s.rows>=5?214:76+Math.min(4,s.rows)*24;
+ ctx.fillStyle='#FFFDF6';ctx.strokeStyle='#C9B98F';ctx.lineWidth=1;rr(x,y,w,hgt,6);ctx.fill();ctx.stroke();
+ txt('REGISTRO DELLE PESATE',x+10,y+18,'700 11.5px '+F,'#7A5C2E','left');
+ // legend: two different things weighed
+ icoRetort(x+22,y+36,CP);txt('P',x+34,y+40,B,CP,'left');txt('= la storta intera (vetro + stagno + aria)',x+46,y+40,'11.5px '+F,'#16222E','left');
+ icoLump(x+20,y+57,Cp);txt('p',x+34,y+61,B,Cp,'left');txt('= solo lo stagno: 244,8 g',x+46,y+61,'11.5px '+F,'#16222E','left');
+ ctx.strokeStyle='#E6DCC3';ctx.beginPath();ctx.moveTo(x+6,y+70);ctx.lineTo(x+w-6,y+70);ctx.stroke();
+ for(var i=0;i<Math.min(4,s.rows);i++){var yy=y+90+i*24,hl=(i===s.rows-1&&s.rows<5),r=rows[i];
+  if(hl){ctx.fillStyle='#FCEEDD';ctx.fillRect(x+4,yy-15,w-8,21);}
+  txt(String(i+1),x+10,yy,'700 12.5px '+F,'#7A5C2E','left');
+  if(r[0])icoRetort(x+30,yy-4,CP);else icoLump(x+28,yy-5,Cp);
+  txt(r[1],x+42,yy,'12px '+F,'#16222E','left');val(r[2],x+w-10,yy,B);}
+ if(s.rows>=5){ctx.fillStyle='#E7F3EC';ctx.fillRect(x+4,y+176,w-8,34);
+  txt('x = 0,166 g: lo dà l’aria, lo prende lo stagno',x+w/2,y+190,'700 12px '+F,'#2F855A','center');
+  txt('non era già dentro il metallo',x+w/2,y+205,'12px '+F,'#2F855A','center');}}
+function phase3(s){ctx.save();if(s.step3)ctx.globalAlpha=0.35;var P=beamPans(s.ang);weights(P[1]);ctx.restore();furnace(s.flame);
+ header(s.run2&&t<28.6?'Lavoisier rifà tutto da capo':'Parigi, 1774: Lavoisier pesa tutto');
+ var pl=P[0],px=pl.x-8,py=pl.y-36,fx=FX,fy=FY-38,k=s.toF,arc=Math.sin(Math.PI*k)*-60;
+ if(s.step3){ctx.save();ctx.globalAlpha=0.35;retort(px,py,s,true);ctx.restore();}
+ else retort(lerp(px,fx,k),lerp(py,fy,k)+(t>15.5&&t<20.7?arc:0),s);
+ // step 3: the metal alone
+ if(s.step3){var d=seg(22.7,23.4);ctx.save();ctx.globalAlpha=d;
+  ctx.fillStyle='#E3D7C2';ctx.beginPath();ctx.ellipse(250,292,34,7,0,0,7);ctx.fill();lump(250,286,1);
+  ctx.fillStyle='#FFFFFF';rr(180,170,260,96,10);ctx.fill();ctx.strokeStyle='#C9B98F';ctx.lineWidth=1;ctx.stroke();
+  icoLump(258,188,Cp);txt('solo lo stagno',318,192,'700 13px '+F,Cp,'center');
+  val([['prima del fuoco:  ','#55697A'],['p','#C05A14'],[' = 244,8 g','#55697A']],385,214,'14px '+F);
+  var e=seg(23.8,24.4);ctx.globalAlpha=d*e;
+  val([['adesso:  ','#16222E'],['p','#C05A14'],[' + ','#16222E'],['x','#A32D2D'],[' = 244,97 g','#16222E']],398,238,'700 15px '+F);
+  txt('x = 0,166 g in più',310,256,'700 13px '+F,'#A32D2D','center');ctx.restore();}
+ // reading above the balance
+ var r=t<16.6?'P':(t>=20.6&&t<22.6)?'P':(s.run2&&t<27.4)?'P':(s.run2&&t>=28.4)?'P + x':'';
+ if(r){ctx.fillStyle='#16222E';rr(BX-56,80,112,36,6);ctx.fill();txt(r,BX,101,'700 16px '+F,'#9CC3F0','center');txt('storta intera',BX,112,'10.5px '+F,'#C9D2DA','center');}
+ if(t>=20.8&&t<22.6)txt('stesso peso!',BX,72,'700 14px '+F,'#2F855A','center');
+ if(s.run2&&t>=28.4&&t<32)txt('x = 0,166 g, come prima!',BX,72,'700 14px '+F,'#A32D2D','center');
+ if(s.run2&&s.open>0&&t<28.8){var ox=pl.x-8-88,oy=pl.y-73;ctx.strokeStyle='#1456A8';ctx.lineWidth=2;for(var i=0;i<3;i++){var dd=30-((t*60+i*12)%30);ctx.beginPath();ctx.moveTo(ox-dd-12,oy-16-i*4);ctx.lineTo(ox-dd,oy-10-i*4);ctx.stroke();}
+  txt('entra aria',ox-20,oy-32,'600 12px '+F,'#1456A8','right');}
+ ledger(s);
+}
+function overlays(s){if(t<13)return;
+ // other metals
+ if(s.metals>0){ctx.save();ctx.globalAlpha=s.metals;ctx.fillStyle='rgba(22,34,46,.35)';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#FFFFFF';rr(40,30,640,330,16);ctx.fill();ctx.strokeStyle='#C9B98F';ctx.lineWidth=1.5;ctx.stroke();
+  txt('Con altri metalli succede lo stesso',360,64,'700 18px '+F,'#16222E','center');
+  [['stagno','1774','#B9C0C6'],['piombo','anni 1770','#8C95A3'],['mercurio','1777','#D6DCE2']].forEach(function(m,i){var cx=160+i*200,cy=110;
+   ctx.fillStyle='#FBF8F1';rr(cx-85,cy-26,170,200,12);ctx.fill();ctx.strokeStyle='#E6DCC3';ctx.lineWidth=1;ctx.stroke();
+   ctx.fillStyle=m[2];ctx.beginPath();ctx.ellipse(cx,cy,22,8,0,0,7);ctx.fill();ctx.strokeStyle='#8696A4';ctx.stroke();
+   txt(m[0],cx,cy+30,'700 15px '+F,'#16222E','center');txt(m[1],cx,cy+47,'12px '+F,'#55697A','center');
+   val([['p','#C05A14'],['  →  ','#16222E'],['p','#C05A14'],[' + ','#16222E'],['x','#A32D2D']],cx+52,cy+78,'700 16px '+F);
+   txt('aria che rientra:',cx,cy+104,'13px '+F,'#334A5E','center');txt('x',cx,cy+126,'700 17px '+F,'#A32D2D','center');
+   txt('✓ la stessa x',cx,cy+154,'700 13px '+F,'#2F855A','center');});
+  txt('La x cambia da metallo a metallo, ma ogni volta il metallo prende esattamente quanta aria poi rientra.',360,342,'12.5px '+F,'#55697A','center');
+  ctx.restore();}
+ // and without air
+ if(s.noair>0){ctx.save();ctx.globalAlpha=s.noair;ctx.fillStyle='rgba(22,34,46,.35)';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#FFFFFF';rr(40,30,640,330,16);ctx.fill();ctx.strokeStyle='#C9B98F';ctx.lineWidth=1.5;ctx.stroke();
+  txt('E se l’aria non c’è?',360,64,'700 18px '+F,'#16222E','center');
+  var k=cl((t-36.8)/1.6,0,1);
+  [[200,'con aria',24-Math.round(5*k),k],[520,'senza aria',0,0]].forEach(function(c){var cx=c[0];
+   txt(c[1],cx,98,'700 15px '+F,c[2]?'#1456A8':'#55697A','center');
+   retort(cx,160,{air:c[2],calx:c[3],open:0});
+   for(var i=0;i<5;i++){var fx=cx-20+i*10,h=11+2*Math.sin(t*3.5+i*1.7);ctx.fillStyle=i%2?'#F2A93B':'#E8632B';ctx.beginPath();ctx.moveTo(fx-6,205);ctx.quadraticCurveTo(fx,205-h*1.4,fx+6,205);ctx.fill();}
+   if(c[2])val([['p','#C05A14'],['  →  ','#16222E'],['p','#C05A14'],[' + ','#16222E'],['x','#A32D2D']],cx+52,250,'700 18px '+F);
+   else val([['p','#C05A14'],['  →  ','#16222E'],['p','#C05A14']],cx+30,250,'700 18px '+F);
+   txt(c[2]?'si forma la calce, il peso sale':'niente calce, il peso non cambia',cx,274,'13px '+F,'#334A5E','center');});
+  txt('La x viene dall’aria.',360,312,'700 17px '+F,'#2F855A','center');
+  txt('Controprova di oggi: nel vuoto, o in un gas che non reagisce come l’argon, lo stagno scaldato non aumenta di peso.',360,340,'12px '+F,'#55697A','center');
+  ctx.restore();}
+ // the name
+ if(s.name>0){ctx.save();ctx.globalAlpha=s.name;ctx.fillStyle='rgba(22,34,46,.35)';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#FFFFFF';rr(150,60,420,250,16);ctx.fill();ctx.strokeStyle='#2F855A';ctx.lineWidth=2;ctx.stroke();
+  txt('Pochi anni dopo, la parte d’aria che si lega ai metalli',360,96,'14px '+F,'#55697A','center');
+  txt('avrà un nome:',360,116,'14px '+F,'#55697A','center');
+  txt('oxygène · ossigeno',360,156,'700 28px '+F,'#2F855A','center');
+  txt('ὀξύς  «acido»   +   -γενής  «che genera»',360,194,'600 17px '+F,'#16222E','center');
+  txt('«generatore di acidi»',360,220,'italic 15px '+F,'#334A5E','center');
+  txt('Lavoisier credeva che tutti gli acidi contenessero ossigeno:',360,258,'12.5px '+F,'#55697A','center');
+  txt('non è così (l’acido cloridrico, HCl, non ne ha), ma il nome è rimasto.',360,276,'12.5px '+F,'#55697A','center');
+  ctx.restore();}}
+function bubble(x,y,w,h,lines){ctx.fillStyle='#FFFFFF';ctx.strokeStyle='#8696A4';ctx.lineWidth=1.5;rr(x,y,w,h,12);ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x+18,y+h);ctx.lineTo(x+6,y+h+18);ctx.lineTo(x+40,y+h);ctx.fillStyle='#FFFFFF';ctx.fill();ctx.stroke();ctx.fillStyle='#FFFFFF';ctx.fillRect(x+19,y+h-2,20,3);
+ lines.forEach(function(l,i){txt(l[0],x+14,y+24+i*19,l[1],l[2]);});}
+var G1='ΑΓΕΝΗΤΟΝΕΟΝΚΑΙΑΝΩΛΕΘΡΟΝΕΣΤΙΝ',G2='ΟΥΤΕΚΜΗΕΟΝΤΟΣΕΑΣΣΩΦΑΣΘΑΙΣΟΥΔΕΝΟΕΙΝ';
+function thought(s){var k=s.think;if(k<=0)return;
+ ctx.fillStyle='rgba(22,34,46,'+(0.45*k)+')';ctx.fillRect(0,0,W,H);
+ var hx=105,hy=185;[[0,0,5],[20,-30,8],[50,-62,11]].forEach(function(c,i){if(k>i*0.25){ctx.fillStyle='#FFFFFF';ctx.beginPath();ctx.arc(hx+c[0],hy+c[1],c[2],0,7);ctx.fill();}});
+ var a=s.stele;if(a<=0)return;ctx.save();ctx.globalAlpha=a;
+ var x=200,y=18,w=500,h=290;ctx.fillStyle='#FFFFFF';rr(x,y,w,h,26);ctx.fill();
+ var sx=x+24,sy=y+20,sw=w-48,sh=h-40,g=ctx.createLinearGradient(sx,sy,sx+sw,sy+sh);g.addColorStop(0,'#3B3E44');g.addColorStop(1,'#232529');ctx.fillStyle=g;
+ ctx.beginPath();ctx.moveTo(sx,sy+22);ctx.lineTo(sx+30,sy+8);ctx.lineTo(sx+60,sy+16);ctx.lineTo(sx+95,sy);ctx.lineTo(sx+sw,sy);ctx.lineTo(sx+sw,sy+sh);ctx.lineTo(sx,sy+sh);ctx.closePath();ctx.fill();
+ txt('ΠΑΡΜΕΝΙΔΗΣ · ΠΕΡΙ ΦΥΣΕΩΣ',sx+sw/2,sy+34,'600 13px '+F,'#E4DDCD','center');txt('frammento 8, versi 3 e 7–8',sx+sw/2,sy+52,'11px '+F,'#A9A293','center');
+ var n1=Math.round(G1.length*cl(s.carve*2,0,1)),n2=Math.round(G2.length*cl(s.carve*2-1,0,1));
+ ctx.font='600 17px '+F;ctx.textAlign='center';ctx.fillStyle='rgba(226,219,203,.14)';ctx.fillText(G1,sx+sw/2,sy+92);ctx.fillText(G2,sx+sw/2,sy+120);ctx.fillStyle='#E2DBCB';
+ function partial(full,n,yy){var w2=ctx.measureText(full).width,x0=sx+sw/2-w2/2;ctx.textAlign='left';ctx.fillText(full.slice(0,n),x0,yy);
+  if(n>0&&n<full.length&&play){var px=x0+ctx.measureText(full.slice(0,n)).width;ctx.fillStyle='#FFE7A3';ctx.beginPath();ctx.arc(px+2,yy-6,3,0,7);ctx.fill();ctx.fillStyle='#E2DBCB';}}
+ partial(G1,n1,sy+92);partial(G2,n2,sy+120);
+ ctx.globalAlpha=a*cl(s.carve*1.6-0.6,0,1);
+ txt('«L’essere è non nato e imperituro…',sx+sw/2,sy+158,'italic 14px '+F,'#CFC7B6','center');
+ txt('Che venga da ciò che non è, non ti permetterò',sx+sw/2,sy+180,'italic 14px '+F,'#CFC7B6','center');
+ txt('né di dirlo né di pensarlo.»',sx+sw/2,sy+200,'italic 14px '+F,'#CFC7B6','center');
+ txt('Parmenide di Elea, V secolo a.C.',sx+sw/2,sy+232,'12px '+F,'#A9A293','center');ctx.restore();}
+function finale(s){var k=s.final;if(k<=0)return;ctx.save();ctx.globalAlpha=k;ctx.fillStyle='rgba(251,252,253,.96)';ctx.fillRect(0,0,W,H);
+ function card(x,col,head,l1,l2,l3,foot){ctx.fillStyle='#FFFFFF';ctx.strokeStyle=col;ctx.lineWidth=2;rr(x,70,280,220,14);ctx.fill();ctx.stroke();
+  ctx.fillStyle=col;ctx.fillRect(x,70,280,40);txt(head,x+140,96,'700 15px '+F,'#FFFFFF','center');
+  txt(l1,x+140,146,'600 16px '+F,'#16222E','center');txt(l2,x+140,172,'italic 14px '+F,'#334A5E','center');txt(l3,x+140,198,'italic 14px '+F,'#334A5E','center');txt(foot,x+140,262,'600 14px '+F,col,'center');}
+ card(40,'#1456A8','Lavoisier, 1789','«Rien ne se crée»','«Nulla si crea, né nelle operazioni','dell’arte né in quelle della natura»','lo dimostra pesando');
+ card(400,'#534AB7','Parmenide, V sec. a.C.','ἀγένητον καὶ ἀνώλεθρον','«non nato e imperituro:','niente viene da ciò che non è»','lo dimostra ragionando');
+ txt('=',W/2,196,'700 44px '+F,'#B07D12','center');
+ txt('Stesso principio, due giustificazioni: la logica e la bilancia.',W/2,330,'600 15px '+F,'#16222E','center');
+ txt('La differenza: Lavoisier ammette che le sostanze cambiano. Parmenide no.',W/2,354,'14px '+F,'#55697A','center');ctx.restore();}
+function draw(){var s=state();room();
+ if(t<6.5)phase1();else if(t<13)phase2();else phase3(s);
+ lavoisier(s);overlays(s);
+ if(t>=43.6&&t<46.6){var a=cl((t-43.6)/0.5,0,1)*cl((46.6-t)/0.4,0,1);ctx.save();ctx.globalAlpha=a;
+  bubble(150,40,340,92,[['«Rien ne se crée, ni dans les opérations','italic 600 14px '+F,'#16222E'],['de l’art ni dans celles de la nature»','italic 600 14px '+F,'#16222E'],['Nulla si crea, né in laboratorio né in natura.','13px '+F,'#55697A']]);ctx.restore();}
+ thought(s);finale(s);
+ document.getElementById('sl').value=t;text();chips();}
+function text(){var m;
+ if(t<6.5)m='All’inizio del Settecento la spiegazione più diffusa è quella di Stahl: tutto ciò che brucia contiene un principio del fuoco, il flogisto. Scaldando un metallo il flogisto se ne va, e resta la calce: metallo = calce + flogisto.';
+ else if(t<13)m='Ma in Francia si pesa. Già nel 1630 il medico Jean Rey nota che lo stagno e il piombo calcinati pesano di più; nel 1772 Guyton de Morveau mostra che succede con tutti i metalli. Se il metallo perde flogisto, perché la calce pesa di più? È come se prendesse qualcosa invece di perderlo.';
+ else if(t<16)m='Parigi, 1774. Lavoisier chiude lo stagno in una storta sigillata, insieme a un po’ d’aria. Distingue due pesi: P, la storta intera (vetro, stagno e aria), e p, il solo stagno (244,8 g). Prima pesata: la storta chiusa pesa P.';
+ else if(t<20.6)m='Scalda la storta, sempre chiusa. Sullo stagno si forma la calce scura.';
+ else if(t<22.6)m='La ripesa chiusa: ancora P. Niente è entrato dal fuoco e niente è uscito: qualunque cosa sia successa, è successa tra le cose già dentro, lo stagno e l’aria.';
+ else if(t<26.6)m='Ora pesa solo il metallo. Prima del fuoco era p = 244,8 g; adesso è p + x = 244,97 g. Il metallo ha preso x = 0,166 g. Da dove vengono?';
+ else if(t<28.6)m='Rifà l’esperimento da capo: stagno, storta chiusa, fuoco. Ma stavolta apre la storta lasciando il metallo dentro.';
+ else if(t<32)m='Entra aria, e la storta intera pesa P + x: esattamente gli stessi 0,166 g. Quindi la x viene dall’aria, e lo stagno se la prende. Non era qualcosa già contenuto nel metallo, come voleva il flogisto: è qualcosa che il metallo acquista.';
+ else if(t<36)m='Lavoisier non si ferma allo stagno: calcina anche il piombo e, nel 1777, il mercurio. Ogni volta lo stesso schema: il metallo da solo pesa p, scaldato pesa p + x, e aprendo il vaso rientra esattamente quella x di aria. La x cambia da metallo a metallo, ma è sempre uguale all’aria che il metallo si è preso.';
+ else if(t<40)m='E senza aria? Se l’aria non c’è, la x non compare: il metallo scaldato pesa ancora p. Quindi la x viene dall’aria. Lavoisier lo vedeva così: con poca aria si forma poca calce, e la reazione si ferma quando quella parte dell’aria è finita.';
+ else if(t<43.6)m='Quella parte dell’aria avrà poco dopo un nome: oxygène, ossigeno, dal greco ὀξύς («acido») e -γενής («che genera»), perché Lavoisier pensava che stesse dentro tutti gli acidi. Su questo si sbagliava, ma il nome è rimasto.';
+ else if(t<49.2)m='Da esperimenti come questo ricava il principio che scriverà nel Traité élémentaire de chimie (1789): nulla si crea, né nelle operazioni dell’arte né in quelle della natura.';
+ else if(t<58)m='E qui immaginiamo che gli torni in mente una lettura da studente: più di duemila anni prima un poeta-filosofo greco, Parmenide, aveva scritto la stessa cosa. Non con una bilancia: con un ragionamento.';
+ else m='Lo stesso principio, «niente viene dal nulla», giustificato in due modi opposti: Parmenide con la logica, Lavoisier con la misura. Ma Lavoisier tiene solo metà di Parmenide: per lui le sostanze cambiano davvero. Per tenere insieme le due cose servirà Democrito.';
+ document.getElementById('rd').textContent=m;}
+// chapter chips
+var chipsEl=document.getElementById('chips');CH.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='ch';b.textContent=c[1];b.onclick=function(){t=c[0];draw();ui();};chipsEl.appendChild(b);});
+function chips(){var bs=chipsEl.children;for(var i=0;i<CH.length;i++){var on=t>=CH[i][0]&&(i===CH.length-1||t<CH[i+1][0]);bs[i].classList.toggle('on',on);}}
+function loop(ts){var dt=last===null?0:Math.min(0.05,(ts-last)/1000);last=ts;
+ if(play){t+=dt*SPEED;if(t>=T){t=T;play=false;ui();}}draw();if(play)requestAnimationFrame(loop);else running=false;}
+var running=false;function ensure(){if(!running){running=true;last=null;requestAnimationFrame(loop);}}
+function ui(){document.getElementById('play').textContent=play?'⏸ pausa':(t>=T?'▶ di nuovo':t>0?'▶ riprendi':'▶ guarda');}
+document.getElementById('play').onclick=function(){if(play){play=false;ui();return;}if(t>=T)t=0;play=true;ui();ensure();};
+document.getElementById('rst').onclick=function(){play=false;t=0;ui();draw();};
+document.getElementById('sl').oninput=function(e){play=false;t=+e.target.value;ui();draw();};
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){draw();ui();});
+draw();ui();
+})();
+</script>
+</body>
+</html>

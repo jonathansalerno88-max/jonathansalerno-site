@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il mulinello di Joule</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+body{margin:0;padding:8px 10px 10px}
+.pn{border:1px solid var(--border);border-radius:10px;background:#FFFFFF;padding:10px 12px;color:#16222E}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.big{font:700 17px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-width:150px;min-height:46px;padding:8px 16px;border-radius:10px;border:2px solid #1456A8;background:#EAF2FB;color:#1456A8;cursor:pointer}
+.bt{font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-height:40px;padding:6px 12px;border-radius:9px;border:2px solid #C9D2DA;background:#FFFFFF;color:#16222E;cursor:pointer}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 14px;margin:4px 0 8px}
+.sl label{display:flex;flex-direction:column;font-size:12.5px;color:#55697A;gap:2px}
+.sl label b{font-size:14px}
+.sl input{width:100%}
+.steps{margin:8px 2px 0;padding-left:1.3rem;font-size:14px;line-height:1.6}
+.steps li{margin:2px 0}
+.cm{color:#D85A30}.cg{color:#0F6E56}.ch{color:#185FA5}.cE{color:#534AB7}.cw{color:#BA7517}.cc{color:#993556}.cT{color:#A32D2D}
+.note{font-size:12.5px;color:#55697A;margin:6px 2px 0}
+.jst{display:inline-flex;align-items:center;gap:6px;font:600 14px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-height:40px;padding:6px 14px;border-radius:20px;border:2px solid #534AB7;background:#F3F1FA;color:#3C3489;cursor:pointer;margin:0 0 8px}
+#jov{display:none;position:fixed;inset:0;z-index:50;background:#FBFAF7;overflow:auto;padding:8px 10px}#jov.on{display:block}
+#jov .hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px}#jov .hd b{flex:1 1 100%;font:700 15px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;color:#3C3489}
+#jov .nb{font:600 14px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;padding:6px 14px;border:1.5px solid #534AB7;border-radius:18px;background:#fff;color:#3C3489;cursor:pointer}#jov .nb:disabled{opacity:.4;cursor:default}
+#jov .xc{margin-left:auto;font:700 18px/1 system-ui;border:0;background:none;color:#5F5E5A;cursor:pointer;padding:4px 8px}#jct{font-size:13px;color:#5F5E5A}
+#jsv{display:block;width:100%;height:auto;max-width:760px;margin:0 auto;background:#FBFAF7;border:1px solid #E6E1D6;border-radius:10px;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+#jtx{max-width:760px;margin:8px auto 0;font-size:13.5px;line-height:1.5;color:#2C2C2A}#jtx a,.jl{color:#534AB7}
+.fin{opacity:0;animation:jfin .6s ease forwards}@keyframes jfin{to{opacity:1}}.flk{animation:jflk .9s ease-in-out infinite alternate;transform-origin:0 0}@keyframes jflk{from{transform:scale(1,1)}to{transform:scale(.88,1.1)}}
+@media (prefers-reduced-motion:reduce){.fin{animation:none;opacity:1}.flk{animation:none}}
+.cie{margin:0 0 10px;padding:8px 12px;border:1px solid #D9D4EC;border-radius:10px;background:#F7F6FC;font-size:13.5px;line-height:1.5;color:#2C2C2A}
+.cie p{margin:3px 0}.cie b.k{display:inline-block;min-width:86px;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.cie .vf{margin:2px 0 4px;padding-left:1.4rem}.cie .kq{margin:6px auto;width:max-content;padding:6px 22px;border:2px solid #A32D2D;border-radius:10px;background:#fff;font-size:20px}.cie .kk{color:#A32D2D}.cie .vf li{margin:2px 0}.cie .cQ{color:#B3541E}.cie .k1{color:#7A4E0E}.cie .k4{color:#A32D2D}.cie .k2{color:#534AB7}.cie .k3{color:#1B7A4B}
+</style>
+</head>
+<body>
+<div class="pn">
+ <button class="jst" id="jstory" type="button">▶ la storia: dal pozzo alla caloria (11 passi)</button>
+ <div class="cie">
+  <p><b class="k k1">Contesto</b> Manchester, anni Quaranta dell’Ottocento. Che l’attrito produca calore si sa (Rumford e i cannoni, 1798), ma per quasi tutti il calore è ancora una sostanza, il calorico, che non si crea né si distrugge.</p>
+  <p><b class="k k2">Ipotesi</b> Per Joule calore e lavoro sono la stessa cosa in due forme: una certa quantità di lavoro dà <b>sempre</b> la stessa quantità di calore.</p>
+  <p><b class="k k3">Esperimento</b> Un peso che scende fa girare delle palette nell’acqua e l’attrito la scalda: si confronta il lavoro del peso (<b class="cm">m</b> · <b class="cg">g</b> · <b class="ch">h</b>) con il calore dell’acqua (<b class="cw">m<sub>a</sub></b> · <b class="cc">c</b> · <b class="cT">ΔT</b>). Nel 1850: circa 4,15 J per ogni caloria (oggi 4,186).</p>
+  <p><b class="k k4">Verifica</b> Dati:</p>
+  <ul class="vf">
+   <li><b class="cE">W</b> = <b class="cm">m</b> · <b class="cg">g</b> · <b class="ch">h</b> = lavoro del peso [M L² T⁻²], J (J = kg·m²/s²)</li>
+   <li><b class="cQ">Q</b> = <b class="cw">m<sub>a</sub></b> · <b class="cT">ΔT</b> = calore preso dall’acqua [M Θ], cal (1 cal = 1 g d’acqua scaldato di 1 °C)</li>
+  </ul>
+  <p>verifichiamo che:</p>
+  <div class="kq"><b class="cE">W</b> / <b class="cQ">Q</b> = <b class="kk">k</b></div>
+  <ul class="vf">
+   <li><b class="kk">k</b> = costante [L² T⁻² Θ⁻¹], J/cal: ≈ 4,15, comunque cambi <b class="cm">m</b>, <b class="ch">h</b> e <b class="cw">m<sub>a</sub></b> (raddoppi il peso: <b class="cE">W</b> e <b class="cQ">Q</b> raddoppiano, <b class="kk">k</b> no)</li>
+   <li><b class="kk">k</b> è proprio il <b>calore specifico dell’acqua</b>, <b class="cc">c</b> = 4,186 J/(g·°C): stesse dimensioni [L² T⁻² Θ⁻¹], stesso numero. Infatti <b class="kk">k</b> dice quanti joule servono per scaldare 1 g d’acqua di 1 °C, che è la definizione di calore specifico (vale per l’acqua perché la caloria è definita con l’acqua)</li>
+  </ul>
+  <p>Joule cambiò anche liquido e metodo (acqua, mercurio, ghisa che sfrega su ghisa) e trovò sempre lo stesso <b class="kk">k</b>. Oggi si chiama equivalente meccanico del calore: trovato <b class="kk">k</b>, il calore si scrive in joule e <b class="cE">W</b> = <b class="cQ">Q</b>. Per questo nella formula qui sotto compare <b class="cc">c</b> = 4,186 J/(g·°C).</p>
+ </div>
+ <div class="ctl">
+  <button class="big" id="play" type="button"></button>
+  <button class="bt" id="reset" type="button">↺ acqua di nuovo fredda</button>
+ </div>
+ <div class="sl">
+  <label>massa del peso <b class="cm"><span id="vm"></span> kg</b><input type="range" id="m" min="1" max="20" step="1" value="10"></label>
+  <label>altezza di caduta <b class="ch"><span id="vh"></span> m</b><input type="range" id="h" min="0.5" max="3" step="0.1" value="2"></label>
+  <label>numero di cadute <b><span id="vn"></span></b><input type="range" id="n" min="1" max="30" step="1" value="20"></label>
+  <label>acqua nel recipiente <b class="cw"><span id="vw"></span> g</b><input type="range" id="w" min="250" max="3000" step="50" value="1000"></label>
+ </div>
+ <svg id="sv" viewBox="0 0 720 300" role="img" aria-label="Un peso che scende fa girare delle palette nell'acqua; un termometro mostra di quanto si scalda l'acqua"></svg>
+ <ol class="steps" id="steps"></ol>
+ <p class="note">Come nell'apparecchio di Joule, si suppone che tutta l'energia del peso finisca nell'acqua. Joule correggeva per il calore assorbito dal recipiente e dalle palette e per la velocità con cui il peso tocca terra.</p>
+</div>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',sv=document.getElementById('sv');
+function mk(n,a,t,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;(p||sv).appendChild(e);return e;}
+var g=9.81,c=4.186;
+var st={drop:0,frac:0,run:false,ang:0,raf:null,last:0};
+function val(id){return parseFloat(document.getElementById(id).value);}
+function f(x,d){return x.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function draw(){
+ var m=val('m'),h=val('h'),n=val('n'),w=val('w');
+ var Ed=m*g*h, done=Math.min(n,st.drop+st.frac), dT=Ed*done/(w*c), dTmax=Ed*n/(w*c);
+ sv.textContent='';
+ mk('rect',{x:0,y:0,width:720,height:300,fill:'#FBFCFD'});
+ // pulley and weight
+ var px=470,py=40;
+ mk('line',{x1:px-40,y1:py,x2:px+60,y2:py,stroke:'#55697A','stroke-width':4});
+ mk('circle',{cx:px,cy:py+14,r:14,fill:'#FFFFFF',stroke:'#55697A','stroke-width':2});
+ var top=80,bot=250,frac=st.drop>=n?1:st.frac,wy=top+(bot-top)*frac;
+ mk('line',{x1:px+14,y1:py+14,x2:px+14,y2:wy,stroke:'#16222E','stroke-width':1.5});
+ var side=Math.min(56,18+m*2);
+ mk('rect',{x:px+14-side/2,y:wy,width:side,height:side*0.8,rx:4,fill:'#D85A30'});
+ mk('text',{x:px+14,y:wy+side*0.45,'text-anchor':'middle',fill:'#FFFFFF','font-size':13,'font-weight':700},f(m,0)+' kg');
+ // height bracket
+ mk('line',{x1:px+70,y1:top,x2:px+70,y2:bot,stroke:'#185FA5','stroke-width':1.5});
+ mk('line',{x1:px+64,y1:top,x2:px+76,y2:top,stroke:'#185FA5','stroke-width':1.5});
+ mk('line',{x1:px+64,y1:bot,x2:px+76,y2:bot,stroke:'#185FA5','stroke-width':1.5});
+ mk('text',{x:px+82,y:(top+bot)/2+5,fill:'#185FA5','font-size':14,'font-weight':600},'h = '+f(h,1)+' m');
+ mk('line',{x1:px-30,y1:bot+40,x2:px+60,y2:bot+40,stroke:'#9DACB9','stroke-width':2});
+ // rope to drum
+ mk('line',{x1:px-14,y1:py+14,x2:250,y2:py+14,stroke:'#16222E','stroke-width':1.5});
+ mk('line',{x1:250,y1:py+14,x2:250,y2:120,stroke:'#16222E','stroke-width':1.5});
+ // vessel with water
+ var vx=150,vy=120,vw=200,vh=150;
+ var tw=Math.min(1,dT/1.5);
+ var wc='rgb('+Math.round(181+74*tw)+','+Math.round(212-80*tw)+','+Math.round(244-130*tw)+')';
+ mk('rect',{x:vx,y:vy+12,width:vw,height:vh-12,fill:wc,opacity:.75});
+ mk('path',{d:'M'+vx+' '+vy+' V'+(vy+vh)+' H'+(vx+vw)+' V'+vy,fill:'none',stroke:'#55697A','stroke-width':3});
+ // axle and paddles
+ var ax=vx+vw/2;
+ mk('line',{x1:ax,y1:vy-6,x2:ax,y2:vy+vh-14,stroke:'#55697A','stroke-width':4});
+ mk('circle',{cx:ax,cy:vy-6,r:9,fill:'#FFFFFF',stroke:'#55697A','stroke-width':2});
+ for(var r=0;r<3;r++){var yy=vy+40+r*35;
+  for(var k=0;k<4;k++){var a=st.ang+k*Math.PI/2+r*0.4,dx=Math.cos(a)*70,sk=Math.sin(a);
+   mk('line',{x1:ax,y1:yy,x2:ax+dx,y2:yy+sk*6,stroke:'#16222E','stroke-width':Math.abs(sk)*5+2,'stroke-linecap':'round',opacity:.75});}}
+ mk('text',{x:vx+vw/2,y:vy+vh+22,'text-anchor':'middle',fill:'#BA7517','font-size':14,'font-weight':600},f(w,0)+' g d\'acqua');
+ // thermometer
+ var tx=60,ty=70,th=190;
+ mk('rect',{x:tx-8,y:ty,width:16,height:th,rx:8,fill:'#FFFFFF',stroke:'#55697A','stroke-width':2});
+ mk('circle',{cx:tx,cy:ty+th+8,r:14,fill:'#A32D2D'});
+ var scale=Math.max(0.5,Math.ceil(dTmax*2)/2),lv=Math.min(1,dT/scale);
+ mk('rect',{x:tx-4,y:ty+th-(th-10)*lv-4,width:8,height:(th-10)*lv+12,fill:'#A32D2D'});
+ for(var j=0;j<=4;j++){var yy2=ty+th-4-(th-10)*j/4;mk('line',{x1:tx+8,y1:yy2,x2:tx+16,y2:yy2,stroke:'#55697A'});
+  mk('text',{x:tx+20,y:yy2+4,'font-size':11,fill:'#55697A'},'+'+f(scale*j/4,scale<2?2:1)+' °C');}
+ mk('text',{x:tx-30,y:ty-14,'font-size':14,'font-weight':700,fill:'#A32D2D'},'ΔT = +'+f(dT,3)+' °C');
+ mk('text',{x:620,y:30,'text-anchor':'middle','font-size':13,fill:'#55697A'},'caduta '+Math.min(n,st.drop+(st.frac>0?1:0))+' di '+n);
+ // steps
+ var S=document.getElementById('steps');S.innerHTML='';
+ function li(h){var e=document.createElement('li');e.innerHTML=h;S.appendChild(e);}
+ li('Energia di una caduta: <b class="cE">E₁</b> = <b class="cm">m</b> · <b class="cg">g</b> · <b class="ch">h</b> = <b class="cm">'+f(m,0)+' kg</b> × <b class="cg">9,81 m/s²</b> × <b class="ch">'+f(h,1)+' m</b> = <b class="cE">'+f(Ed,1)+' J</b>');
+ li('Energia di '+n+' cadute: <b class="cE">E</b> = '+n+' × '+f(Ed,1)+' J = <b class="cE">'+f(Ed*n,0)+' J</b>');
+ li('L\'acqua si scalda di: <b class="cT">ΔT</b> = <b class="cE">E</b> / (<b class="cw">m<sub>a</sub></b> · <b class="cc">c</b>) = <b class="cE">'+f(Ed*n,0)+' J</b> / (<b class="cw">'+f(w,0)+' g</b> × <b class="cc">4,186 J/(g·°C)</b>) = <b class="cT">'+f(dTmax,3)+' °C</b>');
+}
+function step(t){if(!st.run)return;var dt=Math.min(50,t-(st.last||t));st.last=t;
+ st.frac+=dt/1100;st.ang+=dt/90;
+ if(st.frac>=1){st.drop++;st.frac=0;if(st.drop>=val('n')){st.run=false;ui();draw();return;}}
+ draw();st.raf=requestAnimationFrame(step);}
+function ui(){document.getElementById('play').textContent=st.run?'⏸ pausa':(st.drop>=val('n')?'▶ ripeti':'▶ lascia cadere il peso');}
+document.getElementById('play').onclick=function(){
+ if(st.run){st.run=false;cancelAnimationFrame(st.raf);ui();return;}
+ if(st.drop>=val('n')){st.drop=0;st.frac=0;}
+ st.run=true;st.last=0;ui();st.raf=requestAnimationFrame(step);};
+document.getElementById('reset').onclick=function(){st.run=false;cancelAnimationFrame(st.raf);st.drop=0;st.frac=0;ui();draw();};
+['m','h','n','w'].forEach(function(id){var el=document.getElementById(id);el.oninput=function(){
+ document.getElementById('v'+id).textContent=f(parseFloat(el.value),id==='h'?1:0);
+ if(!st.run){st.drop=0;st.frac=0;}ui();draw();};el.oninput();});
+ui();draw();
+})();
+</script>
+<div id="jov" role="dialog" aria-modal="true" aria-label="La storia: dal pozzo alla caloria">
+ <div class="hd"><b>Dal pozzo alla caloria: perché si arriva al mulinello di Joule</b>
+  <button class="nb" id="jbk" type="button">◀ indietro</button><button class="nb" id="jfw" type="button">avanti ▶</button><span id="jct"></span>
+  <button class="xc" id="jx" type="button" aria-label="Chiudi">✕</button></div>
+ <svg id="jsv" class="stk" viewBox="0 0 600 330" role="img" aria-label="Animazione della storia"></svg>
+ <div id="jtx"></div>
+</div>
+<script>
+(function(){
+var OV=document.getElementById('jov'),SV=document.getElementById('jsv'),TX=document.getElementById('jtx'),CT=document.getElementById('jct'),i=0;
+function lab(x,y,t,o){o=o||{};return "<text x='"+x+"' y='"+y+"' text-anchor='"+(o.a||"middle")+"' font-size='"+(o.s||12)+"' font-weight='"+(o.w?700:400)+"'"+(o.i?" font-style='italic'":"")+" fill='"+(o.c||"#2C2C2A")+"'"+(o.cl?" class='"+o.cl+"' style='animation-delay:"+(o.d||0)+"s'":"")+">"+t+"</text>";}
+function fl(x,y,k,d){return "<g transform='translate("+x+","+y+") scale("+k+")'><path class='flk' style='animation-delay:"+(d||0)+"s' d='M0 0 Q-7 -8 -1 -18 Q0 -10 4 -12 Q8 -4 0 0 Z' fill='#F28C28'/><path d='M0 -2 Q-3 -6 0 -10 Q3 -6 0 -2 Z' fill='#FFE08A'/></g>";}
+function box(x,y,w,h,f,c){return "<rect x='"+x+"' y='"+y+"' width='"+w+"' height='"+h+"' rx='10' fill='"+f+"' stroke='"+c+"' stroke-width='1.5'/>";}
+function tit(t){return lab(300,24,t,{s:14,w:1,c:"#3C3489"});}
+function man(x,y,k){return "<g transform='translate("+x+","+y+") scale("+(k||1)+")'><circle cx='0' cy='-62' r='13' fill='#E8C39E'/><rect x='-14' y='-46' width='28' height='46' rx='10' fill='#C9D9EE' stroke='#8FA8C8'/><path d='M-7 0 L-8 36 M7 0 L8 36' stroke='#6B5D4F' stroke-width='5' stroke-linecap='round'/></g>";}
+function ruler(x,y0,y1,n,lbl){var s="<line x1='"+x+"' y1='"+y0+"' x2='"+x+"' y2='"+y1+"' stroke='#8D8A80' stroke-width='1.2'/>";for(var k=0;k<=n;k++){var y=y1-(y1-y0)*k/n;s+="<line x1='"+x+"' y1='"+y+"' x2='"+(x+(k%6?4:8))+"' y2='"+y+"' stroke='#8D8A80'/>";}return s;}
+var W="#2E8BC0",WF="#9FCBE5",HG="#8A8F99",AT="13-harvey.html#anim=atw";
+var S=[
+{x:"",g:function(){var s=tit("il problema: tirare su l’acqua dal fondo");
+ s+="<rect x='40' y='110' width='200' height='8' fill='#8D6E4A'/><rect x='110' y='118' width='60' height='200' fill='#E9E1D2' stroke='#8D6E4A' stroke-width='2'/><rect x='112' y='286' width='56' height='30' fill='"+WF+"'/>";
+ s+="<rect x='128' y='72' width='24' height='40' rx='3' fill='#9A968C' stroke='#5F5E5A'/><path d='M152 80 L186 62' stroke='#5F5E5A' stroke-width='4' stroke-linecap='round'><animateTransform attributeName='transform' type='rotate' values='0 152 80;14 152 80;0 152 80' dur='1.2s' repeatCount='indefinite'/></path>";
+ s+="<rect x='136' y='112' width='8' height='196' fill='#FFFFFF' stroke='#8D8A80'/><rect x='137' width='6' fill='"+W+"' x='137'><animate attributeName='y' values='300;170;170' dur='5s' repeatCount='indefinite'/><animate attributeName='height' values='8;138;138' dur='5s' repeatCount='indefinite'/></rect>";
+ s+="<line x1='176' y1='170' x2='206' y2='170' stroke='#A32D2D' stroke-dasharray='4 3'/>"+lab(210,166,"qui si ferma",{a:"start",s:11,w:1,c:"#A32D2D"})+lab(210,180,"≈ 18 braccia ≈ 10 m",{a:"start",s:10.5,c:"#A32D2D"});
+ s+=box(316,70,270,180,"#F3F1FA","#534AB7")+lab(328,96,"pozzi profondi, fontane, miniere allagate",{a:"start",s:12,w:1,c:"#3C3489"})
+  +lab(328,124,"l’acqua si aspira dall’alto con una pompa",{a:"start",s:12})+lab(328,150,"ma oltre circa 18 braccia, per quanto",{a:"start",s:12})+lab(328,168,"si pompi, l’acqua non sale più",{a:"start",s:12,w:1})
+  +lab(328,200,"perché? che cosa la ferma?",{a:"start",s:13,w:1,i:1,c:"#A32D2D"})+lab(328,228,"(1 braccio fiorentino ≈ 0,58 m)",{a:"start",s:10.5,i:1,c:"#5F5E5A"});
+ return s;}},
+{x:"<b>Giovanni Battista Baliani</b> (Repubblica di Genova, oggi Italia; 1582–1666; fisico e magistrato) scrive a Galileo nel 1630. <b>Galileo Galilei</b> (Granducato di Toscana, oggi Italia; 1564–1642; filosofo naturale e matematico; <i>Discorsi e dimostrazioni matematiche intorno a due nuove scienze</i>, 1638). Il paragone con la corda è a memoria.",
+ g:function(){var s=tit("Baliani (1630) e Galileo (1638): la «forza del vuoto»");
+ s+="<path d='M20 300 Q150 60 280 300 Z' fill='#D8E4C8' stroke='#8CA36A'/><path d='M40 290 L40 150 Q150 70 260 150 L260 300' fill='none' stroke='#5F5E5A' stroke-width='5'/><rect x='14' y='284' width='52' height='18' fill='"+WF+"'/><rect x='234' y='296' width='52' height='8' fill='"+WF+"'/>";
+ s+="<path d='M40 290 L40 196' stroke='"+W+"' stroke-width='3'/>"+lab(150,58,"il sifone di Baliani, sopra una collina:",{s:11.5,w:1})+lab(150,74,"l’acqua non scavalca la cima",{s:11.5,c:"#A32D2D"});
+ s+="<line x1='330' y1='40' x2='330' y2='300' stroke='#D9D4EC' stroke-dasharray='5 4'/>";
+ s+="<rect x='420' y='60' width='60' height='10' fill='#8D6E4A'/><path d='M450 70 L450 150' stroke='#8D6E4A' stroke-width='4'/><path d='M450 166 L450 226' stroke='#8D6E4A' stroke-width='4'/><path d='M444 150 L456 158 L444 166' fill='none' stroke='#A32D2D' stroke-width='2'/><rect x='430' y='226' width='40' height='30' rx='4' fill='#5F5E5A'/>";
+ s+=lab(460,280,"Galileo: il vuoto «tiene» la colonna",{s:11.5,w:1})+lab(460,296,"come una corda che si spezza sotto il suo peso",{s:11,i:1,c:"#5F5E5A"});
+ s+=lab(300,326,"oltre 18 braccia la «forza del vuoto» non basta più (secondo Galileo)",{s:12,w:1,c:"#3C3489",cl:"fin",d:.8});return s;}, vb:"0 0 600 340"},
+{x:"<b>Gasparo Berti</b> (Italia, probabilmente di Mantova; circa 1600–1643; matematico e astronomo). Gli esperimenti sono tra il 1640 e il 1643, a Roma.",
+ g:function(){var s=tit("Berti, a Roma (1640–1643): un tubo di 21 braccia");
+ s+="<rect x='60' y='40' width='200' height='290' fill='#EFE6D6' stroke='#B8A584'/>";for(var r=0;r<4;r++)for(var c=0;c<3;c++)s+="<rect x='"+(80+c*56)+"' y='"+(60+r*64)+"' width='30' height='40' fill='#C9D3DC' stroke='#B8A584'/>";
+ s+="<rect x='276' y='60' width='8' height='262' fill='#9A9890'/><circle cx='280' cy='52' r='14' fill='#FFFFFF' stroke='#5F5E5A' stroke-width='2'/><rect x='258' y='316' width='44' height='18' fill='"+WF+"' stroke='"+W+"'/>";
+ s+="<rect x='277' y='100' width='6' height='220' fill='"+W+"' class='fin' style='animation-delay:.6s'/>";
+ s+="<line x1='290' y1='100' x2='330' y2='100' stroke='#A32D2D' stroke-dasharray='4 3'/>"+lab(336,96,"l’acqua si ferma a 18 braccia",{a:"start",s:12,w:1,c:"#A32D2D"})+lab(336,112,"anche se il tubo ne è lungo 21",{a:"start",s:11.5,c:"#A32D2D"});
+ s+=lab(300,52,"",{})+lab(300,46,"",{})+lab(302,56,"sopra: vuoto?",{a:"start",s:12,w:1,c:"#3C3489"});
+ s+=box(330,150,250,110,"#F3F1FA","#534AB7")+lab(346,176,"il tubo è di piombo, lungo la facciata",{a:"start",s:11.5})+lab(346,198,"in cima un’ampolla di vetro:",{a:"start",s:11.5})+lab(346,216,"lì in alto resta uno spazio vuoto",{a:"start",s:11.5,w:1})+lab(346,242,"è davvero il vuoto a tirare l’acqua?",{a:"start",s:12,w:1,i:1,c:"#A32D2D"});
+ return s;}, vb:"0 0 600 340"},
+{x:"<b>Evangelista Torricelli</b> (Stato della Chiesa, nato a Faenza, oggi Italia; 1608–1647; matematico e fisico, successore di Galileo a Firenze; <i>Opera geometrica</i>, 1644). L’esperimento lo esegue Vincenzo Viviani (1622–1703), ultimo allievo di Galileo. La frase è dalla lettera a Michelangelo Ricci dell’11 giugno 1644.",
+ g:function(){var s=tit("Torricelli (1644): non tira il vuoto, spinge l’aria");
+ s+="<rect x='60' y='290' width='120' height='26' rx='4' fill='"+HG+"'/><rect x='112' y='80' width='16' height='226' fill='#FFFFFF' stroke='#5F5E5A' stroke-width='2'/><rect x='114' y='132' width='12' height='174' fill='"+HG+"'/>";
+ s+=[70,90,150,170].map(function(x,k){return "<g class='fin' style='animation-delay:"+(.3+k*.15)+"s'><path d='M"+x+" 236 L"+x+" 280' stroke='#7FA3B8' stroke-width='3'/><path d='M"+(x-5)+" 274 L"+x+" 284 L"+(x+5)+" 274' fill='none' stroke='#7FA3B8' stroke-width='3'/></g>";}).join("");
+ s+=lab(20,212,"il peso",{a:"start",s:11,w:1,c:"#4A7A96"})+lab(20,226,"dell’aria",{a:"start",s:11,w:1,c:"#4A7A96"})+lab(140,124,"vuoto",{a:"start",s:11,i:1,c:"#5F5E5A"})+lab(136,150,"mercurio ≈ 76 cm",{a:"start",s:11.5,w:1,c:"#5F5E5A"});
+ s+=box(240,60,340,150,"#F3F1FA","#534AB7")+lab(256,86,"l’aria pesa e spinge sul liquido nella bacinella",{a:"start",s:12,w:1,c:"#3C3489"})
+  +lab(256,112,"regge una colonna d’acqua di ≈ 10 m",{a:"start",s:12})+lab(256,134,"oppure una di mercurio di ≈ 76 cm",{a:"start",s:12})
+  +lab(256,156,"il mercurio pesa ≈ 13,6 volte l’acqua:",{a:"start",s:12})+lab(256,176,"10 m ÷ 13,6 ≈ 0,76 m: torna",{a:"start",s:12,w:1})+lab(256,198,"il limite delle 18 braccia è il peso dell’aria",{a:"start",s:11.5,i:1,c:"#A32D2D"});
+ s+="<g class='fin' style='animation-delay:1.4s'>"+box(240,232,340,64,"#FFF6E5","#D9A23A")+lab(410,258,"«Noi viviamo sommersi nel fondo",{s:13,i:1,c:"#7A4E0E"})+lab(410,280,"d’un pelago d’aria»",{s:13,i:1,c:"#7A4E0E"})+"</g>";
+ return s;}, vb:"0 0 600 330"},
+{x:"Date a memoria: Thomas Savery, la prima pompa a vapore per le miniere (1698); Thomas Newcomen, la macchina atmosferica (1712); James Watt, il condensatore separato (1769). Nella macchina di Newcomen il vapore si condensa nel cilindro e fa il vuoto: è l’aria a spingere giù il pistone.",
+ g:function(){var s=tit("se non si può aspirare, si spinge: le macchine a vapore");
+ s+="<rect x='40' y='200' width='90' height='60' rx='14' fill='#9A968C' stroke='#5F5E5A'/>"+fl(70,276,1.3,0)+fl(100,276,1.3,.3);
+ s+="<rect x='70' y='110' width='34' height='90' fill='#DCD8CE' stroke='#5F5E5A' stroke-width='2'/><g><rect x='74' y='124' width='26' height='10' fill='#5F5E5A'><animate attributeName='y' values='124;170;124' dur='3s' repeatCount='indefinite'/></rect></g>";
+ s+="<g><path d='M87 70 L330 70' stroke='#6B4E36' stroke-width='9' stroke-linecap='round'/><animateTransform attributeName='transform' type='rotate' values='-6 208 70;6 208 70;-6 208 70' dur='3s' repeatCount='indefinite'/></g><path d='M196 120 L208 70 L220 120 Z' fill='#8D8A80'/>";
+ s+="<path d='M330 70 L330 300' stroke='#5F5E5A' stroke-width='3'/><rect x='300' y='120' width='60' height='200' fill='none' stroke='#8D6E4A' stroke-width='2'/><rect x='302' y='290' width='56' height='28' fill='"+WF+"'/><rect x='322' y='270' width='16' height='22' fill='#5F5E5A'/>";
+ s+=lab(480,302,"la pompa sta in fondo e spinge in su:",{s:11.5,c:"#3C3489"})+lab(480,320,"niente limite delle 18 braccia",{s:11.5,w:1,c:"#3C3489"})+"<path d='M87 70 L87 126' stroke='#5F5E5A' stroke-width='3'/>";
+ s+=box(380,60,200,130,"#F3F1FA","#534AB7")+lab(392,84,"miniere di carbone e stagno",{a:"start",s:12,w:1,c:"#3C3489"})+lab(392,104,"allagate, in Inghilterra",{a:"start",s:12})+lab(392,132,"il fuoco fa vapore,",{a:"start",s:12})+lab(392,150,"il vapore muove il bilanciere,",{a:"start",s:12})+lab(392,168,"il bilanciere muove la pompa",{a:"start",s:12});
+ return s;}, vb:"0 0 600 340"},
+{x:"<b>Nicolas Clément</b> (Francia; 1779–1841; chimico e fisico; lezioni di chimica industriale al Conservatoire des Arts et Métiers di Parigi, 1819–1824). La definizione esce nel 1824 sulla rivista <i>Le Producteur</i>. Il «rendimento» delle macchine (in inglese <i>duty</i>) si misurava in peso d’acqua sollevato per sacco di carbone (a memoria).",
+ g:function(){var s=tit("la domanda di tutti: quanto lavoro rende il carbone?");
+ s+="<path d='M50 120 Q60 90 90 92 Q120 90 128 120 L120 170 L58 170 Z' fill='#5F5E5A'/>"+lab(90,190,"un sacco di carbone",{s:11.5,w:1});
+ s+="<path d='M140 140 L196 140' stroke='#8D8A80' stroke-width='3'/><path d='M190 134 L200 140 L190 146' fill='none' stroke='#8D8A80' stroke-width='3'/>";
+ s+="<rect x='208' y='112' width='80' height='56' rx='12' fill='#9A968C' stroke='#5F5E5A'/>"+fl(234,184,1,0)+fl(262,184,1,.3)+lab(248,206,"macchina",{s:11.5,w:1});
+ s+="<path d='M298 140 L354 140' stroke='#8D8A80' stroke-width='3'/><path d='M348 134 L358 140 L348 146' fill='none' stroke='#8D8A80' stroke-width='3'/>";
+ s+="<rect x='370' y='150' width='60' height='30' fill='"+WF+"' stroke='"+W+"'><animate attributeName='y' values='150;80;150' dur='3s' repeatCount='indefinite'/></rect>"+lab(400,206,"acqua sollevata",{s:11.5,w:1,c:W});
+ s+=lab(500,120,"quale carbone",{s:12,w:1,c:"#A32D2D"})+lab(500,138,"rende di più?",{s:12,w:1,c:"#A32D2D"})+lab(500,160,"quale macchina",{s:12,c:"#A32D2D"})+lab(500,178,"spreca meno?",{s:12,c:"#A32D2D"});
+ s+="<g class='fin' style='animation-delay:1s'>"+box(60,226,480,90,"#FFF6E5","#D9A23A")+lab(300,248,"per confrontare i carboni si misura il loro potere calorifico:",{s:12.5,w:1,c:"#7A4E0E"})
+  +lab(300,268,"quante Calorie dà 1 kg di carbone bruciato: Cal/kg [L² T⁻²]",{s:12,w:1,c:"#7A4E0E"})+lab(300,285,"(Clément, 1824: 1 Cal scalda 1 kg d’acqua di 1 °C)",{s:11,c:"#7A4E0E"})+lab(300,306,"e quanta parte di quel calore la macchina trasforma in lavoro",{s:11.5,i:1,c:"#7A4E0E"})+"</g>";
+ return s;}, vb:"0 0 600 330"},
+{x:"<b>James Prescott Joule</b> (Regno Unito; 1818–1889; birraio e fisico; <i>On the mechanical equivalent of heat</i>, 1850). «Prescott» è il cognome della madre, Alice Prescott.",
+ g:function(){var s=tit("Joule, verso il 1840: carbone o zinco?");
+ s+=lab(300,52,"la birreria di famiglia va a vapore: conviene il nuovo motore elettrico, con la pila?",{s:12,i:1,c:"#5F5E5A"});
+ s+="<path d='M60 110 Q70 84 96 86 Q122 84 130 110 L122 150 L68 150 Z' fill='#5F5E5A'/>"+lab(95,170,"1 libbra di carbone",{s:11.5,w:1})+lab(95,186,"(macchina a vapore)",{s:10.5,i:1,c:"#5F5E5A"});
+ s+="<rect x='70' y='206' width='50' height='70' rx='4' fill='#C9CDD3' stroke='#8D8A80'/><rect x='80' y='196' width='10' height='12' fill='#8D8A80'/><rect x='100' y='196' width='10' height='12' fill='#B3261E'/>"+lab(95,296,"1 libbra di zinco",{s:11.5,w:1})+lab(95,312,"(pila e motore elettrico)",{s:10.5,i:1,c:"#5F5E5A"});
+ s+="<rect x='170' y='110' width='0' height='34' fill='#5F5E5A'><animate attributeName='width' from='0' to='350' dur='1.2s' fill='freeze'/></rect>"+lab(530,132,"5",{a:"start",s:15,w:1});
+ s+="<rect x='170' y='230' width='0' height='34' fill='#8D8A80'><animate attributeName='width' from='0' to='70' dur='1.2s' fill='freeze'/></rect>"+lab(250,252,"1",{a:"start",s:15,w:1});
+ s+=lab(345,98,"lavoro ottenuto",{s:11,i:1,c:"#5F5E5A"});
+ s+="<g class='fin' style='animation-delay:1.4s'>"+lab(345,200,"il carbone rende circa 5 volte di più: la birreria resta a vapore",{s:12,w:1,c:"#3C3489"})+lab(345,300,"ma la domanda resta: lavoro e calore sono la stessa cosa?",{s:12,w:1,i:1,c:"#A32D2D"})+"</g>";
+ return s;}, vb:"0 0 600 330"},
+{x:"",g:function(){var s=tit("il mulinello (1845–1850): il lavoro diventa calore");
+ s+="<rect x='60' y='140' width='170' height='150' rx='8' fill='#E6F1FA' stroke='"+W+"' stroke-width='2'/><rect x='62' y='180' width='166' height='108' fill='"+WF+"' opacity='.6'/>";
+ s+="<g transform='translate(145,230)'><g><path d='M-50 0 L50 0 M0 -40 L0 40 M-35 -28 L35 28 M-35 28 L35 -28' stroke='#5F5E5A' stroke-width='4'/><animateTransform attributeName='transform' type='rotate' from='0' to='360' dur='2s' repeatCount='indefinite'/></g></g><path d='M145 230 L145 70 L330 70' fill='none' stroke='#5F5E5A' stroke-width='2'/><circle cx='330' cy='84' r='14' fill='#FFFFFF' stroke='#5F5E5A' stroke-width='2'/>";
+ s+="<path d='M344 84 L344 120' stroke='#16222E' stroke-width='1.5'><animate attributeName='d' values='M344 84 L344 120;M344 84 L344 250' dur='3s' repeatCount='indefinite'/></path><rect x='328' y='120' width='32' height='28' rx='4' fill='#D85A30'><animate attributeName='y' values='120;250' dur='3s' repeatCount='indefinite'/></rect>";
+ s+="<rect x='236' y='130' width='10' height='120' rx='5' fill='#FFFFFF' stroke='#5F5E5A'/><rect x='238' y='200' width='6' height='48' fill='#A32D2D'><animate attributeName='y' values='220;190' dur='3s' repeatCount='indefinite'/><animate attributeName='height' values='28;58' dur='3s' repeatCount='indefinite'/></rect>";
+ s+=box(390,70,196,232,"#F3F1FA","#534AB7")+lab(402,92,"il peso scende,",{a:"start",s:12})+lab(402,110,"le palette girano nell’acqua,",{a:"start",s:12})+lab(402,128,"l’attrito la scalda",{a:"start",s:12,w:1})+lab(402,154,"1850: 772 piedi-libbra",{a:"start",s:12,w:1,c:"#3C3489"})+lab(402,172,"per 1 °F in 1 libbra d’acqua:",{a:"start",s:11.5})+lab(402,190,"≈ 4,15 J per caloria (oggi 4,186)",{a:"start",s:11.5,w:1});
+ s+=lab(402,218,"è il calore specifico dell’acqua:",{a:"start",s:11.5,c:"#A32D2D"})+lab(402,236,"J/(g·°C) [L² T⁻² Θ⁻¹]",{a:"start",s:11.5,w:1,c:"#A32D2D"})+lab(402,258,"non un potere calorifico,",{a:"start",s:11.5,c:"#7A4E0E"})+lab(402,276,"J/g [L² T⁻²]: dimensioni diverse",{a:"start",s:11.5,w:1,c:"#7A4E0E"});
+ s+="<g class='fin' style='animation-delay:1.2s'>"+lab(300,316,"chiudi la storia (✕) e prova tu il mulinello qui sotto",{s:12.5,w:1,i:1,c:"#1456A8"})+"</g>";
+ return s;}, vb:"0 0 600 330"},
+{x:"<b>Wilbur Olin Atwater</b> (Stati Uniti; 1844–1907; chimico della nutrizione; <i>Experiments on the metabolism of matter and energy in the human body</i>, con Benedict, 1899, titolo a memoria). <a class='jl wlk' href='#' data-href='"+AT+"' data-title='Atwater e Rosa: il bilancio completo dell’uomo'>▶ il suo esperimento, passo per passo</a>",
+ g:function(){var s=tit("Atwater: l’uomo come una macchina");
+ s+="<rect x='40' y='90' width='110' height='56' rx='14' fill='#9A968C' stroke='#5F5E5A'/>"+fl(70,162,1.1,0)+fl(110,162,1.1,.3)+lab(95,190,"la macchina brucia carbone",{s:11,w:1});
+ s+=lab(200,126,"=",{s:28,w:1,c:"#3C3489"})+man(270,150,1)+lab(270,210,"l’uomo «brucia» il cibo",{s:11,w:1});
+ s+=box(340,60,240,150,"#F3F1FA","#534AB7")+lab(352,84,"a fine Ottocento Atwater applica",{a:"start",s:12})+lab(352,102,"la termodinamica alla nutrizione:",{a:"start",s:12})+lab(352,124,"il metabolismo come un motore",{a:"start",s:12,w:1})+lab(352,142,"che brucia carburante",{a:"start",s:12,w:1})+lab(352,170,"e il cibo si misura nella stessa",{a:"start",s:12})+lab(352,188,"unità del carbone: la Caloria",{a:"start",s:12,w:1,c:"#7A4E0E"});
+ s+="<g class='fin' style='animation-delay:1s'>"+box(60,228,480,84,"#FFF6E5","#D9A23A")+lab(300,252,"la Caloria alimentare = la caloria di Clément = 1 kcal ≈ 4,19 kJ",{s:12.5,w:1,c:"#7A4E0E"})
+  +lab(300,276,"il potere calorifico dei cibi: ≈ 4 kcal/g zuccheri e proteine, ≈ 9 kcal/g grassi",{s:12,c:"#7A4E0E"})
+  +"<g class='wlk' data-href='"+AT+"' data-title='Atwater e Rosa: il bilancio completo dell’uomo' style='cursor:pointer' role='link' tabindex='0'>"+lab(300,300,"▶ l’esperimento di Atwater, passo per passo",{s:12,w:1,c:"#534AB7"})+"</g></g>";
+ return s;}, vb:"0 0 600 320"},
+{x:"I coefficienti di legge in Europa (Regolamento UE 1169/2011, a memoria): carboidrati e proteine 17 kJ (4 kcal) per grammo, grassi 37 kJ (9 kcal), alcol 29 kJ (7 kcal). Etichetta d’esempio, valori inventati.",
+ g:function(){var s=tit("gli eredi di Atwater: le etichette di oggi");
+ s+="<rect x='40' y='48' width='230' height='236' rx='6' fill='#FFFFFF' stroke='#2C2C2A' stroke-width='2'/>"+lab(155,72,"Valori nutrizionali",{s:13,w:1})+lab(155,90,"per 100 g",{s:11.5,c:"#5F5E5A"})+"<line x1='50' y1='100' x2='260' y2='100' stroke='#2C2C2A' stroke-width='2'/>";
+ s+=lab(54,124,"Energia",{a:"start",s:12.5,w:1,c:"#B3541E"})+lab(256,118,"2015 kJ",{a:"end",s:12.5,w:1,c:"#B3541E"})+lab(256,134,"480 kcal",{a:"end",s:12.5,w:1,c:"#B3541E"})+"<line x1='50' y1='144' x2='260' y2='144' stroke='#C9C4DA'/>";
+ [["Grassi","20 g"],["Carboidrati","68 g"],["Proteine","7 g"]].forEach(function(r,k){var y=166+k*26;s+=lab(54,y,r[0],{a:"start",s:12})+lab(256,y,r[1],{a:"end",s:12,w:1})+"<line x1='50' y1='"+(y+9)+"' x2='260' y2='"+(y+9)+"' stroke='#E6E1D6'/>";});
+ s+=lab(155,268,"etichetta d’esempio",{s:10.5,i:1,c:"#8D8A80"});
+ s+=box(290,48,290,112,"#FFF6E5","#D9A23A")+lab(304,72,"quel numero non è una «caloria»:",{a:"start",s:12.5,w:1,c:"#7A4E0E"})+lab(304,92,"è un potere calorifico, riferito a 100 g",{a:"start",s:12,c:"#7A4E0E"})+lab(304,110,"(non a 1 g): kJ e kcal per 100 g [L² T⁻²]",{a:"start",s:12,c:"#7A4E0E"})+lab(304,136,"la kcal è solo l’unità di misura",{a:"start",s:11.5,i:1,c:"#7A4E0E"});
+ s+="<g class='fin' style='animation-delay:.8s'>"+box(290,172,290,112,"#F3F1FA","#534AB7")+lab(304,194,"si calcola con i valori di Atwater:",{a:"start",s:12,w:1,c:"#3C3489"})+lab(304,216,"20 × 9 + 68 × 4 + 7 × 4 = 480 kcal",{a:"start",s:12.5,w:1})+lab(304,240,"poteri calorifici già corretti per ciò",{a:"start",s:11.5})+lab(304,258,"che si perde con feci e urine",{a:"start",s:11.5})+"</g>";
+ s+=lab(300,312,"da Clément ai carboni, da Atwater ai cibi: la stessa domanda, quanta energia c’è dentro",{s:12,w:1,i:1,c:"#3C3489",cl:"fin",d:1.4});
+ return s;}, vb:"0 0 600 326"},
+{x:"",g:function(){var s=tit("ricapitolando: dal pozzo alla caloria alimentare");
+ var T=[["1630–44","il vuoto e il peso dell’aria","Baliani, Galileo, Berti, Torricelli","#2E5FA8"],["1698–1769","il vapore pompa le miniere","Savery, Newcomen, Watt","#5F5E5A"],["1824","nasce la caloria","Clément: quanto rende il carbone?","#7A4E0E"],["1840–50","lavoro = calore","Joule: carbone, zinco, mulinello","#A32D2D"],["1894–99","l’uomo come una macchina","Atwater: il potere calorifico dei cibi","#1B7A4B"],["oggi","le etichette","kJ e kcal per 100 g: poteri calorifici","#B3541E"]];
+ T.forEach(function(t,k){var y=56+k*52;s+="<g class='fin' style='animation-delay:"+(k*.4)+"s'>"+box(40,y,520,42,"#FFFFFF",t[3])+lab(56,y+26,t[0],{a:"start",s:12.5,w:1,c:t[3]})+lab(150,y+19,t[1],{a:"start",s:12.5,w:1})+lab(150,y+35,t[2],{a:"start",s:11,i:1,c:"#5F5E5A"})+"</g>"+(k<5?"<path d='M300 "+(y+42)+" L300 "+(y+52)+"' stroke='#C9C4DA' stroke-width='2'/>":"");});
+ return s;}, vb:"0 0 600 372"}
+];
+function show(){var st=S[i];SV.setAttribute("viewBox",st.vb||"0 0 600 330");SV.innerHTML=st.g();try{SV.setCurrentTime&&SV.setCurrentTime(0);}catch(e){}TX.innerHTML=st.x||"";TX.style.display=st.x?"":"none";CT.textContent="passo "+(i+1)+" di "+S.length;document.getElementById('jbk').disabled=i===0;document.getElementById('jfw').disabled=i===S.length-1;}
+function open(){i=0;OV.classList.add('on');document.body.style.overflow='hidden';show();document.getElementById('jfw').focus();}
+function close(){OV.classList.remove('on');document.body.style.overflow='';document.getElementById('jstory').focus();}
+document.getElementById('jstory').onclick=open;document.getElementById('jx').onclick=close;
+document.getElementById('jbk').onclick=function(){if(i>0){i--;show();}};document.getElementById('jfw').onclick=function(){if(i<S.length-1){i++;show();}};
+document.addEventListener('keydown',function(e){if(!OV.classList.contains('on'))return;if(e.key==='ArrowRight'&&i<S.length-1){i++;show();}else if(e.key==='ArrowLeft'&&i>0){i--;show();}else if(e.key==='Escape')close();});
+})();
+</script>
+<style>#wfr{display:none;position:fixed;inset:0;z-index:9999;background:rgba(22,34,46,.55);padding:10px}#wfr.on{display:flex}#wfr .bx{flex:1;display:flex;flex-direction:column;background:#FBFAF7;border-radius:12px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.3)}#wfr .hd{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #E6E1D6;font:700 15px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;color:#3C3489}#wfr .hd span{flex:1}#wfr .hd button{font:700 18px/1 system-ui;border:0;background:none;color:#5F5E5A;cursor:pointer;padding:4px 8px}#wfr iframe{flex:1;width:100%;border:0;background:#fff}</style>
+<div id="wfr" role="dialog" aria-modal="true"><div class="bx"><div class="hd"><span id="wfrt"></span><button type="button" id="wfrx" aria-label="Chiudi">✕</button></div><iframe id="wfrf" title=""></iframe></div></div>
+<script>
+(function(){var P=document.getElementById('wfr'),F=document.getElementById('wfrf'),T=document.getElementById('wfrt');
+window.openWidget=function(src,t){T.textContent=t||'';F.title=t||'';F.src=src;P.classList.add('on');document.getElementById('wfrx').focus();};
+function cl(){P.classList.remove('on');F.src='about:blank';}
+document.getElementById('wfrx').onclick=cl;P.addEventListener('click',function(e){if(e.target===P)cl();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&P.classList.contains('on')){e.stopPropagation();cl();}},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.wlk');if(a){e.preventDefault();e.stopPropagation();openWidget(a.getAttribute('data-href'),a.getAttribute('data-title'));}},true);})();
+</script>
+</body>
+</html>

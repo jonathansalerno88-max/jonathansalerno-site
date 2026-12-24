@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La sedia-bilancia di Santorio</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+body{margin:0;padding:8px 10px 10px}
+.pn{border:1px solid var(--border);border-radius:10px;background:#FFFFFF;padding:10px 12px;color:#16222E}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.big{font:700 17px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-width:170px;min-height:46px;padding:8px 16px;border-radius:10px;border:2px solid #1456A8;background:#EAF2FB;color:#1456A8;cursor:pointer}
+.nav{padding-bottom:8px;border-bottom:1px solid #E4E0F5}.bt{padding:8px 16px;border:1.5px solid #534AB7;border-radius:20px;background:#fff;color:#3C3489;font:600 15px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer}.bt:disabled{opacity:.4;cursor:default}.ct{font-size:13px;color:#5F5E5A}
+.st{font-size:16px;line-height:1.5;margin:4px 2px 8px;min-height:3em}
+.st b{color:#A32D2D}
+.st a,.nr a{color:#534AB7;font-weight:700}
+.nr{margin:8px 2px 0;border:1px solid #C9D2DA;border-radius:8px;background:#F4F6F8;padding:6px 10px;font-size:14.5px;line-height:1.5}.nr summary{cursor:pointer;font-weight:700;color:#1456A8}.nr p{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="pn">
+ <div class="ctl nav"><button class="bt" id="bk" type="button">◀ indietro</button><button class="bt" id="pa" type="button">❚❚ pausa</button><button class="bt" id="fw" type="button">avanti ▶</button><span class="ct" id="ct"></span></div>
+ <p class="st" id="st"></p>
+ <svg id="sv" viewBox="0 0 720 320" role="img" aria-label="Santorio sulla sedia-bilancia: entrate, uscite visibili e perspiratio insensibilis"></svg>
+ <details class="nr"><summary>Nota di rigore: la <i>perspiratio</i> oggi</summary>
+<p>Il termine esiste ancora in medicina: le <b>perdite insensibili</b> (<i>perspiratio insensibilis</i>). Ma oggi indica solo l’<b>acqua</b> che evapora dalla pelle e dalle vie respiratorie, senza sudore. Quella di Santorio era più larga: dentro c’erano anche il sudore e il piccolo saldo dei gas, CO₂ uscita meno O₂ entrato.</p>
+<p>E se ne deve tenere conto ancora oggi, per esempio quando si corregge la sodiemia: in un paziente con ipernatriemia, all’acqua da reintegrare si aggiungono le perdite che continuano, da feci e pelle (circa 40 mL/h nell’esempio di <a href="https://meded.dom.pitt.edu/wp-content/uploads/2018/12/UIM18_Tandukar_FINAL.pdf" target="_blank" rel="noopener">Tandukar, «Water replacement in hypernatremia made ridiculously simple», 2018</a>).</p>
+</details>
+</div>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',sv=document.getElementById('sv');
+function mk(n,a,t,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;(p||sv).appendChild(e);return e;}
+// phases: 0 still, 1 eats and drinks (+8), 2 urine and faeces (-3), 3 hours pass, invisible loss (-5), 4 end
+var PH=[[0,2.5],[2.5,7.5],[7.5,11.5],[11.5,19],[19,24],[24,99]],DUR=30;
+var TXT=['Santorio siede sulla sua sedia-bilancia: la stadera segna il suo peso.',
+ 'In un giorno mangia e beve: entrano <b>8 libbre</b> (circa 2,4 kg).<br>Il peso sale di 8 libbre.',
+ 'Urine e feci: escono <b>3 libbre</b> (circa 0,9 kg), pesate anche loro.<br>Dovrebbero restargliene 5 in più (circa 1,5 kg).',
+ 'Passano le ore. Non esce niente che si veda, eppure la bilancia <b>scende</b>.',
+ 'Il conto torna solo se 5 libbre (circa 1,5 kg) se ne sono andate senza che si vedano, con la pelle e il respiro.<br>Senza saperlo, Santorio ha fatto un <b>bilancio di massa</b>, non di volume: ed è proprio da quel bilancio che ipotizza la <b><i>perspiratio insensibilis</i></b>.',
+ 'Quel peso invisibile resta un enorme interrogativo per quasi tre secoli: lo riempirà <a class="wlk" href="#" data-href="13-harvey.html#anim=atw" data-title="Atwater e Rosa: il bilancio completo dell’uomo">Atwater</a>, catturando e pesando ciò che esce col fiato e dalla pelle.<br>Dentro quel vapore però ci sono due acque diverse, che sembrano uguali:<br>1. <b>Acqua che passa e basta.</b> È l\'acqua bevuta e quella contenuta nel cibo. Entra, gira nel corpo ed evapora dal fiato e dalla pelle.<br>Non è stata bruciata: è solo transitata.<br>2. <b>Acqua nuova, fatta dalla combustione.</b> È l\'idrogeno del cibo che, bruciando con l\'ossigeno, diventa acqua: è l\'H₂O della reazione.'];
+var play=false,el=0,last=0,raf=null,stp=0,end=0;
+function ph(){return stp;}
+function fr(i){var s=el/1000;return Math.max(0,Math.min(1,(s-PH[i][0])/(PH[i][1]-PH[i][0])));}
+function dW(){return 8*fr(1)-3*fr(2)-5*fr(3);}
+function ui(){var N=PH.length,b=document.getElementById('pa');
+ b.textContent=play?'❚❚ pausa':(el<end?'▶ riprendi':'↻ rivedi');
+ document.getElementById('bk').disabled=stp===0;document.getElementById('fw').disabled=stp===N-1;
+ document.getElementById('ct').textContent='passo '+(stp+1)+' di '+N;
+ document.getElementById('st').innerHTML=TXT[stp];}
+function stop(){play=false;if(raf)cancelAnimationFrame(raf);raf=null;ui();}
+function tick(ts){if(!play)return;el+=Math.min(60,ts-last);last=ts;if(el>=end){el=end;draw();stop();return;}draw();raf=requestAnimationFrame(tick);}
+function run(){play=true;last=performance.now();if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);ui();}
+function go(i){stp=Math.max(0,Math.min(PH.length-1,i));el=PH[stp][0]*1000;end=Math.min(PH[stp][1],DUR)*1000;if(stp===PH.length-1)end=DUR*1000;draw();run();}
+document.getElementById('bk').onclick=function(){go(stp-1);};
+document.getElementById('fw').onclick=function(){go(stp+1);};
+document.getElementById('pa').onclick=function(){if(play){stop();return;}if(el>=end){go(stp);return;}run();};
+function draw(){
+ sv.textContent='';mk('rect',{x:0,y:0,width:720,height:320,fill:'#FBFCFD'});
+ var d=dW(),p=ph(),t=el/1000;
+ // ceiling hook and a big dial (the scale)
+ mk('rect',{x:40,y:4,width:340,height:8,fill:'#B9A58C'});
+ var DX=170,DY=58,R=40;
+ mk('line',{x1:DX,y1:12,x2:DX,y2:DY-R,stroke:'#5A4A3A','stroke-width':3});
+ mk('circle',{cx:DX,cy:DY,r:R,fill:'#FFFFFF',stroke:'#5A4A3A','stroke-width':3});
+ for(var v=-2;v<=10;v+=2){var a0=(-120+ (v+2)/12*240)*Math.PI/180;mk('line',{x1:DX+Math.sin(a0)*(R-4),y1:DY-Math.cos(a0)*(R-4),x2:DX+Math.sin(a0)*(R-11),y2:DY-Math.cos(a0)*(R-11),stroke:'#5A4A3A','stroke-width':v===0?3:1.5});}
+ var an=(-120+(d+2)/12*240)*Math.PI/180;
+ mk('line',{x1:DX,y1:DY,x2:DX+Math.sin(an)*(R-8),y2:DY-Math.cos(an)*(R-8),stroke:'#A32D2D','stroke-width':3,'stroke-linecap':'round'});
+ mk('circle',{cx:DX,cy:DY,r:4,fill:'#A32D2D'});
+ mk('text',{x:DX+R+10,y:DY+5,'font-size':16,'font-weight':700,fill:'#16222E'},(d>=0?'+':'')+d.toLocaleString('it-IT',{maximumFractionDigits:1,minimumFractionDigits:1})+' libbre');
+ mk('text',{x:DX+R+10,y:DY+40,'font-size':12.5,fill:'#2A3640'},'(circa '+(Math.abs(d)<0.05?'0':(d>=0?'+':'−')+Math.abs(d*0.30123).toLocaleString('it-IT',{maximumFractionDigits:1,minimumFractionDigits:1}))+' kg)');
+ mk('text',{x:DX+R+10,y:DY+22,'font-size':11.5,fill:'#2A3640'},'rispetto all\'inizio');
+ // chair hanging under the dial; goes down a little with the weight
+ var cy=DY+R+d*2.2;
+ mk('line',{x1:DX,y1:DY+R,x2:DX-60,y2:cy+120,stroke:'#5A4A3A','stroke-width':2});
+ mk('line',{x1:DX,y1:DY+R,x2:DX+60,y2:cy+120,stroke:'#5A4A3A','stroke-width':2});
+ mk('rect',{x:DX-70,y:cy+120,width:140,height:10,rx:3,fill:'#8A6A4A'});
+ mk('rect',{x:DX-70,y:cy+66,width:10,height:56,fill:'#8A6A4A'});
+ // Santorio, seated, facing right
+ mk('circle',{cx:DX-20,cy:cy+48,r:15,fill:'#F0D2B8',stroke:'#9A6B4B','stroke-width':1.8});
+ mk('path',{d:'M'+(DX-38)+','+(cy+66)+' Q'+(DX-20)+','+(cy+60)+' '+(DX-2)+','+(cy+66)+' L'+(DX+2)+','+(cy+120)+' L'+(DX-40)+','+(cy+120)+' Z',fill:'#5B6E8C'});
+ mk('path',{d:'M'+DX+','+(cy+110)+' L'+(DX+45)+','+(cy+110)+' L'+(DX+45)+','+(cy+150),fill:'none',stroke:'#3E4E66','stroke-width':10,'stroke-linecap':'round'});
+ // table with food, outside the scale
+ mk('rect',{x:270,y:200,width:90,height:8,fill:'#8A6A4A'});mk('line',{x1:280,y1:208,x2:280,y2:280,stroke:'#8A6A4A','stroke-width':5});mk('line',{x1:350,y1:208,x2:350,y2:280,stroke:'#8A6A4A','stroke-width':5});
+ mk('text',{x:315,y:298,'text-anchor':'middle','font-size':12,fill:'#2A3640'},'cibo e bevande: 8 libbre (circa 2,4 kg)');
+ var left=8-Math.round(8*fr(1));
+ for(var i=0;i<left;i++)mk('circle',{cx:282+(i%4)*20,cy:190-Math.floor(i/4)*16,r:7,fill:'#BA7517'});
+ if(p===1){var u=(t*1.6)%1;mk('circle',{cx:300-u*(300-(DX-5)),cy:180-u*(180-(cy+50)),r:7,fill:'#BA7517',opacity:1-u*0.4});}
+ // pot for urine and faeces, weighed separately
+ var gone=Math.round(3*fr(2));
+ mk('path',{d:'M250,250 L256,288 L304,288 L310,250 Z',fill:'#E6E0D8',stroke:'#7A6A5A','stroke-width':2,transform:'translate(-215,0)'});
+ for(var j=0;j<gone;j++)mk('circle',{cx:51+j*14,cy:270,r:6,fill:'#8A6A4A'});
+ if(p===2){var w2=fr(2)*3%1;mk('circle',{cx:DX-40-w2*(DX-40-65),cy:cy+132+w2*(262-cy-132),r:6,fill:'#8A6A4A'});}
+ mk('text',{x:65,y:300,'text-anchor':'middle','font-size':12,fill:'#2A3640'},'urine e feci, pesate');mk('text',{x:70,y:314,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#8A6A4A'},gone+' libbre (circa '+(gone*0.30123).toLocaleString('it-IT',{maximumFractionDigits:1,minimumFractionDigits:1})+' kg)');
+ mk('text',{x:DX+R+10,y:DY+40,'font-size':12.5,fill:'#2A3640'},'(circa '+(Math.abs(d)<0.05?'0':(d>=0?'+':'−')+Math.abs(d*0.30123).toLocaleString('it-IT',{maximumFractionDigits:1,minimumFractionDigits:1}))+' kg)');
+ // invisible loss: faint dots rising from skin and breath
+ if(p===3){for(var q=0;q<18;q++){var uu=(t*0.35+q/18)%1;mk('circle',{cx:DX-40+(q*29)%60,cy:cy+60-uu*70,r:2.6,fill:'#7C8C9A',opacity:(1-uu)*0.7});}
+  mk('text',{x:DX+30,y:cy+20,'font-size':12,'font-style':'italic',fill:'#2A3640'},'?');}
+ // ledger, or (last phase) what the missing mass is made of
+ var L=430;
+ if(p===5){var g=Math.min(1,(el/1000-24)/2);
+  mk('text',{x:570,y:34,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#16222E'},'le 5 libbre (≈ 1,5 kg) mancanti');
+  mk('text',{x:570,y:212,'text-anchor':'middle','font-size':190,'font-weight':700,fill:'#A32D2D',opacity:g},'?');
+  mk('text',{x:570,y:234,'text-anchor':'middle','font-size':14,'font-weight':700,'font-style':'italic',fill:'#A32D2D',opacity:g},'un enorme interrogativo');
+  var lk=mk('g',{'class':'wlk','data-href':"13-harvey.html#anim=atw",'data-title':"Atwater e Rosa: il bilancio completo dell’uomo",role:'link',tabindex:'0',style:'cursor:pointer',opacity:g});
+  var tx=mk('text',{x:570,y:254,'text-anchor':'middle','font-size':13,fill:'#16222E'},null,lk);
+  mk('tspan',{},'che riempirà ',tx);mk('tspan',{fill:'#534AB7','text-decoration':'underline','font-weight':700},'Atwater',tx);mk('tspan',{},', quasi tre secoli dopo',tx);
+ } else {
+ mk('text',{x:L,y:34,'font-size':15,'font-weight':700,fill:'#16222E'},'Il conto di Santorio');
+ var rows=[['entrato (cibo e bevande)','+ 8  (≈ 2,4 kg)',p>=1,'#8A4F0A'],['uscito e pesato (urine, feci)','− 3  (≈ 0,9 kg)',p>=2,'#5C4026'],['dovrebbe restare','+ 5  (≈ 1,5 kg)',p>=2,'#16222E'],['la bilancia segna, rispetto all\'inizio','0',p>=4,'#16222E'],['mancano, senza vederle','− 5  (≈ 1,5 kg)',p>=4,'#A32D2D']];
+ rows.forEach(function(r,i){var y=68+i*34,on=r[2];mk('text',{x:L,y:y,'font-size':14,fill:on?r[3]:'#16222E','font-weight':on?700:500},r[0]);
+  mk('text',{x:712,y:y,'text-anchor':'end','font-size':15,'font-weight':700,fill:on?r[3]:'#16222E'},r[1]);});
+ }
+ mk('rect',{x:L-8,y:268,width:290,height:46,rx:8,fill:'#F4F6F8',stroke:'#C9D2DA'});
+ mk('text',{x:L,y:286,'font-size':11.5,fill:'#16222E'},'Unità: libbra veneta (Santorio non specifica');
+ mk('text',{x:L,y:302,'font-size':11.5,fill:'#16222E'},'se grossa o sottile). Tra parentesi: 1 libbra ≈ 301 g.');
+ if(p===4){mk('text',{x:L,y:248,'font-size':15,'font-weight':700,'font-style':'italic',fill:'#A32D2D'},'perspiratio insensibilis');}
+ ui();
+}
+go(0);
+})();
+</script>
+<style>#wfr{display:none;position:fixed;inset:0;z-index:9999;background:rgba(22,34,46,.55);padding:10px}#wfr.on{display:flex}#wfr .bx{flex:1;display:flex;flex-direction:column;background:#FBFAF7;border-radius:12px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.3)}#wfr .hd{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #E6E1D6;font:700 15px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;color:#3C3489}#wfr .hd span{flex:1}#wfr .hd button{font:700 18px/1 system-ui;border:0;background:none;color:#5F5E5A;cursor:pointer;padding:4px 8px}#wfr iframe{flex:1;width:100%;border:0;background:#fff}</style>
+<div id="wfr" role="dialog" aria-modal="true"><div class="bx"><div class="hd"><span id="wfrt"></span><button type="button" id="wfrx" aria-label="Chiudi">✕</button></div><iframe id="wfrf" title=""></iframe></div></div>
+<script>
+(function(){var P=document.getElementById('wfr'),F=document.getElementById('wfrf'),T=document.getElementById('wfrt');
+window.openWidget=function(src,t){T.textContent=t||'';F.title=t||'';F.src=src;P.classList.add('on');document.getElementById('wfrx').focus();};
+function cl(){P.classList.remove('on');F.src='about:blank';}
+document.getElementById('wfrx').onclick=cl;P.addEventListener('click',function(e){if(e.target===P)cl();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&P.classList.contains('on')){e.stopPropagation();cl();}},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.wlk');if(a){e.preventDefault();e.stopPropagation();openWidget(a.getAttribute('data-href'),a.getAttribute('data-title'));}},true);})();
+</script>
+
+</body>
+</html>

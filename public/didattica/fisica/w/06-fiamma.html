@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il saggio alla fiamma e lo spettroscopio</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+body{margin:0;padding:8px 10px 10px}
+.pn{border:1px solid var(--border);border-radius:10px;background:#FFFFFF;padding:10px 12px;color:#16222E}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+.big{font:700 17px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-width:150px;min-height:46px;padding:8px 16px;border-radius:10px;border:2px solid #1456A8;background:#EAF2FB;color:#1456A8;cursor:pointer}
+.bt{font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-height:38px;padding:5px 11px;border-radius:9px;border:2px solid #C9D2DA;background:#FFFFFF;color:#16222E;cursor:pointer}
+.bt.on{border-color:#1456A8;background:#EAF2FB;color:#1456A8}
+canvas{display:block;width:100%;height:auto;border-radius:8px}
+.rd{font-size:14px;line-height:1.5;margin:8px 2px 2px;min-height:3.2em}
+</style>
+</head>
+<body>
+<div class="pn">
+ <div class="ctl"><button class="big" id="play" type="button"></button></div>
+ <div class="ctl" id="el"></div>
+ <canvas id="cv" width="1440" height="560" aria-label="Fiamma colorata da un sale e righe nello spettroscopio"></canvas>
+ <p class="rd" id="rd"></p>
+</div>
+<script>
+(function(){
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');ctx.scale(2,2);
+var W=720,H=280,cur=0,play=false,timer=null,ph=0;
+var E=[
+ {k:'Na',n:'sodio (sale da cucina)',f:'#F7A928',l:[[589.0,1],[589.6,1]],b:[],t:'Giallo-arancio intenso: le due righe D del sodio, a 589,0 e 589,6 nm, così vicine che sembrano una. Bastano tracce di sodio per colorare una fiamma.'},
+ {k:'Li',n:'litio',f:'#D6203A',l:[[670.8,1],[610.4,.35]],b:[],t:'Rosso carminio: riga a 670,8 nm. Il litio è anche un farmaco (disturbo bipolare): la sua concentrazione nel siero si misurava proprio con il fotometro a fiamma.'},
+ {k:'K',n:'potassio',f:'#B58BD8',l:[[766.5,1],[769.9,1],[404.4,.6],[404.7,.6]],b:[],t:'Lilla pallido: le righe più forti (766 e 770 nm) sono al limite del rosso, quasi invisibili; il colore viene dal violetto a 404 nm e dal poco rosso. La luce gialla del sodio la copre facilmente: per vederla si guarda attraverso un vetro blu al cobalto.'},
+ {k:'Ca',n:'calcio',f:'#F0642E',l:[[422.7,.7]],b:[[554,10,.7],[622,14,.9]],t:'Rosso-arancio: una riga atomica a 422,7 nm e soprattutto bande larghe dovute a molecole che si formano nella fiamma (indicate come strisce sfumate).'},
+ {k:'Sr',n:'stronzio',f:'#E3202E',l:[[460.7,.6]],b:[[606,10,.7],[650,22,1]],t:'Rosso acceso, quello dei fuochi d’artificio rossi: soprattutto bande molecolari nel rosso, più una riga atomica a 460,7 nm.'},
+ {k:'Cu',n:'rame',f:'#22B8A0',l:[[510.6,.7],[515.3,.8],[521.8,.9]],b:[[440,20,.4]],t:'Verde-azzurro: righe del rame tra 510 e 522 nm, più bande blu di composti del rame nella fiamma.'},
+ {k:'H',n:'idrogeno (tubo a scarica)',f:'#C9408F',l:[[656.3,1],[486.1,.7],[434.0,.5],[410.2,.35]],b:[],t:'L’idrogeno non si mette in una fiamma: si usa un tubo con un gas a bassa pressione e una scarica elettrica. Sono le righe di Balmer, le stesse che Bohr spiegò con i livelli di energia.'}];
+function wl2rgb(w){var r=0,g=0,b=0;if(w>=380&&w<440){r=-(w-440)/60;b=1;}else if(w<490){g=(w-440)/50;b=1;}else if(w<510){g=1;b=-(w-510)/20;}else if(w<580){r=(w-510)/70;g=1;}else if(w<645){r=1;g=-(w-645)/65;}else if(w<=780){r=1;}
+ var f=w<420?0.3+0.7*(w-380)/40:w>700?Math.max(0.15,0.3+0.7*(780-w)/80):1;return [Math.round(255*r*f),Math.round(255*g*f),Math.round(255*b*f)];}
+function rgba(c,a){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';}
+function draw(){
+ var e=E[cur];ctx.clearRect(0,0,W,H);ctx.fillStyle='#FBFCFD';ctx.fillRect(0,0,W,H);ctx.font='12px system-ui,sans-serif';
+ // burner
+ var bx=110,by=240;ctx.fillStyle='#888780';ctx.fillRect(bx-14,by-70,28,70);ctx.fillRect(bx-36,by,72,10);
+ var fl=0.9+0.1*Math.sin(ph*6);
+ var g=ctx.createRadialGradient(bx,by-120,6,bx,by-110,70*fl);g.addColorStop(0,'#FFFFFF');g.addColorStop(0.25,e.f);g.addColorStop(1,'rgba(255,255,255,0)');
+ ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(bx-16,by-70);ctx.quadraticCurveTo(bx-46,by-140,bx,by-210*fl);ctx.quadraticCurveTo(bx+46,by-140,bx+16,by-70);ctx.closePath();ctx.fill();
+ ctx.fillStyle='rgba(55,138,221,.55)';ctx.beginPath();ctx.moveTo(bx-10,by-70);ctx.quadraticCurveTo(bx,by-110,bx+10,by-70);ctx.fill();
+ ctx.fillStyle='#16222E';ctx.textAlign='center';ctx.font='600 13px system-ui';ctx.fillText(e.n,bx,26);ctx.font='12px system-ui,sans-serif';
+ ctx.fillStyle='#55697A';ctx.fillText('becco Bunsen',bx,H-8);
+ // light path to the spectroscope
+ ctx.strokeStyle='rgba(85,105,122,.4)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(bx+40,by-130);ctx.lineTo(260,120);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#55697A';ctx.beginPath();ctx.moveTo(262,96);ctx.lineTo(292,144);ctx.lineTo(232,144);ctx.closePath();ctx.fill();ctx.fillText('prisma',262,162);
+ // spectroscope view
+ var sx0=320,sx1=700,sy=70,sh=90;function X(w){return sx0+(w-380)/(780-380)*(sx1-sx0);}
+ ctx.fillStyle='#0E151B';ctx.fillRect(sx0,sy,sx1-sx0,sh);
+ e.b.forEach(function(b){var c=wl2rgb(b[0]);var gg=ctx.createLinearGradient(X(b[0]-b[1]),0,X(b[0]+b[1]),0);gg.addColorStop(0,rgba(c,0));gg.addColorStop(.5,rgba(c,b[2]*0.85));gg.addColorStop(1,rgba(c,0));ctx.fillStyle=gg;ctx.fillRect(X(b[0]-b[1]),sy,X(b[0]+b[1])-X(b[0]-b[1]),sh);});
+ e.l.forEach(function(l){var c=wl2rgb(l[0]);ctx.fillStyle=rgba(c,l[1]);ctx.fillRect(X(l[0])-1.3,sy,2.6,sh);});
+ ctx.fillStyle='#55697A';ctx.textAlign='center';[400,450,500,550,600,650,700,750].forEach(function(v){ctx.fillText(v,X(v),sy+sh+16);});
+ ctx.fillText('lunghezza d’onda (nm)',(sx0+sx1)/2,sy+sh+32);ctx.fillText('quello che vedi nello spettroscopio',(sx0+sx1)/2,sy-10);
+ ctx.textAlign='left';ctx.fillStyle='#16222E';
+ var tx=e.l.filter(function(l){return l[1]>=.6;}).map(function(l){return l[0].toFixed(1).replace('.',',');}).join(' · ');
+ ctx.fillText('righe principali (nm): '+tx,sx0,sy+sh+56);
+ document.getElementById('rd').textContent=e.t;
+}
+function mk(){var d=document.getElementById('el');d.innerHTML='';E.forEach(function(e,i){var b=document.createElement('button');b.type='button';b.className='bt'+(i===cur?' on':'');b.textContent=e.k+' · '+e.n.split(' ')[0];b.onclick=function(){stop();cur=i;mk();};d.appendChild(b);});draw();}
+function ui(){document.getElementById('play').textContent=play?'⏸ pausa':'▶ prova tutti i sali';}
+function stop(){play=false;clearInterval(timer);timer=null;ui();}
+document.getElementById('play').onclick=function(){if(play){stop();return;}play=true;ui();timer=setInterval(function(){cur=(cur+1)%E.length;mk();},3500);};
+function flick(){ph+=0.03;draw();requestAnimationFrame(flick);}
+mk();ui();requestAnimationFrame(flick);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geiger, Marsden e Rutherford: la lamina d'oro</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+body{margin:0;padding:8px 10px 10px}
+.pn{border:1px solid var(--border);border-radius:10px;background:#FFFFFF;padding:10px 12px;color:#16222E}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.big{font:700 17px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-width:150px;min-height:46px;padding:8px 16px;border-radius:10px;border:2px solid #1456A8;background:#EAF2FB;color:#1456A8;cursor:pointer}
+.bt{font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-height:40px;padding:6px 12px;border-radius:9px;border:2px solid #C9D2DA;background:#FFFFFF;color:#16222E;cursor:pointer}
+.bt.on{border-color:#1456A8;background:#EAF2FB;color:#1456A8}
+.rd{font-size:14px;line-height:1.5;margin:8px 2px 2px;min-height:4.6em}
+canvas{display:block;width:100%;height:auto;border-radius:8px}
+.cnt{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:6px 2px 0}
+.cnt b{font-size:15px}
+</style>
+</head>
+<body>
+<div class="pn">
+ <div class="ctl">
+  <button class="big" id="play" type="button"></button>
+  <span style="font-size:13px;color:#55697A">modello dell'atomo:</span>
+  <button class="bt" data-m="t" type="button">Thomson (panettone)</button>
+  <button class="bt" data-m="r" type="button">Rutherford (nucleo)</button>
+  <button class="bt" id="rst" type="button">azzera</button>
+ </div>
+ <canvas id="cv" width="1440" height="720" aria-label="Particelle alfa che attraversano una lamina d'oro"></canvas>
+ <div class="cnt"><span>dritte o quasi: <b id="c0">0</b></span><span>deviate (10°–90°): <b id="c1">0</b></span><span>tornate indietro (oltre 90°): <b id="c2">0</b></span><span id="c3" style="color:#55697A"></span></div>
+ <p class="rd" id="rd"></p>
+</div>
+<script>
+(function(){
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');ctx.scale(2,2);
+var W=720,H=360,MW=540,V=260,D=0.15,K=V*V*D/2,RA=26;
+var model='t',play=false,last=null,acc=0,P=[],flashes=[],cnt=[0,0,0],tot=0;
+var A=[];for(var c=0;c<3;c++)for(var r=0;r<8;r++){A.push({x:250+c*44+(r%2)*22,y:26+r*44+(c%2)*0});}
+function nearest(x,y){var b=null,bd=1e9;for(var i=0;i<A.length;i++){var dx=x-A[i].x,dy=y-A[i].y,d=dx*dx+dy*dy;if(d<bd){bd=d;b=A[i];}}return [b,Math.sqrt(bd)];}
+function spawn(){P.push({x:2,y:14+Math.random()*(H-28),vx:V,vy:0,tr:[],done:false,kick:0});}
+function step(p,dt){
+ var dist=V*dt,moved=0,guard=0;
+ while(moved<dist&&guard<4000){guard++;
+  var nr=nearest(p.x,p.y),n=nr[0],r=nr[1];
+  var ds=model==='r'?Math.min(4,Math.max(0.02,0.12*r)):4;ds=Math.min(ds,dist-moved);
+  var sp=Math.hypot(p.vx,p.vy),h=ds/sp;
+  if(model==='r'&&r<RA){var f=K/(r*r*r);p.vx+=f*(p.x-n.x)*h;p.vy+=f*(p.y-n.y)*h;var s2=Math.hypot(p.vx,p.vy);p.vx*=V/s2;p.vy*=V/s2;}
+  if(model==='t'&&r<RA){var a=(Math.random()-.5)*0.004;var cs=Math.cos(a),sn=Math.sin(a);var vx=p.vx*cs-p.vy*sn;p.vy=p.vx*sn+p.vy*cs;p.vx=vx;}
+  p.x+=p.vx*h;p.y+=p.vy*h;moved+=ds;
+ }
+ p.tr.push([p.x,p.y]);if(p.tr.length>70)p.tr.shift();
+ if(p.x>MW||p.x<0||p.y<0||p.y>H){p.done=true;var th=Math.atan2(Math.abs(p.vy),p.vx)*180/Math.PI;var cl=th<10?0:th<90?1:2;cnt[cl]++;tot++;
+  flashes.push({a:Math.atan2(p.vy,p.vx),t:1,big:cl});upd();}
+}
+function upd(){for(var i=0;i<3;i++)document.getElementById('c'+i).textContent=cnt[i];
+ document.getElementById('c3').textContent=tot?('su '+tot+' particelle'):'';}
+function draw(){
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#FBFCFD';ctx.fillRect(0,0,W,H);
+ ctx.font='12px system-ui,sans-serif';ctx.fillStyle='#55697A';
+ ctx.fillText('sorgente α →',6,14);ctx.fillText('lamina d’oro, vista da vicino (poche file di atomi)',196,H-6);
+ A.forEach(function(a){
+  if(model==='t'){ctx.fillStyle='rgba(212,83,126,0.16)';ctx.beginPath();ctx.arc(a.x,a.y,RA,0,7);ctx.fill();ctx.strokeStyle='rgba(212,83,126,0.35)';ctx.stroke();
+   ctx.fillStyle='#185FA5';for(var e=0;e<6;e++){var an=e*1.05+a.x*0.1;ctx.beginPath();ctx.arc(a.x+Math.cos(an)*RA*0.55,a.y+Math.sin(an)*RA*0.55,1.8,0,7);ctx.fill();}}
+  else{ctx.strokeStyle='rgba(85,105,122,0.25)';ctx.setLineDash([2,3]);ctx.beginPath();ctx.arc(a.x,a.y,RA,0,7);ctx.stroke();ctx.setLineDash([]);
+   ctx.fillStyle='#B5520C';ctx.beginPath();ctx.arc(a.x,a.y,2.2,0,7);ctx.fill();}
+ });
+ if(model==='r'){ctx.fillStyle='#B5520C';ctx.fillText('• nucleo: qui è enorme, in realtà è ~10 000 volte più piccolo',196,16);}
+ else{ctx.fillStyle='#993556';ctx.fillText('carica positiva diffusa, con gli elettroni (blu) dentro',196,16);}
+ P.forEach(function(p){ctx.strokeStyle='rgba(83,74,183,0.55)';ctx.lineWidth=1.2;ctx.beginPath();p.tr.forEach(function(q,i){i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.stroke();
+  ctx.fillStyle='#534AB7';ctx.beginPath();ctx.arc(p.x,p.y,2.6,0,7);ctx.fill();});
+ // inset: zinc sulfide screen around the foil
+ var cx=632,cy=150,R=66;ctx.fillStyle='#FFFFFF';ctx.fillRect(MW+4,0,W-MW-4,H);
+ ctx.strokeStyle='#C9D2DA';ctx.lineWidth=8;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();ctx.lineWidth=1;
+ ctx.fillStyle='#F2C94C';ctx.fillRect(cx-2,cy-14,4,28);ctx.fillStyle='#55697A';ctx.textAlign='center';
+ ctx.fillText('schermo che scintilla',cx,cy+R+22);ctx.fillText('(visto dall’alto)',cx,cy+R+36);ctx.fillText('α →',cx-R-2,cy-4);
+ flashes.forEach(function(f){ctx.fillStyle='rgba(181,82,12,'+Math.max(0,f.t)+')';ctx.beginPath();ctx.arc(cx+Math.cos(f.a)*R,cy+Math.sin(f.a)*R,f.big===2?6:3.5,0,7);ctx.fill();});
+ ctx.fillStyle='#16222E';ctx.fillText('indietro',cx-R+30,cy+R-22);ctx.fillText('avanti',cx+R-24,cy-R+26);ctx.textAlign='left';
+}
+function loop(ts){if(!play){last=null;return;}if(last!==null){var dt=Math.min(0.05,(ts-last)/1000);acc+=dt;while(acc>0.1){spawn();acc-=0.1;}
+ P.forEach(function(p){if(!p.done)step(p,dt);});P=P.filter(function(p){return !p.done;});flashes.forEach(function(f){f.t-=dt*0.35;});flashes=flashes.filter(function(f){return f.t>0;});}
+ last=ts;draw();requestAnimationFrame(loop);}
+var cap={t:'Modello di Thomson: la carica positiva è spalmata in tutto l’atomo. Le particelle α, pesanti e veloci, la attraversano quasi senza accorgersene: deviazioni piccolissime, nessuna torna indietro.',
+ r:'Modello di Rutherford: quasi tutto l’atomo è vuoto e la carica positiva sta in un nucleo minuscolo. Quasi tutte le α passano dritte, ma le poche che sfiorano un nucleo vengono respinte con forza, alcune all’indietro. Qui la frequenza è esagerata per vederla: nel 1909, con il platino, Geiger e Marsden ne videro tornare indietro circa 1 su 8000.'};
+function setM(m){model=m;P=[];document.querySelectorAll('.bt[data-m]').forEach(function(b){b.classList.toggle('on',b.dataset.m===m);});document.getElementById('rd').textContent=cap[m];cnt=[0,0,0];tot=0;flashes=[];upd();draw();}
+function ui(){document.getElementById('play').textContent=play?'⏸ pausa':'▶ spara le α';}
+document.getElementById('play').onclick=function(){play=!play;ui();if(play)requestAnimationFrame(loop);};
+document.querySelectorAll('.bt[data-m]').forEach(function(b){b.onclick=function(){setM(b.dataset.m);};});
+document.getElementById('rst').onclick=function(){setM(model);};
+setM('t');ui();
+})();
+</script>
+</body>
+</html>

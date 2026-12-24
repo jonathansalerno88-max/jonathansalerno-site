@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Che cosa si conserva: da Parmenide a Emmy Noether, passando da William Harvey — Jonathan Salerno</title>
+<link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<meta name="description" content="Un percorso dalla filosofia alla fisica: Parmenide, Lavoisier, Mayer, Joule, Helmholtz, Einstein e Noether. Che cosa si conserva davvero, perché, e che cosa invece non si conserva. Con animazioni.">
+<meta name="author" content="Jonathan Salerno">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316222E'/%3E%3Cpath d='M5 27 L27 5' stroke='%23476274' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%235B9BE5'/%3E%3Ccircle cx='14.6' cy='11.2' r='2.4' fill='%23F08A3C'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Che cosa si conserva: da Parmenide a Emmy Noether, passando da William Harvey">
+<meta property="og:description" content="Un percorso dalla filosofia alla fisica: Parmenide, Lavoisier, Mayer, Joule, Helmholtz, Einstein e Noether. Che cosa si conserva davvero, perché, e che cosa invece non si conserva. Con animazioni.">
+<style>
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-greek-400-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'IBM Plex Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Serif';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Serif';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --paper:#FBFCFD; --ink:#16222E; --mut:#55697A; --faint:#8696A4;
+  --rule:#DDE4EA; --link:#1456A8; --mark:#B5520C; --axis:#9DACB9; --card:#F1F4F7;
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E151B; --ink:#E2E9EF; --mut:#9BAAB7; --faint:#6C7D8C;
+  --rule:#27343F; --link:#6FA8EA; --mark:#F08A3C; --axis:#50616F; --card:#16212A;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#0E151B; --ink:#E2E9EF; --mut:#9BAAB7; --faint:#6C7D8C;
+  --rule:#27343F; --link:#6FA8EA; --mark:#F08A3C; --axis:#50616F; --card:#16212A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+  font-size:17px; line-height:1.62; -webkit-font-smoothing:antialiased}
+.page{max-width:47rem; margin:0 auto; padding:clamp(2rem,6vw,4.5rem) 16px clamp(3rem,8vw,6rem)}
+a{color:var(--link); font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--link); outline-offset:3px; border-radius:2px}
+
+.back{font-size:.875rem; margin:0 0 1.6rem}
+.kicker{font-family:var(--mono); font-size:.75rem; color:var(--faint); letter-spacing:.04em; margin:0 0 .4rem}
+h1{font-family:var(--serif); font-weight:500; font-size:clamp(2.2rem,6vw,3rem); line-height:1.08;
+  letter-spacing:-.02em; margin:0 0 .9rem}
+.lede{max-width:38rem; color:var(--ink); font-size:1.0625rem}
+.lede p{margin:0 0 .8rem}
+
+nav.toc{margin:2rem 0 0; padding:1rem 1.2rem; background:var(--card); border-radius:10px}
+nav.toc h2{margin:0 0 .5rem; padding:0; border:0; font-family:var(--sans); font-weight:600; font-size:.8125rem; color:var(--mut); letter-spacing:.005em}
+nav.toc ol{margin:0; padding-left:1.4rem; font-size:.9375rem; columns:2 17rem; column-gap:2rem}
+nav.toc li{margin:.15rem 0; break-inside:avoid}
+nav.toc a{font-weight:500}
+.part{margin:clamp(3.4rem,8vw,5rem) 0 -1rem; padding-top:1rem; border-top:2px solid var(--ink)}
+.part .pn{display:block; font-family:var(--mono); font-size:.75rem; letter-spacing:.06em; color:var(--faint); text-transform:uppercase}
+.part .pt{display:block; font-family:var(--serif); font-size:clamp(1.5rem,4vw,1.9rem); line-height:1.15; margin-top:.2rem}
+.xref{font-size:.9rem; color:var(--mut); background:var(--card); border-left:3px solid var(--link); border-radius:0 6px 6px 0; padding:.5rem .8rem; margin:0 0 1rem; max-width:38rem}
+.xref b{color:var(--ink)}
+h3[id],h2[id]{scroll-margin-top:1rem}
+nav.toc .tg{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.6rem 2rem}
+nav.toc .tp{font-size:.75rem; font-family:var(--mono); color:var(--faint); letter-spacing:.04em; margin:0 0 .25rem; text-transform:uppercase}
+nav.toc .tg ol{columns:auto}
+nav.toc li ul{margin:.1rem 0 .25rem; padding-left:1.1rem; font-size:.875rem; list-style:disc}
+nav.toc li ul li{margin:.05rem 0}
+nav.toc li ul a{font-weight:400}
+
+section{margin-top:clamp(2.8rem,7vw,4rem); scroll-margin-top:1rem}
+h2{font-family:var(--serif); font-weight:500; font-size:clamp(1.6rem,4.5vw,2rem); line-height:1.15; color:var(--ink);
+  margin:0 0 1rem; padding-bottom:.5rem; border-bottom:1px solid var(--rule); letter-spacing:-.015em}
+h3{font-family:var(--serif); font-weight:500; font-size:1.3rem; line-height:1.25; margin:0 0 .8rem; letter-spacing:-.01em}
+section p, section ul, section ol{max-width:38rem}
+section p{margin:0 0 .85rem}
+section ul{padding-left:1.2rem; margin:0 0 .9rem}
+section li{margin:.25rem 0}
+.formula{font-family:var(--mono); font-size:.9rem; background:var(--card); border-radius:6px;
+  padding:.55rem .8rem; display:inline-block; margin:.1rem 0 .9rem}
+.try{font-size:.9375rem; color:var(--mut); border-left:3px solid var(--axis); padding:.1rem 0 .1rem .9rem; margin:1rem 0}
+.try ul,.try ol{margin:.35rem 0 0; padding-left:1.3rem}
+.try li{margin:.15rem 0}
+.try b{color:var(--ink); font-weight:600}
+
+figure.w{margin:1.4rem 0 1.2rem}
+figure.w iframe{display:block; width:100%; height:560px; border:1px solid var(--rule);
+  border-radius:10px; background:#FBFCFD}
+figure.w iframe.h-simple{height:600px}
+figure.w iframe.h-game{height:1240px}
+figure.w iframe.h-sfida{height:1475px}
+figure.w iframe.h-film{height:1300px}
+figure.w iframe.h-micro{height:1075px}
+figure.w iframe.h-em{height:760px}
+figure.w iframe.h-lz{height:895px}
+figure.w iframe.h-pers{height:1505px}
+@media (max-width:600px){figure.w iframe.h-simple{height:900px} figure.w iframe.h-game{height:1900px} figure.w iframe.h-sfida{height:2615px} figure.w iframe.h-film{height:2300px} figure.w iframe.h-pers{height:1795px} figure.w iframe.h-micro{height:1720px} figure.w iframe.h-em{height:1300px} figure.w iframe.h-lz{height:1600px}}
+figure.w figcaption{font-size:.8125rem; color:var(--faint); margin-top:.45rem}
+figure.w figcaption a{font-weight:500}
+
+table{border-collapse:collapse; font-size:.9rem; margin:.4rem 0 1rem; width:100%; max-width:38rem}
+.tscroll{overflow-x:auto; max-width:100%}
+.tscroll table{max-width:none; min-width:34rem}
+.tscroll td{white-space:nowrap}
+.tscroll.tw table{min-width:40rem}
+.tscroll.tw td{white-space:normal;vertical-align:top}
+.tscroll.tw td:first-child{font-weight:600}
+.tscroll.tw td{white-space:normal}
+th,td{text-align:left; padding:.45rem .6rem; border-bottom:1px solid var(--rule); vertical-align:top}
+th{font-weight:600; color:var(--mut); font-size:.8125rem}
+
+ul.qty{list-style:none; padding:0; margin:0 0 1.1rem; max-width:38rem}
+ul.qty>li{display:grid; grid-template-columns:9.5rem 1fr; gap:.4rem 1rem; align-items:start; margin:0 0 1.1rem}
+ul.qty figure{margin:.2rem 0 0}
+ul.qty .qsvg{display:block; width:100%; height:auto; background:var(--card); border-radius:8px}
+ul.qty figcaption{font-size:.75rem; line-height:1.35; color:var(--faint); margin-top:.3rem}
+ul.qty figure{position:relative; container-type:inline-size}
+ul.qty .qsvg{cursor:pointer}
+ul.qty .qsvg:focus-visible{outline:2px solid var(--link); outline-offset:2px}
+ul.qty figure.paused .qsvg *{animation-play-state:paused!important}
+ul.qty figure::after{content:""; position:absolute; top:calc(75cqw - 1.45rem); right:.35rem; width:1.1rem; height:1.1rem; border-radius:50%; background-color:var(--paper); opacity:0; transition:opacity .2s;
+  background-image:linear-gradient(var(--mut),var(--mut)),linear-gradient(var(--mut),var(--mut)); background-size:2px 8px,2px 8px; background-position:6px 50%,10px 50%; background-repeat:no-repeat; pointer-events:none}
+ul.qty figure.paused::after{opacity:.9}
+.qnote{font-size:.9375rem; background:var(--card); border-radius:8px; padding:.6rem .85rem; margin:.7rem 0 0}
+.qnote ul{margin:.3rem 0 .45rem; padding-left:1.2rem}
+.qnote li{margin:.1rem 0}
+.qtake{max-width:38rem; border:1.5px solid var(--link); border-radius:10px; padding:.8rem 1rem .4rem; margin:0 0 1.4rem; font-size:.9375rem}
+.qtake .qtt{font-family:var(--serif); font-size:1.15rem; margin:0 0 .5rem}
+.qtake p{margin:0 0 .4rem}
+.qtake ul{margin:0 0 .6rem; padding-left:1.2rem}
+.qtake li{margin:.15rem 0}
+.qtake .formula{display:block; margin:.2rem 0 .5rem; white-space:normal}
+#proiettore,#movimento{margin-top:2.6rem; scroll-margin-top:1rem}
+.qsub{list-style:disc; padding-left:1.2rem; margin:.35rem 0 0}
+.qsub li{margin:.2rem 0}
+.dim{font-size:.875rem; color:var(--mut); border-left:3px solid var(--q-int); background:var(--card); border-radius:0 6px 6px 0; padding:.35rem .7rem .3rem; margin:.5rem 0 .2rem; max-width:38rem}
+.dim b{color:var(--ink); font-weight:600}
+details.dim summary{cursor:pointer; color:var(--ink); font-weight:600; padding:.1rem 0}
+details.dim summary:focus-visible{outline:2px solid var(--link); outline-offset:2px; border-radius:2px}
+details.dim:not([open]){padding-bottom:.35rem}
+.dim ul{margin:.15rem 0 0; padding-left:1.1rem; list-style:disc}
+.dim li{margin:.15rem 0}
+figure.w.qcalc{margin:.9rem 0 .2rem; max-width:none!important}
+ul.qty figure.w::after{display:none}
+.qci{margin:.9rem 0 0; font-size:.95rem}
+.qhint{font-size:.8125rem; color:var(--faint); margin:-.4rem 0 1rem}
+@media (max-width:30rem){ul.qty>li{grid-template-columns:1fr} ul.qty figure{max-width:15rem}}
+:root{--q-flux:#534AB7; --q-int:#185FA5; --q-ill:#B5520C; --q-lum:#0F6E56}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--q-flux:#A39BF0; --q-int:#6FA8EA; --q-ill:#F08A3C; --q-lum:#4FC9A6}}
+:root[data-theme="dark"]{--q-flux:#A39BF0; --q-int:#6FA8EA; --q-ill:#F08A3C; --q-lum:#4FC9A6}
+.qsvg .q-t{font:600 10px var(--mono)}
+.qsvg .q-body{fill:var(--paper); stroke:var(--mut); stroke-width:1.2}
+.qsvg .q-wave{fill:none; stroke:var(--q-flux); stroke-width:2; transform-box:fill-box; transform-origin:center; animation:qwave 2.6s ease-out infinite}
+@keyframes qwave{from{transform:scale(.25); opacity:.9} to{transform:scale(1); opacity:0}}
+.qsvg .q-rays line{stroke-dasharray:4 4; animation:qflow 1s linear infinite}
+.qsvg .q-rays2 line{animation:qflow 1s linear infinite}
+@keyframes qflow{to{stroke-dashoffset:-8}}
+.qsvg .q-fl{transform-box:fill-box; transform-origin:50% 100%; animation:qfl 1.3s ease-in-out infinite alternate}
+@keyframes qfl{from{transform:scale(1,1)} 50%{transform:scale(.94,1.08)} to{transform:scale(1.03,.95)}}
+.u{font-family:var(--mono); font-size:.8em; color:var(--mut); white-space:nowrap; font-weight:400}
+ol.refs{font-size:.875rem; color:var(--mut); padding-left:1.2rem}
+ol.refs li{margin:.45rem 0}
+.caveat{font-size:.875rem; color:var(--mut)}
+.tp{position:relative;cursor:help}.tp:hover::after{content:attr(data-tip);position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:7px;background:#16222E;color:#FFFFFF;font:500 .8125rem/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 10px;border-radius:8px;white-space:pre-line;width:max-content;max-width:300px;z-index:30;text-align:left;box-shadow:0 3px 10px rgba(0,0,0,.25)}.tp:hover{text-decoration:underline dotted;text-underline-offset:4px}
+
+footer{margin-top:clamp(3rem,8vw,4.5rem); padding-top:1.1rem; border-top:1px solid var(--rule);
+  color:var(--faint); font-size:.8125rem}
+footer p{margin:0}
+footer p.lic{margin-top:.5rem; font-size:.8125rem; line-height:1.5}
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:1rem; font-size:.875rem; margin:0 0 1.6rem}
+.lang{position:relative}
+.lang summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:.4rem; padding:.35rem .7rem;
+  border:1px solid var(--rule); border-radius:8px; background:var(--card,transparent); color:var(--ink); font-weight:600; font-size:.875rem}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"▾"; font-size:.75rem; color:var(--mut)}
+.lang[open] summary::after{content:"▴"}
+.lang ul{position:absolute; right:0; top:calc(100% + 4px); margin:0; padding:.3rem; list-style:none; background:var(--paper);
+  border:1px solid var(--rule); border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,.14); min-width:9.5rem; z-index:10}
+.lang li a{display:block; padding:.4rem .6rem; border-radius:6px; text-decoration:none; color:var(--ink); font-weight:500}
+.lang li a:hover,.lang li a:focus-visible{background:var(--card,rgba(127,127,127,.12))}
+.lang li a[aria-current]{color:var(--link); font-weight:600}
+.lang li a[aria-current]::after{content:" ✓"}
+.tright{display:flex; align-items:center; gap:.5rem}
+.sup ul{min-width:15rem; max-width:calc(100vw - 2rem)}
+@media (max-width:600px){.tright{position:relative} details.sup{position:static} .sup li a{white-space:normal!important}}
+.sup li a{white-space:nowrap}
+.sup li a{display:flex; align-items:center; gap:.5rem}
+.sup li a svg{flex:none}
+.sup li a[aria-current]::after{content:none}
+@media (max-width:480px){.sup .sl{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}}
+
+/* Contact form (dialog opened from the Contact menu) */
+dialog.cf{width:min(32rem,calc(100vw - 2rem)); border:1px solid var(--rule); border-radius:12px; padding:1.1rem 1.2rem 1rem;
+  background:var(--paper); color:var(--ink); box-shadow:0 12px 40px rgba(0,0,0,.25)}
+dialog.cf::backdrop{background:rgba(14,21,27,.45)}
+dialog.cf h2{margin:0 0 .2rem; padding:0; border:0; font-size:1.15rem; color:var(--ink); text-transform:none; letter-spacing:0; font-family:var(--sans)}
+dialog.cf p.cf-sub{margin:0 0 .8rem; color:var(--mut); font-size:.875rem}
+dialog.cf label{display:block; font-size:.875rem; font-weight:600; margin:.6rem 0 .25rem}
+dialog.cf label span{font-weight:400; color:var(--faint)}
+dialog.cf input,dialog.cf textarea{width:100%; box-sizing:border-box; font:inherit; font-size:.9375rem; color:var(--ink); background:var(--card);
+  border:1px solid var(--rule); border-radius:8px; padding:.5rem .6rem}
+dialog.cf textarea{min-height:8rem; resize:vertical}
+dialog.cf input:focus-visible,dialog.cf textarea:focus-visible{outline:2px solid var(--link); outline-offset:1px}
+dialog.cf .cf-hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+dialog.cf .cf-priv{font-size:.8125rem; color:var(--mut); margin:.7rem 0 0}
+dialog.cf .cf-row{display:flex; gap:.6rem; justify-content:flex-end; align-items:center; margin-top:.9rem; flex-wrap:wrap}
+dialog.cf button{font:inherit; font-size:.9375rem; border-radius:8px; padding:.45rem .9rem; cursor:pointer; border:1px solid var(--rule); background:var(--card); color:var(--ink)}
+dialog.cf button.cf-send{background:var(--link); border-color:var(--link); color:#fff; font-weight:600}
+dialog.cf button:disabled{opacity:.6; cursor:default}
+dialog.cf .cf-msg{margin:.7rem 0 0; font-size:.9rem}
+dialog.cf .cf-msg.ok{color:#3B8A1E}dialog.cf .cf-msg.no{color:#C0392B}
+
+/* Phones: figures that fit a phone (.ph: narrow, or stacked into panels by w/stack.js) stay in the page; each other figure becomes a card that opens it full screen */
+.fcard{display:none}
+.fr{background:#fff;border:1.5px solid var(--rule);border-radius:12px;padding:1.1rem 1rem 1rem;margin:1.4rem 0;text-align:center}.frg{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem .7rem;align-items:start}@media (max-width:600px){.frg{grid-template-columns:repeat(2,1fr)}}.frn{font-weight:700;font-size:1.05rem;color:var(--ink)}.frs{font-size:.78rem;color:#5F5E5A;min-height:1.1em}.fra{display:block;width:20px;height:44px;margin:.25rem auto}.fra line,.fra path{fill:none;stroke:#534AB7;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.fra line{stroke-dasharray:36;stroke-dashoffset:36}.fra path{opacity:0}.fre{font-size:.92rem;line-height:1.5}.fr .frn,.fr .frs,.fr .fre,.fr .frq,.fr .frb,.fr .frq2{opacity:0}.fr p{text-align:center!important;hyphens:none}.frq{margin:1rem 0 .2rem;font-size:1rem;color:#5F5E5A}.frb{margin:.1rem 0;font-size:1.35rem}.frb span{font-weight:800;letter-spacing:.06em;color:#3C3489}.frq2{margin:.6rem 0 0;font-weight:700;color:#534AB7}@keyframes frIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes frDraw{to{stroke-dashoffset:0}}@keyframes frHead{to{opacity:1}}@keyframes frFlow{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-12}}@keyframes frPop{0%{opacity:0;transform:scale(.7)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}.fr.go .frn,.fr.go .frs{animation:frIn .5s ease calc(var(--i)*.3s) forwards}.fr.go .fra line{animation:frDraw .6s ease calc(1.3s + var(--i)*.3s) forwards}.fr.go .fra path{animation:frHead .2s ease calc(1.8s + var(--i)*.3s) forwards}.fr.go .fre{animation:frIn .6s ease calc(2.1s + var(--i)*.3s) forwards}.fr.go .frq{animation:frIn .6s ease 3.6s forwards}.fr.go .frb{animation:frPop .7s ease 4.3s forwards}.fr.go .frq2{animation:frIn .6s ease 5.3s forwards}@media (prefers-reduced-motion:reduce){.fr .frn,.fr .frs,.fr .fre,.fr .frq,.fr .frb,.fr .frq2,.fra path{opacity:1!important;animation:none!important}.fra line{stroke-dashoffset:0!important;animation:none!important}}
+.acard{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--link);border-radius:10px;padding:.8rem .9rem;cursor:pointer}.acard .fi{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--link);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem}.acard .ft{display:block;font-weight:600;font-size:.95rem;line-height:1.35}.acard .fo{display:block;color:var(--link);font-size:.85rem;font-weight:600;margin-top:.2rem}
+@media (max-width:600px){
+  figure.w iframe:not(.ph){display:none!important}
+  .fcard{display:flex; align-items:center; gap:.8rem; width:100%; text-align:left; font:inherit; color:var(--ink);
+    background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--link); border-radius:10px; padding:.8rem .9rem; cursor:pointer}
+  .fcard .fi{flex:none; width:2.4rem; height:2.4rem; border-radius:50%; background:var(--link); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1rem}
+  .fcard .ft{display:block; font-weight:600; font-size:.95rem; line-height:1.35}
+  .fcard .fo{display:block; color:var(--link); font-size:.85rem; font-weight:600; margin-top:.2rem}
+}
+dialog.fx{width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:var(--paper); color:var(--ink)}
+dialog.fx::backdrop{background:rgba(14,21,27,.6)}
+dialog.fx .fxbar{display:flex; align-items:center; gap:.6rem; padding:.5rem .8rem; border-bottom:1px solid var(--rule); height:3rem; box-sizing:border-box}
+dialog.fx .fxbar b{flex:1; min-width:0; font-size:.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+dialog.fx .fxbar button{font:inherit; font-size:.9rem; font-weight:600; border:1px solid var(--rule); background:var(--card); color:var(--ink); border-radius:8px; padding:.35rem .8rem; cursor:pointer}
+dialog.fx .fxhint{font-size:.78rem; color:var(--mut); padding:.3rem .8rem; margin:0}
+/* the figure keeps its wide layout (at least 720 px) and is scaled to fit; + and − zoom it, one finger pans */
+dialog.fx .fxw{height:calc(100dvh - 5.2rem); overflow:auto; -webkit-overflow-scrolling:touch; background:#FBFCFD}
+dialog.fx .fxs{position:relative}
+dialog.fx iframe{display:block; position:absolute; left:0; top:0; width:720px; border:0; background:#FBFCFD; transform-origin:0 0}
+dialog.fx .fxbar .fxz{padding:.35rem .6rem; min-width:2.4rem}
+dialog.fx #fxzv{font-size:.78rem; color:var(--mut); min-width:2.6rem; text-align:center}
+@media (orientation:landscape){dialog.fx .fxhint{display:none} dialog.fx .fxw{height:calc(100dvh - 3rem)}}
+details.bibd>summary{list-style:none;cursor:pointer}details.bibd>summary::-webkit-details-marker{display:none}details.bibd>summary h2{display:flex;align-items:baseline;gap:.5rem}details.bibd>summary h2::after{content:'▾';margin-left:auto;font-family:var(--sans);font-size:1rem;color:var(--mut);transition:transform .2s;transform:rotate(-90deg)}details.bibd[open]>summary h2::after{transform:none}details.bibd .bibn{font-family:var(--sans);font-size:.8125rem;font-weight:500;color:var(--mut);letter-spacing:0}details.bibd>summary:hover h2{color:var(--link)}
+:where(.page) :where(p,li){text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+
+.lxb{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .5rem;margin:.6rem 0 .3rem;font-size:1.06rem;background:none;border:0;padding:0;font-family:inherit;line-height:1.3;font-weight:700;color:#6A3A96;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;text-align:left}
+.lxb:focus-visible{outline:2px solid #6A3A96;outline-offset:3px;border-radius:4px}
+.lxic{width:1.7em;height:1.7em;flex:none}
+.lxic circle{animation:lxbub 2.4s ease-in infinite}.lxic .b2{animation-delay:.8s}.lxic .b3{animation-delay:1.6s}
+@keyframes lxbub{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{opacity:.9}100%{transform:translateY(-12px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lxic circle{animation:none}}
+.lxtag{display:inline-block;white-space:nowrap;font-size:.7rem;font-weight:700;color:#FFFFFF;background:#6A3A96;border-radius:10px;padding:2px 8px;letter-spacing:.02em;text-decoration:none}
+dialog.lxd{width:min(60rem,96vw);max-height:94vh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--rule);border-radius:12px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+dialog.lxd::backdrop{background:rgba(14,21,27,.55)}
+.lxd .lxh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;background:var(--paper);border-bottom:1px solid var(--rule)}
+.lxd .lxh b{flex:1;font-family:var(--serif);font-weight:500;font-size:1.2rem;color:#6A3A96}
+.lxd .lxh button{font:inherit;font-size:.9rem;padding:.3rem .8rem;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.lxd .lxbody{padding:.4rem 1rem 1rem}
+.lxd .lxbody p{max-width:none;text-align:justify;hyphens:auto}
+.lxd h3{margin:1.2rem 0 .4rem;font-size:1.1rem}
+.lxd figure.w{margin:.6rem 0 1rem}
+.fbox{border:1px solid var(--rule);border-left:5px solid #534AB7;border-radius:8px;padding:.6rem 1rem .8rem;margin:1.4rem 0;max-width:40rem}
+.fbox h3{margin-top:.4rem}
+.ebox{border:1px solid var(--rule);border-left:5px solid #B07D12;border-radius:8px;padding:.6rem 1rem .8rem;margin:1.4rem 0;max-width:40rem}
+.ebox h3{margin-top:.4rem}
+.feq{text-align:center;font-size:1.3rem;margin:.9rem 0;line-height:1.5}.feqs svg text{font-family:inherit}
+ul.leg{list-style:disc;padding-left:1.2rem;margin:.2rem 0 1rem}
+ul.leg li{margin:.25rem 0}
+.c1{color:#534AB7}.c2{color:#0F6E56}.c3{color:#D85A30}.c4{color:#BA7517}.c5{color:#185FA5}.c6{color:#993556}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c1{color:#A39BF0}:root:not([data-theme="light"]) .c2{color:#4FC9A6}:root:not([data-theme="light"]) .c3{color:#F08A6C}:root:not([data-theme="light"]) .c4{color:#E8B25A}:root:not([data-theme="light"]) .c5{color:#6FA8EA}:root:not([data-theme="light"]) .c6{color:#E58FB0}}
+details.der{margin:.6rem 0 .2rem;font-size:.9375rem}
+#intro details.der{margin:.8rem 0 1rem}
+details.der summary{cursor:pointer;font-weight:600;color:var(--link)}
+details.der p{margin:.5rem 0 0}
+figure.w iframe.h-a00{height:690px} figure.w iframe.h-a0{height:1300px} figure.w iframe.h-a1{height:470px} figure.w iframe.h-a2{height:470px} figure.w iframe.h-a3{height:590px}
+figure.w iframe.h-a4{height:700px} figure.w iframe.h-a5{height:560px} figure.w iframe.h-a6{height:560px}
+@media (max-width:600px){figure.w iframe.h-a1{height:560px} figure.w iframe.h-a2{height:560px} figure.w iframe.h-a3{height:640px} figure.w iframe.h-a4{height:820px} figure.w iframe.h-a5{height:600px} figure.w iframe.h-a6{height:620px}}
+.c7{color:#A32D2D}.c8{color:#3B6D11}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c7{color:#F0857F}:root:not([data-theme="light"]) .c8{color:#8FCB5E}}
+figure.w iframe.h-c0{height:700px} figure.w iframe.h-c4{height:790px} figure.w iframe.h-c1{height:1090px} figure.w iframe.h-c2{height:1200px} figure.w iframe.h-c3{height:640px} figure.w iframe.h-c5{height:700px}
+ figure.w iframe.h-c6{height:920px}
+@media (max-width:600px){figure.w iframe.h-c4{height:1100px} figure.w iframe.h-c5{height:1010px} figure.w iframe.h-c1{height:900px} figure.w iframe.h-c2{height:1920px} figure.w iframe.h-c3{height:900px}}
+.bk{margin:.9rem 0;max-width:none}
+.bk h4{margin:.3rem 0 .3rem;font-family:var(--serif);font-weight:500;font-size:1.1rem}
+.bk .cpt{margin:.2rem 0 .3rem}
+.bk .feq{margin:.6rem 0}
+.bk ul.leg{margin-bottom:.4rem}
+h3.bkh{margin-top:1.8rem}
+details.bkd{border:1px solid var(--rule);border-left:5px solid #534AB7;border-radius:8px;padding:.5rem 1rem;margin:.6rem 0;scroll-margin-top:1rem}
+details.bkd>summary{cursor:pointer;font-family:var(--serif);font-weight:500;font-size:1.1rem;color:var(--link)}
+details.bkd[open]>summary{margin-bottom:.4rem}
+details.bkd .cpt{margin:.3rem 0}
+details.bkd .feq{margin:.7rem 0}
+details.bkd .ex{margin:.6rem 0 .2rem}
+details.bkd ol{margin-top:.2rem}
+.bkt{margin:1rem 0 1.2rem}
+.bkt td{font-size:.9375rem}
+.tscroll.tw.bkt td:first-child{font-weight:500}
+figure.fr{float:right;width:190px;margin:.3rem 0 .6rem 1.4rem}
+figure.sheet{max-width:460px;margin:1.4rem auto}figure.sheet img{width:100%;height:auto;display:block}figure.sheet figcaption{font-size:.8125rem;line-height:1.4;color:var(--mut);margin-top:.4rem}
+.lb{position:fixed;inset:0;z-index:2147483000;background:#1b1b1b;overflow:auto;-webkit-overflow-scrolling:touch;display:none}
+.lb.on{display:block}
+.lb img{display:block;margin:3.5rem auto 2rem;width:min(1100px,96vw);height:auto;cursor:zoom-in;background:#fff}
+.lb.full img{width:max(1600px,200vw);max-width:none;cursor:zoom-out;margin:3.5rem 1rem 2rem}
+.lb button{position:fixed;top:.6rem;right:.8rem;z-index:2147483001;width:3rem;height:3rem;border-radius:50%;border:2px solid #111;background:#fff;color:#111;font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+body.lb-open{overflow:hidden}
+figure.fr img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:4px}
+figure.fr figcaption{font-size:.8125rem;line-height:1.4;color:var(--mut);margin-top:.4rem}
+@media (max-width:600px){figure.fr{float:none;width:auto;max-width:280px;margin:1rem auto}}
+#intro::after{content:"";display:block;clear:both}
+details.hw{border:1px solid var(--rule);border-left:5px solid #8A5A3C;border-radius:8px;padding:.5rem 1rem;margin:1.2rem 0}
+details.hw>summary{font-family:var(--serif);font-weight:500;font-size:1.05rem}
+details.hw p.la{font-style:italic;color:var(--mut);margin:.8rem 0 .2rem}
+details.hw p.it{margin:0 0 .4rem}
+details.hw p.nt{font-size:.8125rem;color:var(--mut)}
+details.hw figure.fr{width:260px}
+details.hw::after{content:"";display:block;clear:both}
+.tipt{cursor:pointer}.tipt:focus-visible{outline:2px solid #534AB7;outline-offset:3px;border-radius:6px}.tipc{font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;color:#534AB7;border:1.5px solid #534AB7;border-radius:999px;padding:3px 10px;margin-left:10px;vertical-align:middle;white-space:nowrap}.tipb{position:relative;margin:4px 0 12px;padding:10px 14px 8px;border:1.5px solid #534AB7;border-radius:10px;background:#F7F6FD;box-shadow:0 4px 14px rgba(60,52,137,.12)}.tipb ol{padding-left:22px}.tipb .feq{font-size:1.02em}.tipx{position:absolute;top:6px;right:8px;border:0;background:none;font:700 17px/1 system-ui;color:#5F5E5A;cursor:pointer;padding:4px 6px}.q{font-style:italic}sup.cit{font-size:.7em;line-height:0;margin-left:1px}sup.cit a{text-decoration:none;font-weight:600}.refs li:target{background:#FFF6E5;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <a href="/">Jonathan Salerno</a>
+  <div class="tright">
+  <details class="lang sup">
+    <summary aria-label="Contatti e sostegno"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg> <span class="sl">Contatti</span></summary>
+    <ul>
+      <li><a href="/bio/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Chi sono</a></li>
+      <li><a data-contact href="mailto:info@eraofprevention.com?subject=Che%20cosa%20si%20conserva"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Segnala errori o mandami le tue idee</a></li>
+      <li><a href="https://buy.stripe.com/7sYfZh0rzgJTb9a7TG3Nm01" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg> Sostieni la cultura senza pubblicità né tracciamento</a></li>
+    </ul>
+  </details>
+
+  </div>
+</div>
+
+<header>
+  <p class="kicker"><a href="/didattica/">SUPPORTO ALLO STUDIO</a> · <a href="../">FISICA</a></p>
+  <h1>Che cosa si conserva: da Parmenide a Emmy Noether, passando da William Harvey</h1>
+</header>
+
+<section id="intro">
+  <h3>Che cos'è e a cosa serve</h3>
+  <p>Questa è una pagina di una cartella di degenza chirurgica: la scheda di un paziente in quinta giornata dopo un intervento.<br>Guardate che cosa è segnato: quanto liquido gli è entrato in vena, se beve, quanto ha mangiato, quanta urina ha fatto, se il catetere e il drenaggio sono ancora al loro posto.</p>
+  <figure class="sheet">
+    <a href="scheda-eras.jpg" class="zoom" data-full="scheda-eras.jpg"><img src="scheda-eras-web.jpg" alt="Scheda ERAS di quinta giornata post-operatoria, con le annotazioni in blu: 22/04, 2500 cc in vena, diuresi 1100 mL fino alle 12:30, catetere non rimosso" width="1000" height="1395" loading="lazy"></a>
+    <figcaption>Una scheda <b>ERAS</b> (<i>Enhanced Recovery After Surgery</i>, recupero rapido dopo la chirurgia), quinta giornata post-operatoria.<br>Fac-simile: logo tolto, annotazioni a mano riscritte al computer (in blu), alcune caselle e la diuresi cambiate.<br>Tocca l'immagine per ingrandirla; tocca di nuovo per vederla a grandezza piena, ✕ per chiudere.</figcaption>
+  </figure>
+  <p><b>Perché qualcuno ha dovuto scriverlo?</b> Perché sotto la scheda c'è un'uguaglianza semplicissima, del tipo <b>x = y</b>:</p>
+  <div class="feq feqs" style="background:#E8F5EC;border:1.5px solid #1B7A4B;border-radius:12px;padding:.4rem .6rem;max-width:36rem;margin:.9rem auto"><svg class='eqs' viewBox='0 0 600 162' role='img' aria-label='V entra uguale V esce' style='width:100%;max-width:560px;display:block;margin:2px auto'><text x='239.7' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c1' fill='currentColor'>V<tspan font-size='16' dy='6'>entra</tspan></text><ellipse cx='239.7' cy='83' rx='46.3' ry='19' fill='none' stroke-width='1.7' class='c1' stroke='currentColor'/><line x1='239.7' y1='63.0' x2='239.7' y2='42.0' stroke-width='1.5' class='c1' stroke='currentColor'/><polygon points='239.7,42.0 243.2,49.2 236.2,49.2' class='c1' fill='currentColor'/><text x='239.7' y='16' text-anchor='middle' font-size='12' font-weight='600' class='c1' fill='currentColor'>misurato: flebo, bevande, cibi</text><text x='239.7' y='33' text-anchor='middle' font-size='13' font-weight='700' class='c1' fill='currentColor'>mL in 24 h</text><text x='305.7' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>=</text><text x='366.0' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c2' fill='currentColor'>V<tspan font-size='16' dy='6'>esce</tspan></text><ellipse cx='366.0' cy='83' rx='40.6' ry='19' fill='none' stroke-width='1.7' class='c2' stroke='currentColor'/><line x1='366.0' y1='103.0' x2='366.0' y2='126.0' stroke-width='1.5' class='c2' stroke='currentColor'/><polygon points='366.0,126.0 362.5,118.8 369.5,118.8' class='c2' fill='currentColor'/><text x='366.0' y='142' text-anchor='middle' font-size='12' font-weight='600' class='c2' fill='currentColor'>misurato: urine, drenaggi, feci</text><text x='366.0' y='159' text-anchor='middle' font-size='13' font-weight='700' class='c2' fill='currentColor'>+ pelle e respiro (stimati)</text></svg><div class='eqleg' style='text-align:left;font-size:.8rem;line-height:1.4;margin:0 4px 4px'><div><b class='c1'>V<sub>entra</sub></b> = volume entrato in 24 h [L³], m³ (in reparto mL; 1 mL = 1 cm³ = 10⁻⁶ m³)</div><div><b class='c2'>V<sub>esce</sub></b> = volume uscito nelle stesse 24 h [L³], m³ (in reparto mL)</div><div style='font-weight:600;margin-top:2px'>[L³] = [L³] ✓</div></div></div>
+  <p>In un paziente in equilibrio i due lati si pareggiano.<br>Quando non si pareggiano, la differenza, <b class="c3">ΔV</b>, è il liquido rimasto dentro (o perso), e il suo segno dice da che parte sta andando il paziente.</p>
+  <ul>
+    <li><b class="c2">V<sub>esce</sub></b> &gt; <b class="c1">V<sub>entra</sub></b>, quindi <b class="c3">ΔV</b> &lt; 0: il paziente va verso la <b>disidratazione</b>.</li>
+    <li><b class="c1">V<sub>entra</sub></b> &gt; <b class="c2">V<sub>esce</sub></b>, quindi <b class="c3">ΔV</b> &gt; 0: entro una certa soglia è normale.<br>Oltre la soglia il liquido non sparisce: esce dai vasi e si raccoglie nei tessuti, ed è l'<b>edema</b>: clicca sull'animazione per vedere le sedi tipiche.</li>
+  </ul>
+  <details class="der">
+  <summary>Extra: la soglia oltre la quale preoccuparsi cambia da contesto a contesto</summary>
+  <p>In pratica la si legge sulla bilancia, perché l'acqua ha una densità di circa 1 kg/L:</p>
+  <div class="feq feqs" style="background:#E8F5EC;border:1.5px solid #1B7A4B;border-radius:12px;padding:.4rem .6rem;max-width:36rem;margin:.9rem auto"><svg class='eqs' viewBox='0 0 600 110' role='img' aria-label='delta m circa delta V per rho acqua' style='width:100%;max-width:560px;display:block;margin:2px auto'><text x='191.9' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c4' fill='currentColor'>Δm</text><ellipse cx='191.9' cy='83' rx='29.7' ry='19' fill='none' stroke-width='1.7' class='c4' stroke='currentColor'/><line x1='191.9' y1='63.0' x2='191.9' y2='42.0' stroke-width='1.5' class='c4' stroke='currentColor'/><polygon points='191.9,42.0 195.4,49.2 188.4,49.2' class='c4' fill='currentColor'/><text x='191.9' y='16' text-anchor='middle' font-size='12' font-weight='600' class='c4' fill='currentColor'>misurato: bilancia</text><text x='191.9' y='33' text-anchor='middle' font-size='13' font-weight='700' class='c4' fill='currentColor'>es. +2 kg</text><text x='241.3' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>≈</text><text x='287.3' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c3' fill='currentColor'>ΔV</text><text x='287.3' y='62' text-anchor='middle' font-size='15' font-style='italic' opacity='.55' class='c3' fill='currentColor'>x</text><text x='329.4' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>·</text><text x='391.5' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c5' fill='currentColor'>ρ<tspan font-size='16' dy='6'>acqua</tspan></text><ellipse cx='391.5' cy='83' rx='46.3' ry='19' fill='none' stroke-width='1.7' class='c5' stroke='currentColor'/><line x1='391.5' y1='63.0' x2='391.5' y2='42.0' stroke-width='1.5' class='c5' stroke='currentColor'/><polygon points='391.5,42.0 395.0,49.2 388.0,49.2' class='c5' fill='currentColor'/><text x='391.5' y='16' text-anchor='middle' font-size='12' font-weight='600' class='c5' fill='currentColor'>dalle tabelle</text><text x='391.5' y='33' text-anchor='middle' font-size='13' font-weight='700' class='c5' fill='currentColor'>1 kg/L</text></svg><div class='eqleg' style='text-align:left;font-size:.8rem;line-height:1.4;margin:0 4px 4px'><div><b class='c4'>Δm</b> = variazione del peso del paziente [M], kg</div><div><b class='c3'>ΔV</b> = liquido accumulato (incognita) [L³], L (1 L = 10⁻³ m³)</div><div><b class='c5'>ρ<sub>acqua</sub></b> = densità dell’acqua [M L⁻³], kg/L</div><div style='font-weight:600;margin-top:2px'>[M] = [L³] · [M L⁻³] ✓</div></div></div><p class="feqn" style="text-align:center;font-size:1.05rem;margin:.2rem 0 1rem"><b class="c3">ΔV</b> ≈ <b class="c4">2 kg</b> / <b class="c5">1 kg/L</b> = <b class="c3">2 L</b> di liquido trattenuto</p>
+  <ul>
+    <li><b>Dopo un intervento</b>
+      <ul><li><b style="color:#1B7A4B">✓ ok:</b> <b class="c4">Δm</b> &lt; 2,5 kg in prima giornata (SAGES)<sup class="cit"><a href="#f1">1</a></sup></li>
+      <li><b style="color:#A32D2D">✗ non ok:</b> <b class="c4">Δm</b> &gt; 2,5 kg in seconda giornata: più complicanze respiratorie e ileo (Hübner e colleghi, 2019)<sup class="cit"><a href="#f2">2</a></sup></li>
+      <li><i>perché:</i> lo stress chirurgico libera ormone antidiuretico e aldosterone, e il rene trattiene acqua e sodio</li></ul></li>
+    <li><b>Nello scompenso cardiaco</b>
+      <ul><li><b style="color:#1B7A4B">✓ ok:</b> peso stabile</li>
+      <li><b style="color:#A32D2D">✗ non ok:</b> <b class="c4">Δm</b> &gt; 2 kg in 3 giorni: avvisare il medico (Società Europea di Cardiologia)<sup class="cit"><a href="#f3">3</a></sup></li>
+      <li><i>perché:</i> il cuore non smaltisce il sangue che gli torna, e il rene trattiene acqua e sale</li></ul></li>
+    <li><b>In terapia intensiva</b>, con <b class="c5">SL%</b> = <b class="c3">ΔV<sub>cum</sub></b> / <b class="c6">m<sub>0</sub></b> · 100 (liquido accumulato nel ricovero, in % del peso d'ingresso)
+      <ul><li><b style="color:#1B7A4B">✓ ok:</b> <b class="c5">SL%</b> &lt; 10%, senza bilanci molto negativi</li>
+      <li><b style="color:#A32D2D">✗ non ok:</b> <b class="c5">SL%</b> &gt; 10%: mortalità più alta (Wang e colleghi, 2020)<sup class="cit"><a href="#f4">4</a></sup></li>
+      <li><i>perché:</i> il liquido in eccesso esce dai vasi e gonfia i tessuti, polmoni compresi</li></ul></li>
+  </ul>
+  </details>
+
+  <p>Se il conto non torna, la differenza non è svanita: è da qualche parte nel paziente, e va cercata.</p>
+
+  <figure class="w">
+    <iframe class="h-c5" src="../w/15-vasca.html" title="La vasca da 42 litri: il bilancio idrico" loading="lazy"></iframe>
+    <figcaption>L'acqua del corpo di un adulto di 70 kg, circa 42 L, come una vasca.<br>«Un giorno in pari»: escono circa 2,3 L e ne entrano altrettanti, il livello resta a 42 L e il paziente sta bene.<br>«Perdite di liquidi non reintegrate»: il liquido perso non viene rimesso e compaiono i segni della disidratazione.<br>«Fai entrare liquido in eccesso»: entrano 3 L più di quanti ne escono, e compaiono i segni del sovraccarico.<br>Valori di manuale, a riposo.<sup class="cit"><a href="#f5">5</a>,<a href="#f6">6</a></sup> <a href="../w/15-vasca.html">Apri a tutto schermo</a></figcaption>
+  </figure>
+  <div role="separator" aria-label="Cambio di argomento" style="clear:both;display:flex;align-items:center;gap:.8rem;margin:2rem 0 1.4rem;color:#534AB7;font-size:.85rem;font-weight:600;letter-spacing:.04em"><span style="flex:1;border-top:2px dashed #C9C4DA"></span>dalla corsia alla storia<span style="flex:1;border-top:2px dashed #C9C4DA"></span></div>
+  <figure class="fr">
+    <img src="harvey-1628-frontespizio.jpg" alt="Frontespizio del De motu cordis di William Harvey, Francoforte 1628" width="565" height="790" loading="lazy">
+    <figcaption>Il frontespizio del <i>De motu cordis</i>, Francoforte 1628 (<a href="https://www.archive.org/download/exercitatioanato00harv/exercitatioanato00harv_bw.pdf">facsimile su archive.org</a>).<sup class="cit"><a href="#f7">7</a></sup></figcaption>
+  </figure>
+  <p>Con questo stesso ragionamento, nel 1628, un medico inglese dimostrò che il sangue non viene fabbricato e consumato di continuo, ma gira in un circuito chiuso.<br>William Harvey lo racconta nell'<i>Exercitatio anatomica de motu cordis et sanguinis in animalibus</i><sup class="cit"><a href="#f8">8</a>,<a href="#f7">7</a></sup>, «Esercitazione anatomica sul movimento del cuore e del sangue negli animali».<br>Per quindici secoli, con Galeno, si era pensato che il sangue fosse fabbricato di continuo dal fegato e consumato dai tessuti: un circuito aperto.<br>Harvey osserva il cuore di animali vivi e fa un'ipotesi: ogni battito è uno svuotamento.<br>Poi fa un conto.</p>
+  <ol>
+    <li>A ogni battito il cuore spinge nell'arteria almeno <span class="q">«una dramma di sangue»</span> (<i class="q">drachmam unam sanguinis</i>)<sup class="cit"><a href="#f8">8</a></sup>: circa 4 g, cioè circa 4 mL.<br>Nella realtà è molto di più, circa 70 mL<sup class="cit"><a href="#f5">5</a></sup>, ma lo si scoprirà più tardi.</li>
+    <li><span class="q">«Il cuore in mezz'ora fa più di mille battiti»</span> (<i class="q">cor una semihora plusquam mille pulsus facit</i>)<sup class="cit"><a href="#f8">8</a></sup>.<br>In un giorno ci sono 48 mezz'ore: <b class="c2">n</b> = 1000 · 48 = <b class="c2">48.000</b> battiti.</li>
+    <li>Il sangue spinto ai tessuti in un giorno:
+      <div class="feq tipt" style="background:#E8F5EC;border:1.5px solid #1B7A4B;border-radius:12px;padding:.5rem 1rem;max-width:36rem;margin:.9rem auto;padding:.4rem .6rem" tabindex="0" role="button" aria-expanded="false" aria-controls="tipCO"><svg class='eqs' viewBox='0 0 600 162' role='img' aria-label='V giorno uguale V battito per n' style='width:100%;max-width:560px;display:block;margin:2px auto'><text x='191.7' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c3' fill='currentColor'>V<tspan font-size='16' dy='6'>giorno</tspan></text><text x='191.7' y='62' text-anchor='middle' font-size='15' font-style='italic' opacity='.55' class='c3' fill='currentColor'>x</text><text x='260.8' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>=</text><text x='335.7' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c1' fill='currentColor'>V<tspan font-size='16' dy='6'>battito</tspan></text><ellipse cx='335.7' cy='83' rx='55.2' ry='19' fill='none' stroke-width='1.7' class='c1' stroke='currentColor'/><line x1='335.7' y1='63.0' x2='335.7' y2='42.0' stroke-width='1.5' class='c1' stroke='currentColor'/><polygon points='335.7,42.0 339.2,49.2 332.2,49.2' class='c1' fill='currentColor'/><text x='335.7' y='16' text-anchor='middle' font-size='12' font-weight='600' class='c1' fill='currentColor'>Harvey: «una dramma»</text><text x='335.7' y='33' text-anchor='middle' font-size='13' font-weight='700' class='c1' fill='currentColor'>≈ 4 mL</text><text x='406.7' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>·</text><text x='440.1' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c2' fill='currentColor'>n</text><ellipse cx='440.1' cy='83' rx='17.7' ry='19' fill='none' stroke-width='1.7' class='c2' stroke='currentColor'/><line x1='440.1' y1='103.0' x2='440.1' y2='126.0' stroke-width='1.5' class='c2' stroke='currentColor'/><polygon points='440.1,126.0 436.6,118.8 443.6,118.8' class='c2' fill='currentColor'/><text x='440.1' y='142' text-anchor='middle' font-size='12' font-weight='600' class='c2' fill='currentColor'>contati: 1000 a mezz’ora · 48</text><text x='440.1' y='159' text-anchor='middle' font-size='13' font-weight='700' class='c2' fill='currentColor'>48.000 battiti</text></svg><div class='eqleg' style='text-align:left;font-size:.8rem;line-height:1.4;margin:0 4px 4px'><div><b class='c3'>V<sub>giorno</sub></b> = sangue spinto nelle arterie in un giorno (incognita) [L³], m³ (qui in L; 1 L = 10⁻³ m³)</div><div><b class='c1'>V<sub>battito</sub></b> = volume spinto a ogni battito [L³], m³ (qui in mL; 1 mL = 10⁻⁶ m³)</div><div><b class='c2'>n</b> = battiti in un giorno [adimensionale]</div><div style='font-weight:600;margin-top:2px'>[L³] = [L³] · [1] ✓</div></div><span class="tipc" style="display:inline-block;margin:2px 0 4px">oggi diremmo… ▾</span></div>
+      <div class="tipb" id="tipCO" hidden><button type="button" class="tipx" aria-label="Chiudi">✕</button>
+        <p>Oggi diremmo che la gittata cardiaca, di norma riferita al minuto, è:</p><svg class='eqs' viewBox='0 0 600 162' role='img' aria-label='CO uguale SV per HR' style='width:100%;max-width:560px;display:block;margin:2px auto'><text x='211.8' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c4' fill='currentColor'>CO</text><text x='211.8' y='62' text-anchor='middle' font-size='15' font-style='italic' opacity='.55' class='c4' fill='currentColor'>x</text><text x='257.9' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>=</text><text x='303.9' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c1' fill='currentColor'>SV</text><ellipse cx='303.9' cy='83' rx='26.4' ry='19' fill='none' stroke-width='1.7' class='c1' stroke='currentColor'/><line x1='303.9' y1='63.0' x2='303.9' y2='42.0' stroke-width='1.5' class='c1' stroke='currentColor'/><polygon points='303.9,42.0 307.4,49.2 300.4,49.2' class='c1' fill='currentColor'/><text x='303.9' y='16' text-anchor='middle' font-size='12' font-weight='600' class='c1' fill='currentColor'>ecocardiogramma</text><text x='303.9' y='33' text-anchor='middle' font-size='13' font-weight='700' class='c1' fill='currentColor'>≈ 70 mL</text><text x='346.0' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>·</text><text x='388.2' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c5' fill='currentColor'>HR</text><ellipse cx='388.2' cy='83' rx='26.4' ry='19' fill='none' stroke-width='1.7' class='c5' stroke='currentColor'/><line x1='388.2' y1='103.0' x2='388.2' y2='126.0' stroke-width='1.5' class='c5' stroke='currentColor'/><polygon points='388.2,126.0 384.7,118.8 391.6,118.8' class='c5' fill='currentColor'/><text x='388.2' y='142' text-anchor='middle' font-size='12' font-weight='600' class='c5' fill='currentColor'>contata al polso</text><text x='388.2' y='159' text-anchor='middle' font-size='13' font-weight='700' class='c5' fill='currentColor'>≈ 70 /min</text></svg><div class='eqleg' style='text-align:left;font-size:.8rem;line-height:1.4;margin:0 4px 4px'><div><b class='c4'>CO</b> = gittata cardiaca, <b>CO</b> (cardiac output) (incognita) [L³ T⁻¹], m³/s (in clinica L/min)</div><div><b class='c1'>SV</b> = gittata sistolica, <b>SV</b> (stroke volume): il nostro V battito [L³], m³ (in clinica mL)</div><div><b class='c5'>HR</b> = frequenza cardiaca, <b>HR</b> (heart rate) [T⁻¹], s⁻¹ (in clinica battiti/min)</div><div style='font-weight:600;margin-top:2px'>[L³ T⁻¹] = [L³] · [T⁻¹] ✓</div></div><p class="feqn" style="text-align:center;font-size:1.05rem;margin:.2rem 0 1rem"><b class="c4">CO</b> ≈ <b class="c1">70 mL</b> · <b class="c5">70/min</b> ≈ <b class="c4">5 L/min</b></p>
+        <p>Per passare alla scala giornaliera basta moltiplicare per 1440 (24 · 60 minuti): ottengo i litri pompati in un giorno.<br>A riposo: <b class="c4">5 L/min</b> · 1440 min ≈ <b class="c3">7200 L</b><sup class="cit"><a href="#f5">5</a></sup>.</p>
+      </div>
+      
+      <b class="c3">V<sub>giorno</sub></b> = <b class="c1">4 mL</b> · <b class="c2">48.000</b> = 192.000 mL ≈ <b class="c3">192 L</b>: quasi 200 litri al giorno.</li>
+    <li>Nel modello di Galeno i tessuti consumano il sangue, e il fegato dovrebbe fabbricarne altrettanto dal cibo: quasi 200 litri al giorno.<br>È irrealistico: per Harvey è una quantità tale che <span class="q">«non può essere fornita da ciò che si mangia»</span> (<i class="q">ab assumptis suppeditari non possit</i>)<sup class="cit"><a href="#f8">8</a></sup>.</li>
+    <li>Quindi il sangue non viene consumato: torna al cuore. Il circuito deve essere chiuso.</li>
+  </ol>
+</section>
+
+<figure class="w">
+  <iframe class="h-c0" src="../w/13-harvey.html" title="Da Galeno a Harvey: il conto che chiude il circuito" loading="lazy"></iframe>
+  <figcaption>Il circuito aperto di Galeno, che cosa vede Harvey negli animali vivi, l'ipotesi, i conti, il laccio sul braccio, l'esperimento delle valvole passo per passo e il circuito chiuso, con il tassello di Malpighi.<sup class="cit"><a href="#f9">9</a>,<a href="#f10">10</a></sup><br>Vai avanti con «avanti ▶». <a href="../w/13-harvey.html">Apri a tutto schermo</a></figcaption>
+</figure>
+
+<details class="der hw">
+  <summary>Le parole di Harvey: il capitolo IX del <i>De motu cordis</i> (1628)</summary>
+  <figure class="fr"><img src="harvey-1628-cap9.jpg" alt="Pagina del capitolo IX del De motu cordis, edizione del 1628" width="625" height="771" loading="lazy"><figcaption>La pagina del 1628, dal facsimile dell'edizione del tricentenario (Leake, 1928)<sup class="cit"><a href="#f7">7</a></sup>, <a href="https://www.archive.org/download/exercitatioanato00harv/exercitatioanato00harv_bw.pdf">consultabile su archive.org</a>.</figcaption></figure>
+  <p class="la">Primum continue &amp; continenter, sanguinem è vena cava in arterias, in tanta copia, transmitti, pulsu cordis, ut <b>ab assumptis suppeditari non possit</b>, &amp; adeo ut tota massa brevi tempore illinc pertranseat.</p>
+  <p class="it">Primo: che il sangue passa di continuo, senza interruzione, dalla vena cava nelle arterie, spinto dal battito del cuore, in quantità tanto grande che <b>non può essere fornito da ciò che si mangia</b>, e tale che tutta la massa del sangue vi passa in breve tempo.</p>
+  <p class="la">Supponamus (vel cogitatione, vel experimento) quantum sanguinis sinister ventriculus in dilatatione (quum repletus sit) contineat, sive ℥ ij, sive ℥ iij, sive ℥ j ß: ego in mortuo reperi ultra ℥ ij.</p>
+  <p class="it">Supponiamo, col ragionamento o con l'esperimento, quanto sangue contenga il ventricolo sinistro dilatato, quando è pieno: due once, tre once o un'oncia e mezza (circa 60, 90 o 45 g).<br>Io in un cadavere ne ho trovate più di due.</p>
+  <p class="la">[…] verisimili coniectura ponere liceat, in arteriam immitti partem vel quartam vel quintam vel sextam, &amp; minimum octavam.</p>
+  <p class="it">[…] con una congettura verosimile si può porre che nell'arteria venga spinta la quarta, la quinta o la sesta parte, e come minimo l'ottava.</p>
+  <p class="la">Ita in homine, protrudi singulis cordis pulsibus supponamus unciam semis, vel drachmas tres, vel drachmam unam sanguinis, quae propter impedimentum valvularum in cor remeare non potest.</p>
+  <p class="it">Così nell'uomo supponiamo che a ogni battito del cuore vengano spinte mezza oncia (circa 15 g), o tre dramme (circa 11 g), o una dramma (circa 4 g) di sangue, che per l'ostacolo delle valvole non può tornare nel cuore.</p>
+  <p class="la">Cor una semihora plusquam mille pulsus facit, imo in aliquibus, &amp; aliquando, bis, ter, vel quater mille.</p>
+  <p class="it">Il cuore in mezz'ora fa più di mille battiti, anzi in alcuni, e talvolta, due, tre o quattromila.</p>
+  <p class="nt">Trascrizione con grafia normalizzata (<i>s</i> lunga, <i>u</i>/<i>v</i>); ℥ è il segno dell'oncia, ß significa «e mezza».<br>I grammi sono approssimati con l'oncia di circa 30 g e la dramma, un ottavo d'oncia, di circa 4 g.<br>Traduzione mia.<sup class="cit"><a href="#f8">8</a>,<a href="#f7">7</a></sup> Il testo completo, in facsimile latino e in traduzione inglese, è <a href="https://www.archive.org/download/exercitatioanato00harv/exercitatioanato00harv_bw.pdf">su archive.org</a>.</p>
+</details>
+
+<div role="separator" aria-hidden="true" style="clear:both;border-top:2px dashed #C9C4DA;margin:2rem 0 1.4rem"></div>
+<p>Pochi anni prima, a Padova, Santorio Santorio aveva fatto un bilancio simile su sé stesso: per anni visse su una sedia appesa a una stadera, pesando cibo, bevande, urine e feci.<br>Il suo è un bilancio di <b>massa</b>, non di volume: la stadera pesa, non misura litri.<br>Riferito a un giorno, il conto atteso è questo:</p>
+<div class="feq feqs" style="background:#E8F5EC;border:1.5px solid #1B7A4B;border-radius:12px;padding:.4rem .6rem;max-width:36rem;margin:.9rem auto"><svg class='eqs' viewBox='0 0 600 162' role='img' aria-label='m in uguale m out più delta m' style='width:100%;max-width:560px;display:block;margin:2px auto'><text x='192.7' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c1' fill='currentColor'>m<tspan font-size='16' dy='6'>in</tspan></text><ellipse cx='192.7' cy='83' rx='29.9' ry='19' fill='none' stroke-width='1.7' class='c1' stroke='currentColor'/><line x1='192.7' y1='63.0' x2='192.7' y2='42.0' stroke-width='1.5' class='c1' stroke='currentColor'/><polygon points='192.7,42.0 196.2,49.2 189.2,49.2' class='c1' fill='currentColor'/><text x='192.7' y='16' text-anchor='middle' font-size='12' font-weight='600' class='c1' fill='currentColor'>pesato: cibo e bevande</text><text x='192.7' y='33' text-anchor='middle' font-size='13' font-weight='700' class='c1' fill='currentColor'>8 libbre</text><text x='242.3' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>=</text><text x='300.2' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c2' fill='currentColor'>m<tspan font-size='16' dy='6'>out</tspan></text><ellipse cx='300.2' cy='83' rx='38.2' ry='19' fill='none' stroke-width='1.7' class='c2' stroke='currentColor'/><line x1='300.2' y1='103.0' x2='300.2' y2='126.0' stroke-width='1.5' class='c2' stroke='currentColor'/><polygon points='300.2,126.0 296.7,118.8 303.7,118.8' class='c2' fill='currentColor'/><text x='300.2' y='142' text-anchor='middle' font-size='12' font-weight='600' class='c2' fill='currentColor'>pesato: urine e feci</text><text x='300.2' y='159' text-anchor='middle' font-size='13' font-weight='700' class='c2' fill='currentColor'>3 libbre</text><text x='358.1' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>+</text><text x='407.5' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c4' fill='currentColor'>Δm</text><ellipse cx='407.5' cy='83' rx='29.7' ry='19' fill='none' stroke-width='1.7' class='c4' stroke='currentColor'/><line x1='407.5' y1='63.0' x2='407.5' y2='42.0' stroke-width='1.5' class='c4' stroke='currentColor'/><polygon points='407.5,42.0 411.0,49.2 404.0,49.2' class='c4' fill='currentColor'/><text x='407.5' y='16' text-anchor='middle' font-size='12' font-weight='600' class='c4' fill='currentColor'>stadera: peso stabile</text><text x='407.5' y='33' text-anchor='middle' font-size='13' font-weight='700' class='c4' fill='currentColor'>0</text></svg><div class='eqleg' style='text-align:left;font-size:.8rem;line-height:1.4;margin:0 4px 4px'><div><b class='c1'>m<sub>in</sub></b> = massa entrata in un giorno [M], kg (qui in libbre venete; 1 libbra ≈ 0,301 kg)</div><div><b class='c2'>m<sub>out</sub></b> = massa uscita in modo visibile [M], kg</div><div><b class='c4'>Δm</b> = variazione del peso del corpo nel giorno [M], kg</div><div style='font-weight:600;margin-top:2px'>[M] = [M] + [M] ✓</div></div></div><p class="feqn" style="text-align:center;font-size:1.05rem;margin:.2rem 0 1rem"><b class="c1">8</b> ≠ <b class="c2">3</b> + <b class="c4">0</b>: <b>il conto non torna</b>, mancano 5 libbre (circa 1,5 kg)<sup class="cit"><a href="#f11">11</a>,<a href="#f12">12</a></sup></p>
+<p>Santorio aggiunge allora un termine che non si vede:</p>
+<div class="feq tipt" style="background:#E8F5EC;border:1.5px solid #1B7A4B;border-radius:12px;padding:.5rem 1rem;max-width:36rem;margin:.9rem auto;padding:.4rem .6rem" tabindex="0" role="button" aria-expanded="false" aria-controls="tipSan"><svg class='eqs' viewBox='0 0 600 162' role='img' aria-label='m in uguale m out più delta m più m pi' style='width:100%;max-width:560px;display:block;margin:2px auto'><text x='143.1' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c1' fill='currentColor'>m<tspan font-size='16' dy='6'>in</tspan></text><ellipse cx='143.1' cy='83' rx='29.9' ry='19' fill='none' stroke-width='1.7' class='c1' stroke='currentColor'/><line x1='143.1' y1='63.0' x2='143.1' y2='42.0' stroke-width='1.5' class='c1' stroke='currentColor'/><polygon points='143.1,42.0 146.6,49.2 139.6,49.2' class='c1' fill='currentColor'/><text x='143.1' y='16' text-anchor='middle' font-size='12' font-weight='600' class='c1' fill='currentColor'>pesato</text><text x='143.1' y='33' text-anchor='middle' font-size='13' font-weight='700' class='c1' fill='currentColor'>8 libbre</text><text x='192.7' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>=</text><text x='250.6' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c2' fill='currentColor'>m<tspan font-size='16' dy='6'>out</tspan></text><ellipse cx='250.6' cy='83' rx='38.2' ry='19' fill='none' stroke-width='1.7' class='c2' stroke='currentColor'/><line x1='250.6' y1='103.0' x2='250.6' y2='126.0' stroke-width='1.5' class='c2' stroke='currentColor'/><polygon points='250.6,126.0 247.1,118.8 254.1,118.8' class='c2' fill='currentColor'/><text x='250.6' y='142' text-anchor='middle' font-size='12' font-weight='600' class='c2' fill='currentColor'>pesato</text><text x='250.6' y='159' text-anchor='middle' font-size='13' font-weight='700' class='c2' fill='currentColor'>3 libbre</text><text x='308.5' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>+</text><text x='357.9' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c4' fill='currentColor'>Δm</text><ellipse cx='357.9' cy='83' rx='29.7' ry='19' fill='none' stroke-width='1.7' class='c4' stroke='currentColor'/><line x1='357.9' y1='63.0' x2='357.9' y2='42.0' stroke-width='1.5' class='c4' stroke='currentColor'/><polygon points='357.9,42.0 361.4,49.2 354.4,49.2' class='c4' fill='currentColor'/><text x='357.9' y='16' text-anchor='middle' font-size='12' font-weight='600' class='c4' fill='currentColor'>stadera</text><text x='357.9' y='33' text-anchor='middle' font-size='13' font-weight='700' class='c4' fill='currentColor'>0</text><text x='407.3' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>+</text><text x='456.9' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c6' fill='currentColor'>m<tspan font-size='16' dy='6'>pi</tspan></text><text x='456.9' y='62' text-anchor='middle' font-size='15' font-style='italic' opacity='.55' class='c6' fill='currentColor'>x</text></svg><div class='eqleg' style='text-align:left;font-size:.8rem;line-height:1.4;margin:0 4px 4px'><div><b class='c6'>m<sub>pi</sub></b> = massa persa senza vedersi, con pelle e respiro: la perspiratio insensibilis (incognita) [M], kg</div><div><b class='c1'>m<sub>in</sub>, m<sub>out</sub>, Δm</b> = come sopra [M], kg</div><div style='font-weight:600;margin-top:2px'>[M] = [M] + [M] + [M] + [M] ✓</div></div><span class="tipc" style="display:inline-block;margin:2px 0 4px">oggi diremmo… ▾</span></div>
+<div class="tipb" id="tipSan" hidden><button type="button" class="tipx" aria-label="Chiudi">✕</button>
+  <p>Oggi diremmo, grazie ai lavori di Atwater e Rosa e a <a href="#" class="wlk" data-href="../w/13-harvey.html#anim=atw" data-title="Atwater e Rosa: il bilancio completo dell’uomo">il loro straordinario calorimetro</a>:</p>
+  <svg class="tipsvg" viewBox="0 0 660 190" role="img" aria-label="Il bilancio di massa di oggi: m in, cioè cibo, bevande e ossigeno, è uguale a m out, cioè feci, urine e sudore, più la variazione di peso, più m pi, cioè l'acqua del perspirato e del respiro e la CO2 del respiro"><defs><marker id="ar534AB7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#534AB7"/></marker><marker id="ar0F6E56" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F6E56"/></marker><marker id="arBA7517" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#BA7517"/></marker><marker id="ar993556" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#993556"/></marker></defs><ellipse cx="70" cy="46" rx="40" ry="28" fill="#FFFFFF" stroke="#534AB7" stroke-width="2.5"/><text x="70" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#534AB7">m<tspan font-size="15" dy="5">in</tspan></text><text x="140" y="54" text-anchor="middle" font-size="26" fill="#16222E">=</text><ellipse cx="235" cy="46" rx="40" ry="28" fill="#FFFFFF" stroke="#0F6E56" stroke-width="2.5"/><text x="235" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#0F6E56">m<tspan font-size="15" dy="5">out</tspan></text><text x="320" y="54" text-anchor="middle" font-size="26" fill="#16222E">+</text><ellipse cx="395" cy="46" rx="40" ry="28" fill="#FFFFFF" stroke="#BA7517" stroke-width="2.5"/><text x="395" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#BA7517">Δm<tspan font-size="15" dy="5"></tspan></text><text x="470" y="54" text-anchor="middle" font-size="26" fill="#16222E">+</text><ellipse cx="560" cy="46" rx="40" ry="28" fill="#FFFFFF" stroke="#993556" stroke-width="2.5"/><text x="560" y="54" text-anchor="middle" font-size="24" font-weight="700" fill="#993556">m<tspan font-size="15" dy="5">pi</tspan></text><line x1="58" y1="76" x2="30" y2="138" stroke="#534AB7" stroke-width="2" marker-end="url(#ar534AB7)"/><line x1="82" y1="76" x2="112" y2="138" stroke="#534AB7" stroke-width="2" marker-end="url(#ar534AB7)"/><text x="30" y="160" text-anchor="middle" font-size="16" font-weight="600" fill="#16222E">cibo e</text><text x="30" y="179" text-anchor="middle" font-size="13" fill="#5F5E5A">bevande</text><text x="112" y="160" text-anchor="middle" font-size="16" font-weight="600" fill="#16222E">O₂</text><text x="112" y="179" text-anchor="middle" font-size="13" fill="#5F5E5A">dall'aria</text><line x1="218" y1="76" x2="175" y2="138" stroke="#0F6E56" stroke-width="2" marker-end="url(#ar0F6E56)"/><line x1="235" y1="76" x2="235" y2="138" stroke="#0F6E56" stroke-width="2" marker-end="url(#ar0F6E56)"/><line x1="252" y1="76" x2="295" y2="138" stroke="#0F6E56" stroke-width="2" marker-end="url(#ar0F6E56)"/><text x="175" y="160" text-anchor="middle" font-size="16" font-weight="600" fill="#16222E">feci</text><text x="235" y="160" text-anchor="middle" font-size="16" font-weight="600" fill="#16222E">urine</text><text x="295" y="160" text-anchor="middle" font-size="16" font-weight="600" fill="#16222E">sudore</text><line x1="395" y1="76" x2="395" y2="138" stroke="#BA7517" stroke-width="2" marker-end="url(#arBA7517)"/><text x="395" y="160" text-anchor="middle" font-size="16" font-weight="600" fill="#16222E">variazione</text><text x="395" y="179" text-anchor="middle" font-size="13" fill="#5F5E5A">ponderale</text><line x1="545" y1="76" x2="515" y2="138" stroke="#993556" stroke-width="2" marker-end="url(#ar993556)"/><line x1="575" y1="76" x2="610" y2="138" stroke="#993556" stroke-width="2" marker-end="url(#ar993556)"/><text x="515" y="160" text-anchor="middle" font-size="16" font-weight="600" fill="#16222E">H₂O</text><text x="515" y="179" text-anchor="middle" font-size="13" fill="#5F5E5A">perspirato e respiro</text><text x="612" y="160" text-anchor="middle" font-size="16" font-weight="600" fill="#16222E">CO₂</text><text x="612" y="179" text-anchor="middle" font-size="13" fill="#5F5E5A">respiro</text></svg>
+  <p class="feq"><b class="c1">m<sub>in</sub></b> = <b class="c2">m<sub>out</sub></b> + <b class="c4">Δm</b> + <b class="c6">m<sub>H₂O</sub></b> + <b class="c6">m<sub>CO₂</sub></b></p>
+  <p>A sinistra entra anche l'O₂, che Santorio non poteva pesare.<br>Così il suo termine invisibile si apre in due: l'acqua che evapora da pelle e respiro, e la CO₂ che esce col respiro.</p>
+</div>
+<p class="feqn" style="text-align:center;font-size:1.05rem;margin:.2rem 0 1rem"><b class="c6">m<sub>pi</sub></b> = <b class="c1">8</b> − <b class="c2">3</b> − <b class="c4">0</b> = <b class="c6">5 libbre</b> ≈ 1,5 kg al giorno (<i>Ars de statica medicina</i>, Venezia 1614, sezione I, aforisma VI)<sup class="cit"><a href="#f12">12</a>,<a href="#f13">13</a></sup></p>
+
+<figure class="w">
+  <iframe class="h-c4" src="../w/14-santorio.html" title="La sedia-bilancia di Santorio" loading="lazy"></iframe>
+  <figcaption>Santorio sulla sedia-bilancia: entrano 8 libbre (circa 2,4 kg), ne escono 3 che si vedono (circa 0,9 kg), e la bilancia torna comunque al peso di partenza.<br>La nota di rigore nell'animazione: Tandukar, 2018.<sup class="cit"><a href="#f14">14</a></sup> <a href="../w/14-santorio.html">Apri a tutto schermo</a></figcaption>
+</figure>
+<div role="separator" aria-hidden="true" style="clear:both;border-top:2px dashed #C9C4DA;margin:2rem 0 1.4rem"></div>
+<p>Quasi tre secoli dopo, il conto di Santorio viene chiuso.<br>Wilbur Olin Atwater (statunitense, 1844–1907, chimico della nutrizione) ed Edward Bennett Rosa (statunitense, 1861–1921, fisico) costruiscono alla Wesleyan University una camera in cui un uomo vive per giorni: pesano tutto quello che entra e che esce, gas compresi, e misurano il calore che produce (<i>A new respiration calorimeter and experiments on the conservation of energy in the human body</i>, 1899)<sup class="cit"><a href="#f15">15</a></sup>.<br>La novità è fare insieme due bilanci: quello di <b>massa</b> e quello di <b>energia</b>.</p>
+<figure class="w">
+  <iframe class="h-c6" src="../w/13-harvey.html#anim=atw&amp;solo" title="Atwater e Rosa: il bilancio completo dell’uomo" loading="lazy"></iframe>
+  <figcaption><a href="../w/13-harvey.html#anim=atw&amp;solo">Apri a tutto schermo</a></figcaption>
+</figure>
+<p><b>Un filo rosso.</b> Notiamo un filo rosso importantissimo, un impianto logico che accomuna Harvey, Santorio e il lavoro di tutti i giorni in un normalissimo reparto di degenza chirurgica: il <b>bilancio</b>.<br>Idrico, come nella scheda del paziente; energetico, come nelle calorie che mangia e che consuma; e in fisica ne esistono altri, per la quantità di moto e per la carica elettrica.<br>Su che cosa si regge un bilancio? Sulla <b>conservazione</b> di una quantità. Il solo atto di scrivere <b class="c1">V<sub>entra</sub></b> = <b class="c2">V<sub>esce</sub></b> presuppone che la quantità sia «contabilizzabile»: che non possa apparire o scomparire dal nulla senza una ragione fisica precisa.</p>
+<div class="fr" id="frbox">
+ <div class="frg"><div class="frc" style="--i:0"><div class="frn">ERAS</div><div class="frs">oggi, in reparto</div><svg class="fra" viewBox="0 0 20 44" aria-hidden="true"><line x1="10" y1="2" x2="10" y2="36"/><path d="M4 30 L10 40 L16 30"/></svg><div class="fre"><b class="c1">V<sub>entra</sub></b> = <b class="c2">V<sub>esce</sub></b></div></div><div class="frc" style="--i:1"><div class="frn">Harvey</div><div class="frs">1628</div><svg class="fra" viewBox="0 0 20 44" aria-hidden="true"><line x1="10" y1="2" x2="10" y2="36"/><path d="M4 30 L10 40 L16 30"/></svg><div class="fre"><b class="c3">V<sub>giorno</sub></b> = <b class="c1">V<sub>battito</sub></b> · <b class="c2">n</b></div></div><div class="frc" style="--i:2"><div class="frn">Santorio</div><div class="frs">1614</div><svg class="fra" viewBox="0 0 20 44" aria-hidden="true"><line x1="10" y1="2" x2="10" y2="36"/><path d="M4 30 L10 40 L16 30"/></svg><div class="fre"><b class="c1">m<sub>in</sub></b> = <b class="c2">m<sub>out</sub></b> + <b class="c4">Δm</b> + <b class="c6">m<sub>pi</sub></b></div></div><div class="frc" style="--i:3"><div class="frn">Atwater e Rosa</div><div class="frs">1899</div><svg class="fra" viewBox="0 0 20 44" aria-hidden="true"><line x1="10" y1="2" x2="10" y2="36"/><path d="M4 30 L10 40 L16 30"/></svg><div class="fre"><b class="c1">m<sub>in</sub></b> = <b class="c2">m<sub>out</sub></b> ± <b class="c4">Δm</b><br><b style="color:#8D6E4A">E<sub>chim</sub></b> = <b style="color:#B3541E">Q</b> + <b style="color:#2E7D8C">W</b> ± <b class="c4">ΔE<sub>scorte</sub></b></div></div></div>
+ <p class="frq">Che cosa hanno in comune?</p>
+ <p class="frb">Sono <span>BILANCI</span>.</p>
+ <p class="frq2">Ma da dove viene quest’idea?</p>
+</div>
+<p>Tutto parte molti secoli fa, nel V secolo a.C., da un filosofo di Elea (l'odierna Velia, nel comune di Ascea, in provincia di Salerno): Parmenide.</p>
+
+
+
+<figure class="w">
+  <iframe class="h-c1" src="../w/10-bilancio.html" title="Il filo del bilancio: che cosa si conserva" loading="lazy"></iframe>
+  <figcaption>Quattro atti: lo stesso camino visto con lenti diverse, dal divieto di Parmenide al numero di Emmy Noether<sup class="cit"><a href="#f16">16</a>–<a href="#f30">30</a></sup>. Clicca su un nome per sapere chi era.<br><a href="../w/10-bilancio.html">Apri a tutto schermo</a></figcaption>
+</figure>
+
+<section id="conclusione">
+  <h2>Conclusione: due facce della stessa medaglia</h2>
+  <p>Il <b>bilancio di massa</b> e il <b>bilancio di energia</b> sono due facce della stessa medaglia.<br>Lavoisier conta la materia, Joule e Helmholtz l'energia, Atwater li mette insieme sull'uomo: ciò che entra deve uscire, o restare dentro.<br>Se il conto non torna, manca qualcosa da cercare.</p>
+  <h3>E in medicina, oggi?</h3>
+  <p>Li usiamo ogni giorno, spesso senza nominarli.</p>
+  <ol>
+    <li><b>Il gamblegramma.</b> Si deve a <b>James Lawder Gamble</b> (Stati Uniti; 1883–1959; pediatra e fisiologo; <i>Chemical anatomy, physiology and pathology of extracellular fluid</i>)<sup class="cit"><a href="#f31">31</a>,<a href="#f32">32</a></sup>.<br>Due colonne affiancate: i cationi del plasma da una parte, gli anioni dall'altra.<br>Devono avere la stessa altezza, perché si conserva la <b>carica</b> (elettroneutralità):
+      <div class="feq feqs" style="background:#E8F5EC;border:1.5px solid #1B7A4B;border-radius:12px;padding:.4rem .6rem;max-width:36rem;margin:.9rem auto"><svg class='eqs' viewBox='0 0 600 110' role='img' aria-label='somma cationi uguale somma anioni' style='width:100%;max-width:560px;display:block;margin:2px auto'><text x='210.8' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c1' fill='currentColor'>Σ cationi</text><ellipse cx='210.8' cy='83' rx='78.2' ry='19' fill='none' stroke-width='1.7' class='c1' stroke='currentColor'/><line x1='210.8' y1='63.0' x2='210.8' y2='42.0' stroke-width='1.5' class='c1' stroke='currentColor'/><polygon points='210.8,42.0 214.3,49.2 207.4,49.2' class='c1' fill='currentColor'/><text x='210.8' y='16' text-anchor='middle' font-size='12' font-weight='600' class='c1' fill='currentColor'>misurati nel plasma</text><text x='210.8' y='33' text-anchor='middle' font-size='13' font-weight='700' class='c1' fill='currentColor'>Na⁺, K⁺, Ca²⁺, Mg²⁺</text><text x='308.7' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>=</text><text x='397.8' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c2' fill='currentColor'>Σ anioni</text><ellipse cx='397.8' cy='83' rx='69.5' ry='19' fill='none' stroke-width='1.7' class='c2' stroke='currentColor'/><line x1='397.8' y1='63.0' x2='397.8' y2='42.0' stroke-width='1.5' class='c2' stroke='currentColor'/><polygon points='397.8,42.0 401.3,49.2 394.4,49.2' class='c2' fill='currentColor'/><text x='397.8' y='16' text-anchor='middle' font-size='12' font-weight='600' class='c2' fill='currentColor'>misurati e non misurati</text><text x='397.8' y='33' text-anchor='middle' font-size='13' font-weight='700' class='c2' fill='currentColor'>Cl⁻, HCO₃⁻, proteine…</text></svg><div class='eqleg' style='text-align:left;font-size:.8rem;line-height:1.4;margin:0 4px 4px'><div><b class='c1'>Σ cationi</b> = somma delle cariche positive per litro di plasma [N L⁻³], mEq/L</div><div><b class='c2'>Σ anioni</b> = somma delle cariche negative per litro di plasma [N L⁻³], mEq/L</div><div style='font-weight:600;margin-top:2px'>[N L⁻³] = [N L⁻³] ✓</div></div></div>
+    </li>
+    <li><b>L'anion gap.</b> È il gamblegramma ridotto a un numero: si misurano solo gli ioni principali, e la differenza sono gli anioni che non misuriamo (soprattutto l'albumina).
+      <div class="feq feqs" style="background:#E8F5EC;border:1.5px solid #1B7A4B;border-radius:12px;padding:.4rem .6rem;max-width:36rem;margin:.9rem auto"><svg class='eqs' viewBox='0 0 600 162' role='img' aria-label='AG uguale sodio meno cloro più bicarbonato' style='width:100%;max-width:560px;display:block;margin:2px auto'><text x='92.9' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c3' fill='currentColor'>AG</text><text x='92.9' y='62' text-anchor='middle' font-size='15' font-style='italic' opacity='.55' class='c3' fill='currentColor'>x</text><text x='138.9' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>=</text><text x='193.6' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c1' fill='currentColor'>Na⁺</text><ellipse cx='193.6' cy='83' rx='35.0' ry='19' fill='none' stroke-width='1.7' class='c1' stroke='currentColor'/><line x1='193.6' y1='63.0' x2='193.6' y2='42.0' stroke-width='1.5' class='c1' stroke='currentColor'/><polygon points='193.6,42.0 197.1,49.2 190.2,49.2' class='c1' fill='currentColor'/><text x='193.6' y='16' text-anchor='middle' font-size='12' font-weight='600' class='c1' fill='currentColor'>misurato: ionogramma</text><text x='193.6' y='33' text-anchor='middle' font-size='13' font-weight='700' class='c1' fill='currentColor'>140 mEq/L</text><text x='248.4' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>−</text><text x='281.8' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>(</text><text x='328.7' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c2' fill='currentColor'>Cl⁻</text><ellipse cx='328.7' cy='83' rx='31.1' ry='19' fill='none' stroke-width='1.7' class='c2' stroke='currentColor'/><line x1='328.7' y1='103.0' x2='328.7' y2='126.0' stroke-width='1.5' class='c2' stroke='currentColor'/><polygon points='328.7,126.0 325.2,118.8 332.2,118.8' class='c2' fill='currentColor'/><text x='328.7' y='142' text-anchor='middle' font-size='12' font-weight='600' class='c2' fill='currentColor'>misurato: ionogramma</text><text x='328.7' y='159' text-anchor='middle' font-size='13' font-weight='700' class='c2' fill='currentColor'>104 mEq/L</text><text x='379.5' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>+</text><text x='451.6' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c5' fill='currentColor'>HCO₃⁻</text><ellipse cx='451.6' cy='83' rx='52.4' ry='19' fill='none' stroke-width='1.7' class='c5' stroke='currentColor'/><line x1='451.6' y1='63.0' x2='451.6' y2='42.0' stroke-width='1.5' class='c5' stroke='currentColor'/><polygon points='451.6,42.0 455.0,49.2 448.1,49.2' class='c5' fill='currentColor'/><text x='451.6' y='16' text-anchor='middle' font-size='12' font-weight='600' class='c5' fill='currentColor'>misurato: emogasanalisi</text><text x='451.6' y='33' text-anchor='middle' font-size='13' font-weight='700' class='c5' fill='currentColor'>24 mEq/L</text><text x='519.7' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>)</text></svg><div class='eqleg' style='text-align:left;font-size:.8rem;line-height:1.4;margin:0 4px 4px'><div><b class='c3'>AG</b> = anion gap (incognita) [N L⁻³], mEq/L</div><div><b class='c1'>Na⁺, Cl⁻, HCO₃⁻</b> = sodio, cloro e bicarbonato nel plasma [N L⁻³], mEq/L</div><div style='font-weight:600;margin-top:2px'>[N L⁻³] = [N L⁻³] − ([N L⁻³] + [N L⁻³]) ✓</div></div></div><p class="feqn" style="text-align:center;font-size:1.05rem;margin:.2rem 0 1rem"><b class="c3">AG</b> = <b class="c1">140</b> − (<b class="c2">104</b> + <b class="c5">24</b>) = <b class="c3">12 mEq/L</b>, un valore normale</p><p>Se compare un anione in più, per esempio il lattato o i corpi chetonici, il bicarbonato cala per compensarlo e <b class="c3">AG</b> sale: la carica si conserva, e il «buco» dice che cosa cercare.</p>
+    </li>
+    <li><b>La curva pressione–volume del cuore.</b> In un battito il ventricolo percorre un ciclo chiuso: si riempie, si contrae, espelle il sangue, si rilascia.<br>Il <b>lavoro</b> che fa sul sangue è l'<b>area</b> racchiusa dal ciclo, ed è un ragionamento che presuppone la conservazione dell'energia:
+      <div class="feq feqs" style="background:#E8F5EC;border:1.5px solid #1B7A4B;border-radius:12px;padding:.4rem .6rem;max-width:36rem;margin:.9rem auto"><svg class='eqs' viewBox='0 0 600 162' role='img' aria-label='W uguale integrale chiuso di P dV' style='width:100%;max-width:560px;display:block;margin:2px auto'><text x='203.2' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c3' fill='currentColor'>W</text><text x='203.2' y='62' text-anchor='middle' font-size='15' font-style='italic' opacity='.55' class='c3' fill='currentColor'>x</text><text x='244.0' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>=</text><text x='284.7' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>∮</text><text x='325.4' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c1' fill='currentColor'>P</text><ellipse cx='325.4' cy='83' rx='17.7' ry='19' fill='none' stroke-width='1.7' class='c1' stroke='currentColor'/><line x1='325.4' y1='63.0' x2='325.4' y2='42.0' stroke-width='1.5' class='c1' stroke='currentColor'/><polygon points='325.4,42.0 328.9,49.2 321.9,49.2' class='c1' fill='currentColor'/><text x='325.4' y='16' text-anchor='middle' font-size='12' font-weight='600' class='c1' fill='currentColor'>misurata: catetere nel ventricolo</text><text x='325.4' y='33' text-anchor='middle' font-size='13' font-weight='700' class='c1' fill='currentColor'>escursione ≈ 100 mmHg</text><text x='362.8' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>d</text><text x='400.1' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c2' fill='currentColor'>V</text><ellipse cx='400.1' cy='83' rx='17.7' ry='19' fill='none' stroke-width='1.7' class='c2' stroke='currentColor'/><line x1='400.1' y1='103.0' x2='400.1' y2='126.0' stroke-width='1.5' class='c2' stroke='currentColor'/><polygon points='400.1,126.0 396.6,118.8 403.6,118.8' class='c2' fill='currentColor'/><text x='400.1' y='142' text-anchor='middle' font-size='12' font-weight='600' class='c2' fill='currentColor'>misurato: ecocardiogramma</text><text x='400.1' y='159' text-anchor='middle' font-size='13' font-weight='700' class='c2' fill='currentColor'>escursione ≈ 70 mL</text></svg><div class='eqleg' style='text-align:left;font-size:.8rem;line-height:1.4;margin:0 4px 4px'><div><b class='c3'>W</b> = lavoro di un battito (incognita) [M L² T⁻²], J (J = N·m)</div><div><b class='c1'>P</b> = pressione nel ventricolo [M L⁻¹ T⁻²], Pa (Pa = N/m²; 1 mmHg ≈ 133,3 Pa)</div><div><b class='c2'>V</b> = volume del ventricolo [L³], m³ (1 mL = 10⁻⁶ m³)</div><div style='font-weight:600;margin-top:2px'>[M L² T⁻²] = [M L⁻¹ T⁻²] · [L³] ✓</div></div></div><p class="feqn" style="text-align:center;font-size:1.05rem;margin:.2rem 0 1rem">ciclo ≈ rettangolo: <b class="c3">W</b> ≈ <b class="c1">100 mmHg</b> · <b class="c2">70 mL</b> = 7000 mmHg·mL ≈ <b class="c3">0,93 J</b> per battito (numeri d’esempio)</p>
+    </li>
+    <li><b>I volumi polmonari.</b> Il volume d'aria che resta nei polmoni a fine espirazione non si può espirare, quindi non si misura con lo spirometro.<br>Si usa un gas che non passa nel sangue, l'elio, e la sua <b>massa si conserva</b>: si diluisce nei polmoni, ma la quantità resta la stessa.
+      <div class="feq feqs" style="background:#E8F5EC;border:1.5px solid #1B7A4B;border-radius:12px;padding:.4rem .6rem;max-width:36rem;margin:.9rem auto"><svg class='eqs' viewBox='0 0 600 162' role='img' aria-label='C1 V1 uguale C2 per V1 più VFRC' style='width:100%;max-width:560px;display:block;margin:2px auto'><text x='94.5' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c1' fill='currentColor'>C<tspan font-size='16' dy='6'>1</tspan></text><ellipse cx='94.5' cy='83' rx='23.4' ry='19' fill='none' stroke-width='1.7' class='c1' stroke='currentColor'/><line x1='94.6' y1='63.0' x2='95.0' y2='42.0' stroke-width='1.5' class='c1' stroke='currentColor'/><polygon points='95.0,42.0 98.3,49.3 91.4,49.1' class='c1' fill='currentColor'/><text x='95.0' y='16' text-anchor='middle' font-size='12' font-weight='600' class='c1' fill='currentColor'>preparato: elio all’inizio</text><text x='95.0' y='33' text-anchor='middle' font-size='13' font-weight='700' class='c1' fill='currentColor'>10 %</text><text x='133.7' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>·</text><text x='172.8' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c2' fill='currentColor'>V<tspan font-size='16' dy='6'>1</tspan></text><ellipse cx='172.8' cy='83' rx='23.4' ry='19' fill='none' stroke-width='1.7' class='c2' stroke='currentColor'/><line x1='172.8' y1='103.0' x2='172.8' y2='126.0' stroke-width='1.5' class='c2' stroke='currentColor'/><polygon points='172.8,126.0 169.4,118.8 176.3,118.8' class='c2' fill='currentColor'/><text x='172.8' y='142' text-anchor='middle' font-size='12' font-weight='600' class='c2' fill='currentColor'>noto: il recipiente</text><text x='172.8' y='159' text-anchor='middle' font-size='13' font-weight='700' class='c2' fill='currentColor'>2 L</text><text x='215.9' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>=</text><text x='259.0' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c5' fill='currentColor'>C<tspan font-size='16' dy='6'>2</tspan></text><ellipse cx='259.0' cy='83' rx='23.4' ry='19' fill='none' stroke-width='1.7' class='c5' stroke='currentColor'/><line x1='261.4' y1='63.0' x2='275.0' y2='42.0' stroke-width='1.5' class='c5' stroke='currentColor'/><polygon points='275.0,42.0 274.0,49.9 268.2,46.2' class='c5' fill='currentColor'/><text x='275.0' y='16' text-anchor='middle' font-size='12' font-weight='600' class='c5' fill='currentColor'>misurato a fine diluizione</text><text x='275.0' y='33' text-anchor='middle' font-size='13' font-weight='700' class='c5' fill='currentColor'>5 %</text><text x='298.2' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>·</text><text x='327.7' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>(</text><text x='366.9' y='92' text-anchor='middle' font-size='28' font-weight='500' class='c2' fill='currentColor'>V<tspan font-size='16' dy='6'>1</tspan></text><text x='410.0' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>+</text><text x='464.5' y='92' text-anchor='middle' font-size='28' font-weight='700' class='c3' fill='currentColor'>V<tspan font-size='16' dy='6'>FRC</tspan></text><text x='464.5' y='62' text-anchor='middle' font-size='15' font-style='italic' opacity='.55' class='c3' fill='currentColor'>x</text><text x='515.1' y='92' text-anchor='middle' font-size='28' font-weight='500' fill='currentColor'>)</text></svg><div class='eqleg' style='text-align:left;font-size:.8rem;line-height:1.4;margin:0 4px 4px'><div><b class='c1'>C<sub>1</sub>, C<sub>2</sub></b> = frazione di elio prima e dopo la diluizione [adimensionale], %</div><div><b class='c2'>V<sub>1</sub></b> = volume del recipiente [L³], L (1 L = 10⁻³ m³)</div><div><b class='c3'>V<sub>FRC</sub></b> = capacità funzionale residua (incognita) [L³], L</div><div style='font-weight:600;margin-top:2px'>[1] · [L³] = [1] · ([L³] + [L³]) ✓</div></div></div><p class="feqn" style="text-align:center;font-size:1.05rem;margin:.2rem 0 1rem"><b class="c3">V<sub>FRC</sub></b> = <b class="c2">V₁</b> · (<b class="c1">C₁</b> − <b class="c5">C₂</b>) / <b class="c5">C₂</b> = <b class="c2">2</b> · (<b class="c1">10</b> − <b class="c5">5</b>) / <b class="c5">5</b> = <b class="c3">2 L</b> (numeri d’esempio)</p>
+    </li>
+  </ol>
+</section>
+
+<section id="fonti">
+  <details class="bibd"><summary><h2>Fonti <span class="bibn">(32 voci)</span></h2></summary>
+  <ol class="refs">
+    <li id="f1">SAGES. Enhanced recovery: fluid balance (obiettivo di un bilancio «vicino allo zero», aumento di peso inferiore a 2,5 kg in prima giornata). <a href="https://sages.org/enhanced-recovery/fluid-balance">sages.org</a></li>
+<li id="f2">Hübner M, Pache B, Solà J, Blanc C, Hahnloser D, Demartines N, Grass F. Thresholds for optimal fluid administration and weight gain after laparoscopic colorectal surgery. <i>BJS Open</i> 2019;3(4):532–538. <a href="https://doi.org/10.1002/bjs5.50166">doi:10.1002/bjs5.50166</a></li>
+<li id="f3">European Society of Cardiology, Heart Failure Association. Rapid weight gain: a key sign of fluid retention (aumento di più di 2 kg in 3 giorni). <a href="https://www.heartfailurematters.org/warning-signs/rapid-weight-gain/">heartfailurematters.org</a></li>
+<li id="f4">Wang M, Zhu B, Jiang L, et al. Dose–response association between fluid overload and in-hospital mortality in critically ill patients: a multicentre, prospective, observational cohort study. <i>BMJ Open</i> 2020;10:e039875. <a href="https://doi.org/10.1136/bmjopen-2020-039875">doi:10.1136/bmjopen-2020-039875</a></li>
+<li id="f5">Hall JE, Hall ME. <i>Guyton and Hall Textbook of Medical Physiology</i>. 14ª ed. Elsevier; 2020: capitolo 25 sui compartimenti dei liquidi corporei (entrate e uscite giornaliere di acqua: circa 2300 mL al giorno; 2100 mL con bevande e cibi, 200 mL dal metabolismo; uscite: urine 1400 mL, pelle e respiro 700 mL, sudore 100 mL, feci 100 mL) e capitolo sul cuore come pompa (gittata sistolica a riposo circa 70 mL). <a href="https://shop.elsevier.com/books/guyton-and-hall-textbook-of-medical-physiology/hall/978-0-323-59712-8">elsevier.com</a></li>
+<li id="f6">Lewis JL. Water and sodium balance. <i>MSD Manual, Professional Version</i>, 2026 (acqua corporea totale di un uomo di 70 kg: 70 kg × 0,60 = 42 L). <a href="https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/fluid-metabolism/water-and-sodium-balance">msdmanuals.com</a></li>
+<li id="f7">Leake CD (a cura di). <i>Exercitatio anatomica de motu cordis et sanguinis in animalibus</i>, edizione del tricentenario con facsimile dell'originale latino e traduzione inglese. Springfield (Ill.): C. C. Thomas; 1928. <a href="https://www.archive.org/download/exercitatioanato00harv/exercitatioanato00harv_bw.pdf">archive.org</a></li>
+<li id="f8">Harvey W. <i>Exercitatio anatomica de motu cordis et sanguinis in animalibus</i>. Francoforte: W. Fitzer; 1628, cap. IX. Traduzione inglese di R. Willis: <a href="https://en.wikisource.org/wiki/The_Works_of_William_Harvey/An_Anatomical_Disquisition_on_the_Motion_of_the_Heart_and_Blood_in_Animals/Chapter_9">Wikisource</a></li>
+<li id="f9">Malpighi M. <i>De pulmonibus observationes anatomicae</i> (due lettere a G. A. Borelli). Bologna: G. B. Ferroni; 1661. <a href="https://wellcomecollection.org/works/dup7zuur">Wellcome Collection</a></li>
+<li id="f10">Pearce JMS. Malpighi and the discovery of capillaries. <i>European Neurology</i> 2007;58:253–255. <a href="https://doi.org/10.1159/000107974">doi:10.1159/000107974</a></li>
+<li id="f11">Antiche unità di misura della provincia di Venezia (conversioni ufficiali del 1877: libbra sottile 301,230 g, libbra grossa 476,999 g). <a href="https://it.wikipedia.org/wiki/Antiche_unit%C3%A0_di_misura_della_provincia_di_Venezia">Wikipedia</a></li>
+<li id="f12">Santorio S. <i>Ars de statica medicina, aphorismorum sectionibus septem comprehensa</i>. Venezia: N. Polo; 1614. <a href="https://wellcomecollection.org/works/kuq2jwrb">Wellcome Collection</a></li>
+<li id="f13">Hollerbach T. The weighing chair of Sanctorius Sanctorius: a replica. <i>NTM</i> 2018;26(2):121–149. <a href="https://doi.org/10.1007/s00048-018-0193-z">doi:10.1007/s00048-018-0193-z</a></li>
+<li id="f14">Tandukar S. Water replacement in hypernatremia made ridiculously simple. University of Pittsburgh, Department of Medicine; 26 ottobre 2018 (perdite d'acqua che continuano, da feci e pelle, circa 40 mL/h, da aggiungere al reintegro). <a href="https://meded.dom.pitt.edu/wp-content/uploads/2018/12/UIM18_Tandukar_FINAL.pdf">meded.dom.pitt.edu (PDF)</a></li>
+<li id="f15">Atwater WO, Rosa EB. A new respiration calorimeter and experiments on the conservation of energy in the human body, II. <i>Physical Review</i> 1899;9(4):214–51. <a href="https://zenodo.org/record/1966703/files/article.pdf">zenodo.org</a></li>
+<li id="f16">Parmenide. Frammento 28 B8 Diels–Kranz, vv. 3 e 7–8. In: Diels H, Kranz W. <i>Die Fragmente der Vorsokratiker</i>. 6ª ed. Berlino: Weidmann; 1951. Prima edizione (1903): <a href="https://archive.org/details/diefragmentede01diel">archive.org</a></li>
+<li id="f17">Empedocle. Frammento 31 B12 Diels–Kranz. In: Diels H, Kranz W. <i>Die Fragmente der Vorsokratiker</i>. 6ª ed. Berlino: Weidmann; 1951. Prima edizione (1903): <a href="https://archive.org/details/diefragmentede01diel">archive.org</a></li>
+<li id="f18">Lucrezio. <i>De rerum natura</i> I, 146–158. <a href="https://www.thelatinlibrary.com/lucretius/lucretius1.shtml">The Latin Library</a></li>
+<li id="f19">Lomonosov M. Lettera a L. Euler, 5 luglio 1748; <i>Meditationes de solido et fluido</i> (1760). Traduzione e commento in: Shiltsev V. arXiv:1801.00909; 2018. <a href="https://arxiv.org/abs/1801.00909">arxiv.org/abs/1801.00909</a></li>
+<li id="f20">Lavoisier AL. Mémoire sur la calcination de l'étain dans les vaisseaux fermés. <i>Mémoires de l'Académie royale des sciences</i> 1774. Ristampato in <i>Œuvres de Lavoisier</i>, tomo II, Parigi: Imprimerie impériale; 1862 (<a href="https://bibliotheques-numeriques.defense.gouv.fr/impression/document/5449a6ab-fb9f-4d00-8c94-2dc38de1e833">bibliotheques-numeriques.defense.gouv.fr</a>)</li>
+<li id="f21">Lavoisier AL, Laplace PS. Mémoire sur la chaleur. <i>Mémoires de l'Académie royale des sciences</i> (1780), pubblicato nel 1784, pp. 335–408 (letto all'Accademia il 28 giugno 1783). Traduzione inglese: <i>Memoir on heat</i>, New York: Watson; 1982 (<a href="https://wellcomecollection.org/works/ag2rvna8">Wellcome Collection</a>)</li>
+<li id="f22">Lavoisier AL. <i>Traité élémentaire de chimie</i>. Paris: Cuchet; 1789. <a href="https://www.gutenberg.org/ebooks/52489">Project Gutenberg</a></li>
+<li id="f23">Thompson B (conte di Rumford). An inquiry concerning the source of the heat which is excited by friction. <i>Philosophical Transactions of the Royal Society</i> 1798;88:80–102. <a href="https://library.si.edu/digital-library/book/philosophicaltr88roya">Smithsonian Libraries</a></li>
+<li id="f24">Mayer JR. Bemerkungen über die Kräfte der unbelebten Natur. <i>Annalen der Chemie und Pharmacie</i> 1842;42:233–240. Traduzione inglese: <a href="https://web.lemoyne.edu/GIUNTA/mayer.html">Remarks on the forces of inorganic nature</a></li>
+<li id="f25">Tyndall J. The Copley medalist of 1871. <i>Nature</i> 1871;5:117–120. <a href="https://doi.org/10.1038/005117a0">doi:10.1038/005117a0</a> (il racconto del sangue venoso a Giava, dalle parole di Mayer)</li>
+<li id="f26">Joule JP. On the mechanical equivalent of heat. <i>Philosophical Transactions of the Royal Society of London</i> 1850;140:61–82. <a href="https://doi.org/10.1098/rstl.1850.0004">doi:10.1098/rstl.1850.0004</a></li>
+<li id="f27">Young J. Heat, work and subtle fluids: a commentary on Joule (1850) ‘On the mechanical equivalent of heat’. <i>Philosophical Transactions of the Royal Society A</i> 2015;373:20140348. <a href="https://doi.org/10.1098/rsta.2014.0348">doi:10.1098/rsta.2014.0348</a></li>
+<li id="f28">Helmholtz H. <i>Über die Erhaltung der Kraft</i>. Berlino: G. Reimer; 1847. <a href="https://doi.org/10.34726/dig.17739802">doi:10.34726/dig.17739802</a></li>
+<li id="f29">Einstein A. Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig? <i>Annalen der Physik</i> 1905;18:639–641. <a href="https://doi.org/10.1002/andp.19053231314">doi:10.1002/andp.19053231314</a></li>
+<li id="f30">Noether E. Invariante Variationsprobleme. <i>Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-Physikalische Klasse</i> 1918:235–257. Traduzione inglese di M. A. Tavel: <a href="https://arxiv.org/abs/physics/0503066">arXiv:physics/0503066</a></li>
+<li id="f31">Gamble JL. <i>Chemical anatomy, physiology and pathology of extracellular fluid: a lecture syllabus</i>. 6ª ed. Cambridge (Mass.): Harvard University Press; 1954. <a href="https://wellcomecollection.org/works/ctepdstv">Wellcome Collection</a></li>
+<li id="f32">Loeb RF. James Lawder Gamble, 1883–1959. <i>Biographical Memoirs</i>. Washington: National Academy of Sciences; 1962. <a href="https://www.nasonline.org/wp-content/uploads/2024/06/gamble-james.pdf">nasonline.org (PDF)</a></li>
+  </ol>
+  
+  </details>
+</section>
+
+<footer>
+  <p>Jonathan Salerno · Firenze · <a href="/">jonathansalerno.org</a></p>
+  <p class="lic">© 2026 Jonathan Salerno. Testi e disegni interattivi sono distribuiti con licenza
+  <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/deed.it">Creative Commons
+  Attribuzione – Non commerciale 4.0 Internazionale (CC BY-NC 4.0)</a>: puoi condividerli e adattarli
+  citando l'autore, non a scopo commerciale. I dati e le opere di terzi restano dei rispettivi autori
+  (vedi Fonti).</p>
+</footer>
+
+</div>
+<script>
+/* Each figure is a page of its own in an iframe from this site, so the frame
+   can be sized to its content and kept in step as the figure changes. */
+(function(){
+  var frames = document.querySelectorAll('figure.w iframe');
+  Array.prototype.forEach.call(frames, function(f){
+    function fit(){
+      try{
+        var d = f.contentDocument;
+        if (d && d.documentElement) f.style.height = Math.ceil(d.documentElement.offsetHeight) + 2 + 'px';
+      }catch(e){}
+    }
+    f.addEventListener('load', function(){
+      fit();
+      try{
+        if ('ResizeObserver' in window) new ResizeObserver(fit).observe(f.contentDocument.body);
+      }catch(e){}
+    });
+  });
+})();
+</script>
+<script>document.querySelectorAll('details.more').forEach(function(d){d.addEventListener('toggle',function(){[60,500,1500].forEach(function(ms){setTimeout(function(){d.querySelectorAll('iframe').forEach(function(f){try{var h=f.contentDocument.documentElement.offsetHeight;if(h>50)f.style.height=Math.ceil(h)+2+'px';}catch(e){}});},ms);});});});</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('details.lang[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});</script>
+<script>
+/* In-page links: the interactive figures load lazily and grow while they load,
+   pushing the target down after the jump. Jump instantly, then keep the target
+   in place for a few seconds while the layout settles, unless the reader scrolls. */
+(function(){
+  var stop=true;
+  function pin(id){
+    var t=document.getElementById(id); if(!t) return;
+    stop=false; var t0=performance.now();
+    t.scrollIntoView({behavior:'instant',block:'start'});
+    (function step(){
+      if(stop) return;
+      var top=t.getBoundingClientRect().top, want=parseFloat(getComputedStyle(t).scrollMarginTop)||0;
+      if(Math.abs(top-want)>3) t.scrollIntoView({behavior:'instant',block:'start'});
+      if(performance.now()-t0<4000) requestAnimationFrame(step); else stop=true;
+    })();
+  }
+  ['wheel','touchstart','keydown'].forEach(function(ev){addEventListener(ev,function(){stop=true},{passive:true})});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a[href^="#"]'); if(!a) return;
+    var id=decodeURIComponent(a.getAttribute('href').slice(1)); if(!id||!document.getElementById(id)) return;
+    e.preventDefault();
+    var d=a.closest('details'); if(d) d.removeAttribute('open');
+    history.pushState(null,'','#'+id); pin(id);
+  });
+  if(location.hash) addEventListener('load',function(){pin(decodeURIComponent(location.hash.slice(1)))});
+})();
+</script>
+<dialog class="cf" id="cf" aria-labelledby="cf-t">
+<form id="cf-f" novalidate>
+  <h2 id="cf-t">Segnala errori o mandami le tue idee</h2>
+  <p class="cf-sub">Ti rispondo all’indirizzo che scrivi qui sotto.</p>
+  <label for="cf-n">Nome <span>(facoltativo)</span></label><input id="cf-n" name="name" maxlength="100" autocomplete="name">
+  <label for="cf-e">La tua email</label><input id="cf-e" name="email" type="email" maxlength="200" autocomplete="email" required>
+  <label for="cf-m">Messaggio</label><textarea id="cf-m" name="message" maxlength="5000" required></textarea>
+  <div class="cf-hp" aria-hidden="true"><label for="cf-w">Website</label><input id="cf-w" name="website" tabindex="-1" autocomplete="off"></div>
+  <p class="cf-priv">Uso nome ed email solo per risponderti: il messaggio arriva nella mia casella e non viene salvato da nessun’altra parte.</p>
+  <p class="cf-msg" id="cf-s" role="status" aria-live="polite"></p>
+  <div class="cf-row"><button type="button" id="cf-x">Annulla</button><button type="submit" class="cf-send" id="cf-b">Invia</button></div>
+</form>
+</dialog>
+<script>(function(){
+var T={"cancel": "Annulla", "send": "Invia", "sending": "Invio…", "ok": "Grazie! Il messaggio è arrivato. Ti rispondo appena posso.", "err": "Non sono riuscito a inviarlo. Riprova, oppure scrivimi a", "errmail": "Controlla l’indirizzo email.", "errmsg": "Scrivi un messaggio un po’ più lungo.", "close": "Chiudi"},d=document.getElementById('cf'),f=document.getElementById('cf-f'),s=document.getElementById('cf-s'),b=document.getElementById('cf-b'),x=document.getElementById('cf-x'),t0=0;
+if(!d||typeof d.showModal!=='function')return; // old browsers keep the plain mailto link
+document.querySelectorAll('a[data-contact]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();
+ var m=a.closest('details');if(m)m.removeAttribute('open');
+ if(d.dataset.done){f.reset();s.textContent='';s.className='cf-msg';b.hidden=false;b.disabled=false;x.textContent=T.cancel;delete d.dataset.done;}
+ t0=Date.now();d.showModal();document.getElementById('cf-e').focus();});});
+x.addEventListener('click',function(){d.close();});
+f.addEventListener('submit',function(e){e.preventDefault();
+ var em=f.email.value.trim(),ms=f.message.value.trim();
+ if(!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(em)){s.className='cf-msg no';s.textContent=T.errmail;f.email.focus();return;}
+ if(ms.length<5){s.className='cf-msg no';s.textContent=T.errmsg;f.message.focus();return;}
+ b.disabled=true;b.textContent=T.sending;s.className='cf-msg';s.textContent='';
+ fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.name.value,email:em,message:ms,website:f.website.value,elapsed:Date.now()-t0,page:location.pathname})})
+ .then(function(r){return r.json().catch(function(){return{ok:false}}).then(function(j){if(!r.ok||!j.ok)throw j;return j;})})
+ .then(function(){s.className='cf-msg ok';s.textContent=T.ok;b.hidden=true;x.textContent=T.close;d.dataset.done='1';})
+ .catch(function(j){s.className='cf-msg no';s.innerHTML='';
+   if(j&&j.error==='email'){s.textContent=T.errmail;}else if(j&&j.error==='message'){s.textContent=T.errmsg;}
+   else{s.appendChild(document.createTextNode(T.err+' '));var a=document.createElement('a');a.href='mailto:info@eraofprevention.com';a.textContent='info@eraofprevention.com';s.appendChild(a);s.appendChild(document.createTextNode('.'));}
+   b.disabled=false;b.textContent=T.send;});});
+})();</script>
+<dialog class="fx" id="fx" aria-labelledby="fxt"><div class="fxbar"><b id="fxt"></b><button type="button" class="fxz" id="fxm" aria-label="Rimpicciolisci">−</button><span id="fxzv"></span><button type="button" class="fxz" id="fxp" aria-label="Ingrandisci">+</button><button type="button" id="fxc">✕ Chiudi</button></div><p class="fxhint">Ingrandisci con + e −, spostati con un dito. In orizzontale la vedi più grande.</p><div class="fxw" id="fxw"><div class="fxs" id="fxs"><iframe id="fxf" title=""></iframe></div></div></dialog>
+<script>
+/* Phones: replace each wide interactive figure (not .ph) with a card; the figure opens full screen in a dialog,
+   so the page stays short and nothing scrolls sideways. The hidden frames never load. */
+(function(){
+  var T={"open": "Apri l'esperimento"},d=document.getElementById('fx'),fr=document.getElementById('fxf');
+  if(!d||typeof d.showModal!=='function')return;
+  document.querySelectorAll('figure.w iframe:not(.ph)').forEach(function(f){
+    var b=document.createElement('button');b.type='button';b.className='fcard';
+    b.innerHTML='<span class="fi" aria-hidden="true">▶</span><span><span class="ft"></span><span class="fo"></span></span>';
+    b.querySelector('.ft').textContent=f.title;b.querySelector('.fo').textContent=T.open+' →';
+    b.addEventListener('click',function(){document.getElementById('fxt').textContent=f.title;fr.title=f.title;FIT=true;fr.src=f.getAttribute('src');d.showModal();lay();w.scrollTop=0;w.scrollLeft=0;});
+    f.parentNode.insertBefore(b,f);
+  });
+  document.getElementById('fxc').addEventListener('click',function(){d.close();});
+  // zoom: the frame is laid out at least 720 px wide (the figure's wide layout) and scaled
+  var w=document.getElementById('fxw'),sz=document.getElementById('fxs'),Z=1,FIT=true,ro=null;
+  function base(){return Math.max(720,w.clientWidth)}
+  function fitZ(){return w.clientWidth/base()}
+  function lay(){var W=base(),H=w.clientHeight;if(FIT)Z=fitZ();
+    try{H=Math.max(H/Z,fr.contentDocument.documentElement.offsetHeight+2)}catch(e){}
+    fr.style.width=W+'px';fr.style.height=H+'px';fr.style.transform='scale('+Z+')';
+    sz.style.width=Math.ceil(W*Z)+'px';sz.style.height=Math.ceil(H*Z)+'px';
+    document.getElementById('fxzv').textContent=Math.round(Z*100)+'%';}
+  function zoom(k){var cx=(w.scrollLeft+w.clientWidth/2)/Z,cy=(w.scrollTop+w.clientHeight/2)/Z;
+    Z=Math.max(fitZ(),Math.min(2,Z*k));FIT=Z<=fitZ()+1e-3;lay();
+    w.scrollLeft=cx*Z-w.clientWidth/2;w.scrollTop=cy*Z-w.clientHeight/2;}
+  document.getElementById('fxp').addEventListener('click',function(){zoom(1.25)});
+  document.getElementById('fxm').addEventListener('click',function(){zoom(0.8)});
+  fr.addEventListener('load',function(){lay();try{if(ro)ro.disconnect();if('ResizeObserver' in window){ro=new ResizeObserver(lay);ro.observe(fr.contentDocument.body);}}catch(e){}});
+  addEventListener('resize',function(){if(d.open)lay();});
+  d.addEventListener('close',function(){fr.src='about:blank';FIT=true;if(ro)ro.disconnect();});
+})();
+</script>
+<script>(function(){var o=function(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var e=document.getElementById(h);if(!e)return;var d=e.tagName==='SECTION'?e.querySelector('details.bibd'):e.closest('details.bibd');if(d)d.open=true;};window.addEventListener('hashchange',o);document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('a[href^="#"]'))setTimeout(o,0);});o();})();</script>
+<script>
+/* Lab excursus: the purple link opens its panel over the page, without scrolling it. */
+(function(){
+  document.querySelectorAll('[data-lx]').forEach(function(b){
+    var d=document.getElementById(b.getAttribute('data-lx'));
+    if(!d||typeof d.showModal!=='function'){b.hidden=true;return;}
+    b.addEventListener('click',function(){d.showModal();});
+    d.addEventListener('click',function(e){if(e.target===d)d.close();});
+    d.querySelectorAll('[data-lxclose]').forEach(function(c){c.addEventListener('click',function(){d.close();});});
+  });
+})();
+</script>
+<script>(function(){
+var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Immagine ingrandita');
+lb.innerHTML='<button type="button" aria-label="Chiudi">✕</button><img alt="">';document.body.appendChild(lb);
+var im=lb.querySelector('img'),bt=lb.querySelector('button');
+function close(){lb.classList.remove('on','full');document.body.classList.remove('lb-open');}
+document.querySelectorAll('a.zoom').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();im.src=a.getAttribute('data-full')||a.href;im.alt=(a.querySelector('img')||{}).alt||'';lb.classList.add('on');document.body.classList.add('lb-open');lb.scrollTop=0;});});
+bt.addEventListener('click',close);
+lb.addEventListener('click',function(e){if(e.target===lb)close();});
+im.addEventListener('click',function(e){var r=im.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;lb.classList.toggle('full');var q=im.getBoundingClientRect();lb.scrollLeft+=q.left+fx*q.width-lb.clientWidth/2;lb.scrollTop+=q.top+fy*q.height-lb.clientHeight/2;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();</script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#f"]');if(!a)return;var d=document.querySelector("details.bibd");if(d&&!d.open)d.open=true;});</script>
+<script>(function(){Array.prototype.forEach.call(document.querySelectorAll(".tipt"),function(t){var b=document.getElementById(t.getAttribute("aria-controls"));if(!b)return;function set(o){b.hidden=!o;t.setAttribute("aria-expanded",o?"true":"false");t.querySelector(".tipc").textContent=o?"oggi diremmo… ▴":"oggi diremmo… ▾";}t.addEventListener("click",function(){set(b.hidden);});t.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();set(b.hidden);}});b.querySelector(".tipx").addEventListener("click",function(){set(false);t.focus();});});})();</script>
+<style>#wfr{display:none;position:fixed;inset:0;z-index:9999;background:rgba(22,34,46,.55);padding:10px}#wfr.on{display:flex}#wfr .bx{flex:1;display:flex;flex-direction:column;background:#FBFAF7;border-radius:12px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.3)}#wfr .hd{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #E6E1D6;font:700 15px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;color:#3C3489}#wfr .hd span{flex:1}#wfr .hd button{font:700 18px/1 system-ui;border:0;background:none;color:#5F5E5A;cursor:pointer;padding:4px 8px}#wfr iframe{flex:1;width:100%;border:0;background:#fff}.tipsvg{display:block;width:100%;max-width:620px;height:auto;margin:6px auto 2px}a.wlk{color:#534AB7;font-weight:700}</style>
+<div id="wfr" role="dialog" aria-modal="true"><div class="bx"><div class="hd"><span id="wfrt"></span><button type="button" id="wfrx" aria-label="Chiudi">✕</button></div><iframe id="wfrf" title=""></iframe></div></div>
+<script>(function(){var P=document.getElementById("wfr"),F=document.getElementById("wfrf"),T=document.getElementById("wfrt");function op(src,t){T.textContent=t||"";F.title=t||"";F.src=src;P.classList.add("on");document.getElementById("wfrx").focus();}function cl(){P.classList.remove("on");F.src="about:blank";}document.getElementById("wfrx").onclick=cl;P.addEventListener("click",function(e){if(e.target===P)cl();});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&P.classList.contains("on"))cl();});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".wlk");if(a){e.preventDefault();e.stopPropagation();op(a.getAttribute("data-href"),a.getAttribute("data-title"));}},true);})();</script>
+<script>(function(){var b=document.getElementById("frbox");if(!b)return;function go(){b.classList.add("go");}if("IntersectionObserver" in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){go();o.disconnect();}});},{threshold:.35});o.observe(b);}else go();})();</script>
+</body>
+</html>

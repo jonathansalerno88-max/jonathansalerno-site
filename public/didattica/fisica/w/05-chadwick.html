@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chadwick e il neutrone</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+body{margin:0;padding:8px 10px 10px}
+.pn{border:1px solid var(--border);border-radius:10px;background:#FFFFFF;padding:10px 12px;color:#16222E}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+.big{font:700 17px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-width:150px;min-height:46px;padding:8px 16px;border-radius:10px;border:2px solid #1456A8;background:#EAF2FB;color:#1456A8;cursor:pointer}
+.bt{font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-height:40px;padding:6px 12px;border-radius:9px;border:2px solid #C9D2DA;background:#FFFFFF;color:#16222E;cursor:pointer}
+input[type=range]{flex:1;min-width:140px}
+canvas{display:block;width:100%;height:auto;border-radius:8px}
+.rd{font-size:14px;line-height:1.5;margin:8px 2px 2px;min-height:4.6em}
+</style>
+</head>
+<body>
+<div class="pn">
+ <div class="ctl"><button class="big" id="play" type="button"></button><button class="bt" id="rst" type="button">ricomincia</button><input id="scr" type="range" min="0" max="1000" step="1" value="0" aria-label="avanzamento"></div>
+ <canvas id="cv" width="1440" height="680" aria-label="L'apparato di Chadwick: polonio, berillio, paraffina, camera a ionizzazione"></canvas>
+ <p class="rd" id="rd"></p>
+</div>
+<script>
+(function(){
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');ctx.scale(2,2);
+var W=720,H=340,DUR=14,T=0,play=false,last=null;
+var PH=[[0,2.2,'1. Una sorgente di polonio emette particelle α, che colpiscono un dischetto di berillio.'],
+ [2.2,4.6,'2. Il berillio emette una radiazione strana: non lascia tracce (quindi è neutra) e attraversa anche diversi centimetri di piombo. Bothe e Becker (1930) pensavano a raggi γ molto energetici.'],
+ [4.6,7.4,'3. Davanti c’è un blocco di paraffina, ricca di idrogeno. La radiazione ne fa schizzare fuori protoni velocissimi, fino a circa 3·10⁹ cm/s, che la camera a ionizzazione conta (Curie-Joliot e Joliot, 1932).'],
+ [7.4,10.8,'4. Se fossero fotoni, per spingere un protone così forte servirebbe un’energia di circa 50 MeV, molto più di quanto quella reazione possa dare. Un fotone che urta un protone è come una pallina da ping-pong contro una boccia: la boccia si muove appena.'],
+ [10.8,14,'5. La spiegazione di Chadwick (1932): è una particella neutra con massa quasi uguale a quella del protone, il neutrone. Due masse uguali che si urtano: il protone prende quasi tutta la velocità, come nel biliardo.']];
+function ease(s){s=Math.max(0,Math.min(1,s));return s*s*(3-2*s);}
+function rnd(i){var x=Math.sin(i*91.7+17.3)*43758.5;return x-Math.floor(x);}
+function draw(){
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#FBFCFD';ctx.fillRect(0,0,W,H);ctx.font='12px system-ui,sans-serif';ctx.textAlign='center';
+ var Y=78;
+ // apparatus
+ ctx.fillStyle='#55697A';ctx.beginPath();ctx.arc(50,Y,9,0,7);ctx.fill();ctx.fillText('polonio',50,Y+28);
+ ctx.fillStyle='#B9C5CF';ctx.fillRect(110,Y-26,12,52);ctx.fillStyle='#55697A';ctx.fillText('berillio',116,Y+42);
+ ctx.fillStyle='#888780';ctx.fillRect(250,Y-34,22,68);ctx.fillText('piombo',261,Y+50);
+ ctx.fillStyle='#FFFFFF';ctx.strokeStyle='#B9C5CF';ctx.fillRect(400,Y-32,40,64);ctx.strokeRect(400,Y-32,40,64);ctx.fillStyle='#55697A';ctx.fillText('paraffina',420,Y+48);
+ ctx.strokeStyle='#16222E';ctx.strokeRect(560,Y-30,100,60);ctx.fillText('camera a',610,Y+46);ctx.fillText('ionizzazione',610,Y+60);
+ var cnt=Math.max(0,Math.floor((T-5.4)*9));if(T>=4.6)cnt=Math.min(cnt,30);else cnt=0;
+ ctx.fillStyle='#16222E';ctx.font='600 13px system-ui';ctx.fillText('conteggi: '+cnt,610,Y+5);ctx.font='12px system-ui,sans-serif';
+ // alphas
+ for(var i=0;i<8;i++){var s=((T*1.4+i/8)%1);if(T<0.2||T>13)continue;var x=58+s*52;ctx.fillStyle='#534AB7';ctx.beginPath();ctx.arc(x,Y+(rnd(i)-.5)*14,2.6,0,7);ctx.fill();}
+ ctx.fillStyle='#534AB7';ctx.fillText('α',84,Y-20);
+ // neutral radiation
+ if(T>2.2){for(var j=0;j<10;j++){var s2=((T*0.9+j/10)%1);var x2=124+s2*(400-124);ctx.strokeStyle='rgba(85,105,122,.7)';ctx.setLineDash([2,2]);ctx.beginPath();ctx.arc(x2,Y+(rnd(j+20)-.5)*30,3,0,7);ctx.stroke();ctx.setLineDash([]);}
+  ctx.fillStyle='#55697A';ctx.fillText('? radiazione neutra (nessuna traccia)',330,Y-42);}
+ // protons
+ if(T>4.6){for(var k=0;k<7;k++){var s3=((T*1.6+k/7)%1);var x3=440+s3*120;ctx.fillStyle='#D85A30';ctx.beginPath();ctx.arc(x3,Y+(rnd(k+40)-.5)*30,3,0,7);ctx.fill();}
+  ctx.fillStyle='#D85A30';ctx.fillText('protoni',500,Y-42);}
+ // the comparison
+ if(T>7.4){var yb=226;ctx.strokeStyle='#DDE4EA';ctx.beginPath();ctx.moveTo(20,yb-58);ctx.lineTo(700,yb-58);ctx.stroke();
+  ctx.fillStyle='#16222E';ctx.font='600 13px system-ui';ctx.fillText('ipotesi fotone γ',190,yb-38);ctx.fillText('ipotesi neutrone (Chadwick)',530,yb-38);ctx.font='12px system-ui,sans-serif';
+  var u=ease((T-7.6)/1.4);var hit=u>=1;var u2=ease((T-9.2)/1.4);
+  // photon vs proton
+  var px=60+u*110;ctx.strokeStyle='#BA7517';ctx.lineWidth=2;ctx.beginPath();for(var q=0;q<=20;q++){var xx=px-40+q*2;var yy=yb+Math.sin(q*1.2)*4;q?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);}ctx.stroke();ctx.lineWidth=1;
+  var prx=190+(hit?u2*18:0);ctx.fillStyle='#D85A30';ctx.beginPath();ctx.arc(prx,yb,14,0,7);ctx.fill();ctx.fillStyle='#FFFFFF';ctx.fillText('p',prx,yb+4);
+  ctx.fillStyle='#55697A';ctx.fillText('il protone si sposta appena:',190,yb+40);ctx.fillText('per farlo schizzare via servirebbero ~50 MeV',190,yb+56);
+  // neutron vs proton
+  var T2=T>10.8?ease((T-10.9)/1.2):0;
+  var nx=420+(T>10.8?Math.min(1,T2*1.0)*90:u*0);var hit2=T2>=1;var u3=ease((T-12.1)/1.4);
+  ctx.fillStyle='#888780';ctx.beginPath();ctx.arc(hit2?510:nx,yb,14,0,7);ctx.fill();ctx.fillStyle='#FFFFFF';ctx.fillText('n',hit2?510:nx,yb+4);
+  var px2=540+(hit2?u3*130:0);ctx.fillStyle='#D85A30';ctx.beginPath();ctx.arc(px2,yb,14,0,7);ctx.fill();ctx.fillStyle='#FFFFFF';ctx.fillText('p',px2,yb+4);
+  ctx.fillStyle='#55697A';ctx.fillText('masse quasi uguali: il protone parte',560,yb+40);ctx.fillText('con quasi tutta la velocità del neutrone',560,yb+56);}
+ var ph=PH.findIndex(function(p){return T>=p[0]&&T<p[1];});if(ph<0)ph=PH.length-1;
+ document.getElementById('rd').textContent=PH[ph][2];document.getElementById('scr').value=Math.round(T/DUR*1000);
+}
+function ui(){document.getElementById('play').textContent=play?'⏸ pausa':(T>0&&T<DUR?'▶ riprendi':'▶ play');}
+function loop(ts){if(!play){last=null;return;}if(last!==null)T=Math.min(DUR,T+(ts-last)/1000);last=ts;draw();if(T>=DUR){play=false;ui();return;}requestAnimationFrame(loop);}
+document.getElementById('play').onclick=function(){if(play)play=false;else{if(T>=DUR)T=0;play=true;last=null;requestAnimationFrame(loop);}ui();};
+document.getElementById('rst').onclick=function(){T=0;play=false;ui();draw();};
+document.getElementById('scr').oninput=function(e){T=e.target.value/1000*DUR;play=false;ui();draw();};
+draw();ui();
+})();
+</script>
+</body>
+</html>

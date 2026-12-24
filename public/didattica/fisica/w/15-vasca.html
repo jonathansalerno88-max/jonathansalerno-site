@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La vasca da 42 litri</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+body{margin:0;padding:8px 10px 10px}
+.pn{border:1px solid var(--border);border-radius:10px;background:#FFFFFF;padding:10px 12px;color:#16222E}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.nav{padding-bottom:8px;border-bottom:1px solid #E4E0F5}
+.md{font:600 14px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid #B9C5CF;background:#FFFFFF;color:#16222E;cursor:pointer}
+.md[aria-pressed="true"]{border-color:#16222E;background:#16222E;color:#FFFFFF}
+.bt{padding:8px 16px;border:1.5px solid #534AB7;border-radius:20px;background:#fff;color:#3C3489;font:600 15px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer}
+.bt:disabled{opacity:.4;cursor:default}
+.ct{font-size:13px;color:#5F5E5A}
+.sw{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:14px;color:#16222E}
+.sw .md{min-height:34px;padding:4px 12px;font-size:13.5px}
+.st{font-size:16px;line-height:1.5;margin:6px 2px 8px;min-height:7.6em}
+.c1{color:#534AB7}.c2{color:#0F6E56}.c3{color:#D85A30}.c4{color:#BA7517}.c5{color:#185FA5}
+sup.cit{font-size:.7em;line-height:0;margin-left:1px}sup.cit a{text-decoration:none;font-weight:700;color:#534AB7}
+.fo{margin:8px 2px 0;border:1px solid #C9D2DA;border-radius:8px;background:#F4F6F8;padding:6px 10px;font-size:13.5px;line-height:1.45}
+.fo summary{cursor:pointer;font-weight:700;color:#1456A8}.fo ol{margin:6px 0 2px;padding-left:22px}.fo li{margin:3px 0}.fo li:target{background:#FFF6E5;border-radius:4px}
+.fo a{color:#1456A8}
+</style>
+</head>
+<body>
+<div class="pn">
+ <div class="ctl">
+  <button class="md sc" type="button" data-s="0" aria-pressed="true">un giorno in pari</button>
+  <button class="md sc" type="button" data-s="1" aria-pressed="false">perdite di liquidi non reintegrate</button>
+  <button class="md sc" type="button" data-s="2" aria-pressed="false">fai entrare liquido in eccesso</button>
+ </div>
+ <div class="ctl nav">
+  <button class="bt" id="bk" type="button">◀ indietro</button>
+  <button class="bt" id="fw" type="button">avanti ▶</button>
+  <span class="ct" id="ct"></span>
+  <span class="sw">posizione:
+   <button class="md ps" type="button" data-p="sit" aria-pressed="true">seduto</button>
+   <button class="md ps" type="button" data-p="bed" aria-pressed="false">a letto, 45°</button>
+  </span>
+ </div>
+ <p class="st" id="st" aria-live="polite"></p>
+ <svg id="sv" viewBox="0 0 940 520" role="img" aria-label="Una vasca da 42 litri: l'acqua del corpo. Accanto, un paziente anziano seduto o a letto a 45°, con il test della giugulare e il test del pizzicotto"></svg>
+ <details class="fo" id="fo"><summary>Fonti (5 voci)</summary><ol>
+  <li id="w1">Phillips PA, Rolls BJ, Ledingham JGG, et al. Reduced thirst after water deprivation in healthy elderly men. <i>N Engl J Med</i> 1984;311:753–9. <a href="https://doi.org/10.1056/NEJM198409203111202" target="_blank" rel="noopener">doi:10.1056/NEJM198409203111202</a></li>
+  <li id="w2">Chua Chiaco JM, Parikh NI, Fergusson DJ. The jugular venous pressure revisited. <i>Cleve Clin J Med</i> 2013;80:638–44: il limite superiore normale è circa 3 cm sopra l'angolo sternale. <a href="https://doi.org/10.3949/ccjm.80a.13039" target="_blank" rel="noopener">doi:10.3949/ccjm.80a.13039</a></li>
+  <li id="w3">Walker HK, Hall WD, Hurst JW (a cura di). <i>Clinical Methods</i>, 3ª ed. Boston: Butterworths; 1990. Cap. 19, The jugular venous pressure and pulse contour. <a href="https://www.ncbi.nlm.nih.gov/books/NBK300/" target="_blank" rel="noopener">ncbi.nlm.nih.gov/books/NBK300</a></li>
+  <li id="w4">McGee S, Abernethy WB, Simel DL. The rational clinical examination. Is this patient hypovolemic? <i>JAMA</i> 1999;281:1022–9. <a href="https://doi.org/10.1001/jama.281.11.1022" target="_blank" rel="noopener">doi:10.1001/jama.281.11.1022</a></li>
+  <li id="w5">McGee S. <i>Evidence-Based Physical Diagnosis</i>, 4ª ed. Filadelfia: Elsevier; 2018: plica sottoclaveare tenuta 3 s, positiva se torna in più di 3 s; avambraccio, coscia e sterno rendono peggio. Riassunto: <a href="https://goodybedside.georgetown.domains/?p=825" target="_blank" rel="noopener">Georgetown, «Volume assessment… is hard»</a></li>
+ </ol></details>
+</div>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',sv=document.getElementById('sv');
+function mk(n,a,t,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;(p||sv).appendChild(e);return e;}
+function f1(x){return x.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1});}
+function cl(x){return Math.max(0,Math.min(1,x));}
+function ease(u){u=cl(u);return u*u*(3-2*u);}
+function sup(n){return '<sup class="cit"><a href="#w'+n+'">'+n+'</a></sup>';}
+var VI='<b class="c1">V<sub>entra</sub></b>',VO='<b class="c2">V<sub>esce</sub></b>',DV='<b class="c3">ΔV</b>',DM='<b class="c4">Δm</b>',H='<b class="c5">h</b>';
+var VASCA='Una vasca con 42 L: l\'acqua del corpo di un adulto di 70 kg.<br>Il ragionamento è sempre lo stesso: si confronta '+VI+' con '+VO+'.<br>Se '+VI+' = '+VO+', la vasca resta a 42 L.<br>Se no, cambia di '+DV+' = '+VI+' − '+VO+'.';
+var SC=[
+ {inn:2.3,out:2.3,H:2,S:[
+  ['vasca',VASCA],
+  ['flussi','Scarico e rubinetto aperti insieme, come nella vita.<br>Escono urine, sudore, l\'acqua di pelle e respiro, le feci.<br>Entrano bevande, acqua dei cibi, acqua del metabolismo.'],
+  ['conto',VO+' = 2,3 L e '+VI+' = 2,3 L.<br>'+VI+' = '+VO+', quindi '+DV+' = 0: restano 42 L, cioè circa 42 kg.<br>Il paziente sta bene: lo confermano due test.'],
+  ['giug','Test della giugulare: paziente a 45°, si guarda il lato destro del collo.'+sup(3)+'<br>Si misura in verticale '+H+': l\'altezza del punto più alto in cui pulsa la giugulare interna, sopra l\'angolo di Louis (il rilievo tra manubrio e corpo dello sterno).<br>Qui '+H+' ≈ 2 cm: normale, perché il limite è circa 3 cm.'+sup(2)],
+  ['pinch','Test del pizzicotto: si solleva una plica di pelle sotto la clavicola, la si tiene 3 s e la si lascia.'+sup(5)+'<br>Qui la pelle torna giù subito: test negativo.']]},
+ {inn:0,out:2.3,H:-1.5,S:[
+  ['vasca',VASCA],
+  ['flussi','Lo scarico resta aperto, ma il rubinetto è chiuso: il liquido perso non viene rimesso.<br>Succede all\'anziano che beve poco, o con febbre, vomito, diarrea.<br>Tipicamente non ha sete: con l\'età la sete si riduce, anche quando l\'acqua manca.'+sup(1)],
+  ['conto',VO+' = 2,3 L e '+VI+' = 0.<br>'+VI+' &lt; '+VO+', quindi '+DV+' = −2,3 L e '+DM+' ≈ −2,3 kg.<br>Lo confermano due test.'],
+  ['giug','Stesso test, a 45°.<br>La giugulare non si vede: nelle vene c\'è poco sangue, e la colonna non arriva sopra la clavicola.<br>Una pressione venosa bassa indica di solito ipovolemia.'+sup(3)],
+  ['pinch','Stesso pizzicotto sotto la clavicola, tenuto 3 s.<br>La plica resta sollevata più di 3 s: test positivo.'+sup(5)+'<br>Nota di rigore: nell\'adulto il pizzicotto da solo vale poco.'+sup(4)+'<br>Sotto la clavicola funziona meglio che su avambraccio, coscia o sterno.'+sup(5)]]},
+ {inn:5.3,out:2.3,H:9,S:[
+  ['vasca',VASCA],
+  ['flussi','Scarico e rubinetto aperti, ma il rubinetto dà di più: in un giorno entrano 5,3 L e ne escono 2,3.'],
+  ['conto',VI+' = 5,3 L e '+VO+' = 2,3 L.<br>'+VI+' &gt; '+VO+', quindi '+DV+' = +3 L e '+DM+' ≈ +3 kg.<br>Se cuore e reni non smaltiscono il liquido in più, questo ristagna nelle vene ed esce dai vasi.'],
+  ['giug','Stesso test, a 45°.<br>La giugulare pulsa fino a '+H+' ≈ 9 cm sopra l\'angolo di Louis, quasi all\'angolo della mandibola: molto oltre i 3 cm.'+sup(2)+'<br>Le vene sono piene: la pressione venosa è alta.'+sup(3)],
+  ['edema','Il liquido uscito dai vasi scende verso il basso, dove il corpo poggia.<br>Cambia posizione con l\'interruttore: seduto si raccoglie a caviglie e piedi; a letto, al sacro.<br>A letto non sta mai del tutto sdraiato: da sdraiato respira peggio, perciò lo si tiene almeno a 45°.'+sup(3)+'<br>Premendo col pollice sull\'edema resta una fossetta: si dice edema improntabile.<br>Alle basi dei polmoni si sentono i rantoli.']]}];
+var sc=0,st=0,pos='sit',t0=performance.now(),tp=t0;
+function S(){return SC[sc];}
+function K(){return S().S[st][0];}
+function setPos(p){pos=p;tp=performance.now();Array.prototype.forEach.call(document.querySelectorAll('.ps'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-p')===p?'true':'false');});}
+function go(n){st=Math.max(0,Math.min(S().S.length-1,n));t0=performance.now();if(K()==='giug')setPos('bed');ui();}
+function brk(h){return h.replace(/([.!])((?:<sup[^>]*>.*?<\/sup>)?)<br>/g,function(m,p,c,o){var pre=h.slice(0,o),i=Math.max(pre.lastIndexOf('<br>')+4,0),t=pre.slice(i).replace(/<[^>]+>/g,'').split(/[.?!]\s/).pop();return (t.match(/[0-9A-Za-zÀ-ÿΔ]+/g)||[]).length<=9?p+c+' ':m;});}
+function ui(){var N=S().S.length;document.getElementById('st').innerHTML=brk(S().S[st][1]);
+ document.getElementById('ct').textContent='passo '+(st+1)+' di '+N;
+ document.getElementById('bk').disabled=st===0;document.getElementById('fw').disabled=st===N-1;}
+document.getElementById('bk').onclick=function(){go(st-1);};
+document.getElementById('fw').onclick=function(){go(st+1);};
+Array.prototype.forEach.call(document.querySelectorAll('.sc'),function(b){b.onclick=function(){
+ sc=+b.getAttribute('data-s');Array.prototype.forEach.call(document.querySelectorAll('.sc'),function(c){c.setAttribute('aria-pressed',c===b?'true':'false');});go(0);};});
+Array.prototype.forEach.call(document.querySelectorAll('.ps'),function(b){b.onclick=function(){setPos(b.getAttribute('data-p'));};});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#w"]');if(a){document.getElementById('fo').open=true;}});
+
+var SK='#F1CDA8',SKS='#B88E6A',MU='#8FAACB',WD='#8A6A4A',RED='#A32D2D';
+function narrow(){return sv.getBoundingClientRect().width<600;}
+function drops(g,x,y1,y2,col,t,n){for(var k=0;k<n;k++){var u=(t*0.00025+k/n)%1;mk('circle',{cx:x,cy:y1+(y2-y1)*u,r:4.5,fill:col,opacity:.85},null,g);}}
+
+function tank(g,now){
+ var s=S(),k=K(),i=0,o=0,u=ease((now-t0)/2500),flow=false;
+ if(st===1){i=s.inn*u;o=s.out*u;flow=u<1;}else if(st>1){i=s.inn;o=s.out;}
+ var v=42-o+i,TX=110,TY=60,TW=180,TH=190,LO=34,HI=47,yL=function(L){return TY+TH-(L-LO)/(HI-LO)*TH;},wy=yL(v);
+ mk('rect',{x:TX,y:wy,width:TW,height:TY+TH-wy,fill:'#9CC7EA'},null,g);
+ mk('line',{x1:TX,y1:wy,x2:TX+TW,y2:wy,stroke:'#2F78B7','stroke-width':2},null,g);
+ mk('path',{d:'M'+TX+' '+TY+' V'+(TY+TH)+' H'+(TX+TW)+' V'+TY,fill:'none',stroke:'#16222E','stroke-width':4,'stroke-linejoin':'round'},null,g);
+ var y42=yL(42);
+ mk('line',{x1:TX-8,y1:y42,x2:TX+TW+8,y2:y42,stroke:'#16222E','stroke-width':1.5,'stroke-dasharray':'6 5'},null,g);
+ mk('text',{x:TX+TW+12,y:y42+5,'font-size':14,fill:'#16222E'},'42 L',g);
+ mk('text',{x:TX+TW/2,y:TY+TH-14,'text-anchor':'middle','font-size':24,'font-weight':700,fill:'#0B3C66'},f1(v)+' L',g);
+ mk('rect',{x:10,y:22,width:120,height:14,rx:4,fill:'#8696A4'},null,g);
+ mk('rect',{x:116,y:22,width:14,height:30,rx:3,fill:'#8696A4'},null,g);
+ if(flow&&s.inn>0)drops(g,123,52,wy-2,'#534AB7',now,sc===2?12:7);
+ mk('text',{x:52,y:80,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#534AB7'},'entra',g);
+ mk('text',{x:52,y:104,'text-anchor':'middle','font-size':20,fill:'#534AB7'},f1(i)+' L',g);
+ mk('rect',{x:264,y:TY+TH,width:12,height:30,fill:'#8696A4'},null,g);
+ mk('rect',{x:264,y:TY+TH+22,width:46,height:10,rx:3,fill:'#8696A4'},null,g);
+ if(flow)drops(g,304,TY+TH+34,TY+TH+96,'#0F6E56',now,5);
+ mk('text',{x:210,y:TY+TH+52,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#0F6E56'},'esce',g);
+ mk('text',{x:210,y:TY+TH+76,'text-anchor':'middle','font-size':20,fill:'#0F6E56'},f1(o)+' L',g);
+}
+function formula(g){
+ var s=S(),done=st>=2,op=!done?'?':(s.inn===s.out?'=':(s.inn<s.out?'<':'>'));
+ mk('rect',{x:0,y:0,width:270,height:118,rx:10,fill:K()==='conto'?'#F3F1FC':'#FFFFFF',stroke:K()==='conto'?'#534AB7':'#DDE4EA','stroke-width':K()==='conto'?2.5:1.5},null,g);
+ var t=mk('text',{x:135,y:42,'text-anchor':'middle','font-size':26,'font-weight':700},null,g);
+ function ts(txt,a){var e=mk('tspan',a,txt,t);return e;}
+ ts('V',{fill:'#534AB7'});ts('entra',{fill:'#534AB7','font-size':15,dy:6});ts('  '+op+'  ',{fill:'#16222E',dy:-6});ts('V',{fill:'#0F6E56'});ts('esce',{fill:'#0F6E56','font-size':15,dy:6});
+ if(done){var d=s.inn-s.out,sg=d>0?'+':(d<0?'−':'');
+  mk('text',{x:135,y:78,'text-anchor':'middle','font-size':20,'font-weight':700,fill:'#D85A30'},'ΔV = '+sg+f1(Math.abs(d)).replace(',0','')+(d?' L':''),g);
+  mk('text',{x:135,y:104,'text-anchor':'middle','font-size':18,'font-weight':700,fill:'#BA7517'},'Δm ≈ '+sg+f1(Math.abs(d)).replace(',0','')+' kg',g);}
+ else mk('text',{x:135,y:86,'text-anchor':'middle','font-size':15,fill:'#5F5E5A'},'si confrontano i due volumi',g);
+}
+// ---------- the patient, in profile, facing right ----------
+function L(g,a,b,w,c){mk('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,'stroke-linecap':'round'},null,g);}
+function head(g,H,mouthOpen){
+ mk('ellipse',{cx:H[0]-4,cy:H[1]+3,rx:4.5,ry:6.5,fill:SK,stroke:SKS,'stroke-width':1},null,g);
+ mk('circle',{cx:H[0],cy:H[1],r:19,fill:SK,stroke:SKS,'stroke-width':1.3},null,g);
+ mk('ellipse',{cx:H[0]-3,cy:H[1]+3,rx:4,ry:6,fill:SK,stroke:SKS,'stroke-width':1},null,g);
+ mk('path',{d:'M'+(H[0]-19)+' '+(H[1]+2)+' A19 19 0 0 1 '+(H[0]+9)+' '+(H[1]-17)+' Q'+(H[0]-2)+' '+(H[1]-9)+' '+(H[0]-10)+' '+(H[1]+4)+' Z',fill:'#E6E6E6'},null,g);
+ mk('path',{d:'M'+(H[0]+5)+' '+(H[1]-7)+' l9 -1',stroke:'#D0D0D0','stroke-width':2.5,'stroke-linecap':'round'},null,g);
+ mk('circle',{cx:H[0]+10,cy:H[1]-2,r:2,fill:'#2A2A2A'},null,g);
+ mk('path',{d:'M'+(H[0]+17)+' '+(H[1]-3)+' l6 7 l-5 1',fill:SK,stroke:SKS,'stroke-width':1.2,'stroke-linejoin':'round'},null,g);
+ if(mouthOpen)mk('ellipse',{cx:H[0]+14,cy:H[1]+10,rx:3,ry:2.6,fill:'#7A3B3B'},null,g);
+ else mk('path',{d:'M'+(H[0]+11)+' '+(H[1]+10)+' l6 0',stroke:'#B06A6A','stroke-width':2,'stroke-linecap':'round'},null,g);
+}
+function patient(g,now){
+ var k=K(),ed=sc===2&&k==='edema',gr=ease((now-Math.max(t0,tp))/1200),VE='#F7F6F0',VEs='#AEB6BD',MU='#8FAACB';
+ mk('line',{x1:0,y1:300,x2:300,y2:300,stroke:'#C9D2DA','stroke-width':2},null,g);
+ var P,Nk,Hd,K1,A,T,Sh,E,Hn,d;
+ if(pos==='sit'){
+  mk('rect',{x:60,y:216,width:100,height:8,rx:2,fill:WD},null,g);L(g,[76,220],[66,112],7,WD);L(g,[66,224],[66,300],5,WD);L(g,[154,224],[154,300],5,WD);
+  P=[100,205];d=[-0.139,-0.990];K1=[180,205];A=[184,284];T=[208,296];E=[96,152];Hn=[128,190];
+ } else {
+  mk('rect',{x:20,y:252,width:276,height:8,fill:WD},null,g);L(g,[30,260],[30,300],5,WD);L(g,[288,260],[288,300],5,WD);L(g,[40,252],[34,196],5,WD);
+  L(g,[100,244],[18,162],16,'#E6E0D8');L(g,[100,244],[290,244],16,'#E6E0D8');
+  P=[112,218];d=[-0.707,-0.707];K1=[192,222];A=[266,224];T=[271,206];E=[72,182];Hn=[106,198];
+ }
+ Nk=[P[0]+105*d[0],P[1]+105*d[1]];Sh=[Nk[0]-14*d[0],Nk[1]-14*d[1]];
+ Hd=[Nk[0]+30*d[0]+(pos==='sit'?4:3),Nk[1]+30*d[1]+(pos==='sit'?0:-3)];
+ if(pos==='bed')mk('ellipse',{cx:Hd[0]-12,cy:Hd[1]+12,rx:24,ry:9,fill:'#FFFFFF',stroke:'#C9D2DA','stroke-width':1,transform:'rotate(-45 '+(Hd[0]-12)+' '+(Hd[1]+12)+')'},null,g);
+ var sw=ed&&pos==='sit'?gr:0,sb=ed&&pos==='bed'?gr:0;
+ // legs: bare skin; swollen lower legs and feet when seated with oedema
+ L(g,P,K1,25,SKS);L(g,P,K1,23,SK);
+ L(g,K1,A,17+10*sw,SKS);L(g,K1,A,15+10*sw,SK);
+ L(g,A,T,11+9*sw,SKS);L(g,A,T,9+9*sw,SK);
+ mk('ellipse',{cx:A[0],cy:A[1]-2,rx:(7+9*sw).toFixed(1),ry:(7+7*sw).toFixed(1),fill:SK,stroke:SKS,'stroke-width':1},null,g);
+ if(sw>0){mk('ellipse',{cx:A[0]+6,cy:A[1]-6,rx:(14*sw).toFixed(1),ry:(20*sw).toFixed(1),fill:'#E48A7E',opacity:(0.45*sw).toFixed(2)},null,g);}
+ // briefs
+ L(g,P,[P[0]+0.3*(K1[0]-P[0]),P[1]+0.3*(K1[1]-P[1])],30,MU);mk('circle',{cx:P[0],cy:P[1],r:16,fill:MU},null,g);
+ // trunk: vest
+ L(g,P,Nk,42,VEs);L(g,P,Nk,40,VE);
+ var Nh=[Nk[0]+12*d[0],Nk[1]+12*d[1]];L(g,Nk,Nh,13,SK);
+ head(g,Hd,ed);
+ // arms: bare
+ L(g,Sh,E,12,SKS);L(g,Sh,E,10.5,SK);L(g,E,Hn,10.5,SKS);L(g,E,Hn,9,SK);mk('circle',{cx:Hn[0],cy:Hn[1],r:6,fill:SK,stroke:SKS,'stroke-width':1},null,g);
+ L(g,[Sh[0]-3,Sh[1]+2],[Sh[0]+6*d[0]-3,Sh[1]+6*d[1]+2],4,VEs);
+ if(sb>0){var Sp=[P[0]-14,P[1]+16];
+  mk('ellipse',{cx:Sp[0],cy:Sp[1],rx:(8+12*sb).toFixed(1),ry:(4+7*sb).toFixed(1),fill:'#E48A7E',stroke:'#B5655A','stroke-width':1,opacity:(0.95*sb).toFixed(2),transform:'rotate(-45 '+Sp[0]+' '+Sp[1]+')'},null,g);}
+ if(ed&&pos==='bed'){var Sq=[P[0]-14,P[1]+16];
+  mk('circle',{cx:Sq[0],cy:Sq[1],r:26,fill:'none',stroke:RED,'stroke-width':1.8,'stroke-dasharray':'4 3',opacity:gr.toFixed(2)},null,g);
+  mk('text',{x:Sq[0],y:284,'text-anchor':'middle','font-size':14,'font-weight':700,fill:RED,opacity:gr.toFixed(2)},'sacro',g);}
+ if(ed&&pos==='sit'){
+  mk('ellipse',{cx:A[0]+8,cy:A[1]-12,rx:30,ry:38,fill:'none',stroke:RED,'stroke-width':1.8,'stroke-dasharray':'4 3',opacity:gr.toFixed(2)},null,g);
+  mk('text',{x:A[0]+42,y:A[1]-40,'font-size':14,'font-weight':700,fill:RED,opacity:gr.toFixed(2)},'caviglie',g);
+  mk('text',{x:A[0]+42,y:A[1]-24,'font-size':14,'font-weight':700,fill:RED,opacity:gr.toFixed(2)},'e piedi',g);}
+ if(ed){var C=[P[0]+60*d[0],P[1]+60*d[1]];
+  [[-6,-4],[6,2],[-2,8],[8,-8]].forEach(function(q,j){mk('circle',{cx:C[0]+q[0]+Math.sin(now/180+j)*1.2,cy:C[1]+q[1],r:3,fill:'none',stroke:'#5F6B78','stroke-width':1.4},null,g);});
+  mk('text',{x:C[0]+(pos==='sit'?34:30),y:C[1]+(pos==='sit'?4:-30),'font-size':13,'font-weight':700,fill:RED},'rantoli',g);}
+ if(sc===1&&k==='flussi'){var bx=Hd[0]+28,by=Hd[1]-46;
+  mk('rect',{x:bx,y:by,width:104,height:30,rx:12,fill:'#FFFFFF',stroke:'#5F5E5A','stroke-width':1.5},null,g);
+  mk('path',{d:'M'+(bx+12)+' '+(by+29)+' l-12 14 l22 -14 Z',fill:'#FFFFFF',stroke:'#5F5E5A','stroke-width':1.5,'stroke-linejoin':'round'},null,g);
+  mk('rect',{x:bx+4,y:by+26,width:22,height:4,fill:'#FFFFFF'},null,g);
+  mk('text',{x:bx+52,y:by+20,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#16222E'},'non ho sete',g);}
+}
+// ---------- zoom: where the oedema collects, with the pitting test ----------
+function pit(g,x,y,dirx,diry,now,t00){
+ // thumb presses, releases, a pit remains and fills slowly
+ var T=((now-t00)/1000)%9,dep=0,th=1,off;
+ if(T<0.8){off=60-52*ease(T/0.8);}
+ else if(T<3){off=8-4*ease((T-0.8)/0.6);dep=ease((T-0.8)/1.2);}
+ else {var r=T-3;off=4+70*ease(r/0.6);th=1-ease(r/0.6);dep=Math.max(0,1-r/5);}
+ if(dep>0.02)mk('ellipse',{cx:x-dirx*4,cy:y-diry*4,rx:(13*dep+2).toFixed(1),ry:(7*dep+1).toFixed(1),fill:'#8E3F35',opacity:(0.85*dep).toFixed(2),transform:'rotate('+(Math.atan2(diry,dirx)*180/Math.PI+90).toFixed(1)+' '+(x-dirx*4)+' '+(y-diry*4)+')'},null,g);
+ if(th>0.02){var tx=x+dirx*off,ty=y+diry*off;
+  var ln=mk('line',{x1:tx+dirx*70-diry*10,y1:ty+diry*70+dirx*10,x2:tx,y2:ty,stroke:'#C99772','stroke-width':26,'stroke-linecap':'round',opacity:th.toFixed(2)},null,g);
+  mk('line',{x1:tx+dirx*70-diry*10,y1:ty+diry*70+dirx*10,x2:tx,y2:ty,stroke:'#E2B48F','stroke-width':23,'stroke-linecap':'round',opacity:th.toFixed(2)},null,g);
+  mk('ellipse',{cx:tx+dirx*9,cy:ty+diry*9,rx:6,ry:8,fill:'#F4DCCB',opacity:th.toFixed(2),transform:'rotate('+(Math.atan2(diry,dirx)*180/Math.PI+90).toFixed(1)+' '+(tx+dirx*9)+' '+(ty+diry*9)+')'},null,g);}
+ return T;
+}
+function edemaZoom(g,now){
+ var gr=ease((now-Math.max(t0,tp))/1200),t00=Math.max(t0,tp)+1200;
+ mk('rect',{x:0,y:0,width:300,height:470,rx:10,fill:'#FFFFFF',stroke:'#DDE4EA','stroke-width':1.5},null,g);
+ var cid='ce'+pos,cp=mk('clipPath',{id:cid},null,g);mk('rect',{x:1,y:1,width:298,height:468,rx:10},null,cp);
+ var G0=mk('g',{'clip-path':'url(#'+cid+')'},null,g),G=mk('g',{transform:pos==='sit'?'translate(36 64) scale(0.8)':'translate(14 118) scale(0.8)'},null,G0),T=-1;
+ if(pos==='sit'){
+  mk('line',{x1:0,y1:422,x2:300,y2:422,stroke:'#C9D2DA','stroke-width':2},null,G);
+  // outline points with outward direction; swelling grows toward the ankle
+  var pts=[[173,-100,1,0],[172,40,1,0],[171,100,1,0],[169,160,1,0],[167,220,1,0],[165,280,1,0],[163,330,1,0],[172,352,0.6,-1],[200,374,0.3,-1],[230,390,0.2,-1],[256,400,0.3,-1],[268,412,1,-0.2],[262,421,0,0],[200,421,0,0],[140,421,0,0],[124,414,-1,0.1],[120,398,-1,0],[130,345,-1,0],[126,300,-1,0],[112,240,-1,0],[100,170,-1,0],[104,100,-1,0],[112,40,-1,0],[116,-100,-1,0]];
+  function mag(y){return y>=345?22:22*Math.pow(cl((y-110)/235),1.3);}
+  function poly(f){return pts.map(function(q,i){var m=f*mag(q[1]);return (i?'L':'M')+(q[0]+q[2]*m).toFixed(1)+' '+(q[1]+q[3]*m).toFixed(1);}).join(' ')+' Z';}
+  mk('path',{d:poly(gr),fill:SK,stroke:SKS,'stroke-width':1.5,'stroke-linejoin':'round'},null,G);
+  mk('path',{d:poly(gr),fill:'#E48A7E',opacity:(0.35*gr).toFixed(2),'stroke':'none'},null,G);
+  mk('path',{d:'M'+(150+0)+' 250 q20 60 8 130',fill:'none',stroke:'#FFFFFF','stroke-width':3,opacity:(0.5*gr).toFixed(2),'stroke-linecap':'round'},null,G);
+  mk('path',{d:poly(0),fill:'none',stroke:'#16222E','stroke-width':1.6,'stroke-dasharray':'6 5'},null,G);
+  // briefs edge is above the panel: knee at the top
+  T=pit(G,165+mag(280)*gr,280,1,0,now,t00);
+  mk('text',{x:16,y:110,'font-size':14,'font-weight':700,fill:RED,opacity:gr.toFixed(2)},'gambe, caviglie',g);
+  mk('text',{x:16,y:126,'font-size':14,'font-weight':700,fill:RED,opacity:gr.toFixed(2)},'e piedi gonfi',g);
+ } else {
+  var P=[190,330],d=[-0.707,-0.707],n=[0.707,-0.707];
+  L(G,[175,392],[-10,207],30,'#E6E0D8');L(G,[175,392],[320,392],30,'#E6E0D8');
+  // thigh (skin) and briefs
+  L(G,[P[0]+30,P[1]+4],[330,P[1]+10],66,SKS);L(G,[P[0]+30,P[1]+4],[330,P[1]+10],63,SK);
+  L(G,[P[0]-10*d[0],P[1]-10*d[1]],[P[0]+70,P[1]+6],78,MU);mk('circle',{cx:P[0],cy:P[1],r:42,fill:MU},null,G);
+  // trunk in a vest, lying on the raised backrest
+  L(G,[P[0]+30*d[0],P[1]+30*d[1]],[P[0]+260*d[0],P[1]+260*d[1]],94,'#AEB6BD');L(G,[P[0]+30*d[0],P[1]+30*d[1]],[P[0]+260*d[0],P[1]+260*d[1]],91,'#F7F6F0');
+  // sacral oedema: a soft cushion between the back and the mattress
+  var Sp=[P[0]-36*n[0]+8*d[0]+2,P[1]-36*n[1]+8*d[1]];
+  mk('ellipse',{cx:Sp[0],cy:Sp[1],rx:(18+34*gr).toFixed(1),ry:(6+24*gr).toFixed(1),fill:SK,stroke:SKS,'stroke-width':1.5,transform:'rotate(-45 '+Sp[0]+' '+Sp[1]+')'},null,G);
+  mk('ellipse',{cx:Sp[0],cy:Sp[1],rx:(18+34*gr).toFixed(1),ry:(6+24*gr).toFixed(1),fill:'#E48A7E',opacity:(0.5*gr).toFixed(2),transform:'rotate(-45 '+Sp[0]+' '+Sp[1]+')'},null,G);
+  // normal back profile (dashed)
+  var B0=[P[0]-46*n[0]+40*d[0]*-1,P[1]-46*n[1]-40*d[1]],B1=[P[0]-46*n[0]+170*d[0],P[1]-46*n[1]+170*d[1]];
+  mk('line',{x1:B0[0],y1:B0[1],x2:B1[0],y2:B1[1],stroke:'#16222E','stroke-width':1.6,'stroke-dasharray':'6 5'},null,G);
+  mk('text',{x:16,y:110,'font-size':14,'font-weight':700,fill:RED,opacity:gr.toFixed(2)},'sacro gonfio:',g);
+  mk('text',{x:16,y:126,'font-size':14,'font-weight':700,fill:RED,opacity:gr.toFixed(2)},'liquido nel sottocute sopra il sacro',g);
+ }
+ mk('path',{d:'M1 52 V11 a10 10 0 0 1 10 -10 H289 a10 10 0 0 1 10 10 V52 Z',fill:'#FFFFFF'},null,g);
+ mk('line',{x1:12,y1:52,x2:288,y2:52,stroke:'#E4E0F5','stroke-width':1},null,g);
+ mk('text',{x:150,y:24,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#16222E'},pos==='sit'?'seduto: gamba e piede':'a letto, 45°: schiena e sacro',g);
+ mk('text',{x:150,y:44,'text-anchor':'middle','font-size':12.5,fill:'#5F5E5A'},'tratteggio: il profilo senza edema',g);
+ var msg=T<0?'':(T<0.8?'':(T<3?'premo col pollice…':'resta la fossetta: edema improntabile'));
+ mk('text',{x:150,y:462,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#16222E'},msg,g);
+}
+// ---------- zoom: jugular test at 45 degrees ----------
+function giug(g,now){
+ var h=S().H,k=11,Sx=150,Sy=372;
+ mk('rect',{x:0,y:0,width:300,height:470,rx:10,fill:'#FFFFFF',stroke:'#DDE4EA','stroke-width':1.5},null,g);
+ var cid='cz'+sc,cp=mk('clipPath',{id:cid},null,g);mk('rect',{x:1,y:1,width:298,height:468,rx:10},null,cp);
+ var G=mk('g',{'clip-path':'url(#'+cid+')'},null,g);
+ mk('text',{x:150,y:24,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#16222E'},'test della giugulare · a 45°',g);
+ var d=[-0.707,-0.707],n=[0.707,-0.707],dn=[-0.45,-0.893];
+ var N=[Sx+18*d[0],Sy+18*d[1]],A0=[Sx-62*n[0],Sy-62*n[1]];
+ L(G,[A0[0]-200*d[0],A0[1]-200*d[1]],[A0[0]+30*d[0],A0[1]+30*d[1]],126,'#AEB6BD');L(G,[A0[0]-200*d[0],A0[1]-200*d[1]],[A0[0]+30*d[0],A0[1]+30*d[1]],122,'#F7F6F0');
+ var B0=[N[0]-20*n[0]+4*d[0],N[1]-20*n[1]+4*d[1]],B1=[B0[0]+150*dn[0],B0[1]+150*dn[1]];
+ L(G,B0,B1,46,SK);
+ var Hc=[B1[0]+18*dn[0]+6,B1[1]+18*dn[1]-4];
+ mk('circle',{cx:Hc[0],cy:Hc[1],r:46,fill:SK,stroke:SKS,'stroke-width':1.5},null,G);
+ mk('path',{d:'M'+(Hc[0]-46)+' '+(Hc[1]+4)+' A46 46 0 0 1 '+(Hc[0]+22)+' '+(Hc[1]-40)+' Q'+(Hc[0]-4)+' '+(Hc[1]-20)+' '+(Hc[0]-22)+' '+(Hc[1]+10)+' Z',fill:'#E6E6E6'},null,G);
+ mk('path',{d:'M'+(Hc[0]+44)+' '+(Hc[1]-4)+' l12 14 l-10 3',fill:SK,stroke:SKS,'stroke-width':1.3,'stroke-linejoin':'round'},null,G);
+ mk('circle',{cx:Hc[0]+26,cy:Hc[1]-6,r:3,fill:'#2A2A2A'},null,G);
+ // jaw angle mark
+ var J=[B1[0]-8,B1[1]+14];
+ mk('path',{d:'M'+(J[0]-14)+' '+(J[1]-16)+' q2 14 18 14',fill:'none',stroke:SKS,'stroke-width':1.4},null,G);
+ // clavicle
+ L(G,[N[0]-4,N[1]+2],[N[0]-64,N[1]+20],5,'#D9B48F');
+ // the vein: along the neck, behind its axis
+ var V0=[B0[0]-8*n[0],B0[1]-8*n[1]],hh=h+(h>0?0.35*Math.sin(now/140):0),yTop=Sy-hh*k,sTop=(V0[1]-yTop)/0.893,sMax=128;
+ var Ve=[V0[0]+sMax*dn[0],V0[1]+sMax*dn[1]];
+ mk('line',{x1:V0[0],y1:V0[1],x2:Ve[0],y2:Ve[1],stroke:'#9AA6D8','stroke-width':2,'stroke-dasharray':'5 4'},null,G);
+ if(sTop>0){var s1=Math.min(sMax,sTop),Vt=[V0[0]+s1*dn[0],V0[1]+s1*dn[1]];
+  L(G,V0,Vt,8,'#3E4FA8');}
+ // clavicle drawn again over the vein base, to hide what lies below it
+ L(G,[N[0]-4,N[1]+2],[N[0]-64,N[1]+20],5,'#D9B48F');
+ // sternal angle
+ mk('circle',{cx:Sx,cy:Sy,r:5,fill:'#16222E'},null,g);
+ mk('text',{x:Sx+12,y:Sy+18,'font-size':13,'font-weight':700,fill:'#16222E'},'angolo di Louis',g);
+ // ruler
+ var Rx=262;
+ mk('line',{x1:Sx,y1:Sy,x2:Rx,y2:Sy,stroke:'#16222E','stroke-width':1.2,'stroke-dasharray':'5 4'},null,g);
+ mk('line',{x1:Rx,y1:Sy,x2:Rx,y2:Sy-13*k,stroke:'#16222E','stroke-width':2},null,g);
+ for(var c=0;c<=13;c++){mk('line',{x1:Rx,y1:Sy-c*k,x2:Rx+(c%3?5:9),y2:Sy-c*k,stroke:'#16222E','stroke-width':1.2},null,g);
+  if(c%3===0)mk('text',{x:Rx+12,y:Sy-c*k+4,'font-size':11.5,fill:'#16222E'},String(c),g);}
+ mk('text',{x:Rx+12,y:Sy-13*k-8,'font-size':11.5,fill:'#16222E'},'cm',g);
+ // 3 cm limit
+ mk('line',{x1:Rx-30,y1:Sy-3*k,x2:Rx,y2:Sy-3*k,stroke:'#0F6E56','stroke-width':1.5},null,g);
+ var col=h>3?RED:(h>0?'#0F6E56':'#BA7517');
+ if(h>0){var Vt2=[V0[0]+Math.min(sMax,sTop)*dn[0],V0[1]+Math.min(sMax,sTop)*dn[1]];
+  mk('line',{x1:Vt2[0],y1:Vt2[1],x2:Rx,y2:Vt2[1],stroke:'#185FA5','stroke-width':1.5,'stroke-dasharray':'3 3'},null,g);
+  mk('line',{x1:Rx-14,y1:Sy,x2:Rx-14,y2:Vt2[1],stroke:'#185FA5','stroke-width':2},null,g);
+  mk('text',{x:Rx-20,y:(Sy+Vt2[1])/2+5,'text-anchor':'end','font-size':15,'font-weight':700,fill:'#185FA5'},'h ≈ '+h+' cm',g);}
+ mk('text',{x:150,y:48,'text-anchor':'middle','font-size':14,'font-weight':700,fill:col},h>3?'h > 3 cm: pressione alta':(h>0?'h ≤ 3 cm: normale':'non si vede: pressione bassa'),g);
+ mk('text',{x:150,y:440,'text-anchor':'middle','font-size':12.5,fill:'#5F5E5A'},'si misura in verticale, dall\'angolo di Louis',g);
+}
+// ---------- zoom: skin pinch under the clavicle ----------
+function pinch(g,now){
+ var pos1=sc===1,y0=300,rec=pos1?6.6:0.5,cyc=4.4+rec+2.6,T=((now-t0)/1000)%cyc,Hm=56,Hf=0,fy,sep,away=0;
+ mk('rect',{x:0,y:0,width:300,height:470,rx:10,fill:'#FFFFFF',stroke:'#DDE4EA','stroke-width':1.5},null,g);
+ mk('text',{x:150,y:24,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#16222E'},'test del pizzicotto · sotto la clavicola',g);
+ if(T<0.8){fy=y0-140+132*ease(T/0.8);sep=26;}
+ else if(T<1.4){var u=ease((T-0.8)/0.6);sep=26-22*u;Hf=Hm*u;fy=y0-8-Hf*0.6;}
+ else if(T<4.4){Hf=Hm;sep=4;fy=y0-8-Hf*0.6;}
+ else {var r=T-4.4;Hf=pos1?Hm*Math.pow(cl(1-r/rec),1.4):Hm*Math.exp(-r/0.12);away=ease(r/0.6);sep=4+50*away;fy=y0-8-Hm*0.6-90*away;}
+ // tissue layers with the fold
+ var top='',x;for(x=15;x<=285;x+=3){top+=(x===15?'M':'L')+x+' '+(y0-Hf*Math.exp(-Math.pow((x-150)/20,2))).toFixed(1);}
+ mk('path',{d:top+' L285 420 L15 420 Z',fill:'#F6E7B8'},null,g);
+ var dz='';for(x=15;x<=285;x+=3){dz+=(x===15?'M':'L')+x+' '+(y0+16-Hf*0.85*Math.exp(-Math.pow((x-150)/24,2))).toFixed(1);}
+ mk('path',{d:top+' '+dz.replace('M','L').split('L').filter(Boolean).reverse().map(function(p){return 'L'+p;}).join('')+' Z',fill:'#EDC19C',stroke:'#C99772','stroke-width':1},null,g);
+ mk('rect',{x:15,y:390,width:270,height:30,fill:'#D99A8F'},null,g);
+ mk('text',{x:22,y:y0+12,'font-size':11.5,fill:'#6B4A3A'},'pelle',g);
+ mk('text',{x:22,y:y0+60,'font-size':11.5,fill:'#6B4A3A'},'sottocute',g);
+ mk('text',{x:22,y:410,'font-size':11.5,fill:'#FFFFFF'},'muscolo',g);
+ // fingers
+ if(T<4.4||away<1){var op=(1-away).toFixed(2),lf=150-14-sep,rf=150+14+sep;
+  L(g,[lf-70,fy-46],[lf,fy],26,'#E2B48F');L(g,[rf+70,fy-46],[rf,fy],26,'#E2B48F');
+  var fg=g.lastChild;fg.setAttribute('opacity',op);g.childNodes[g.childNodes.length-2].setAttribute('opacity',op);
+  mk('text',{x:lf-40,y:fy-50,'text-anchor':'middle','font-size':12,fill:'#6B4A3A',opacity:op},'pollice',g);
+  mk('text',{x:rf+40,y:fy-50,'text-anchor':'middle','font-size':12,fill:'#6B4A3A',opacity:op},'indice',g);}
+ // timers
+ var msg='',mc='#16222E';
+ if(T>=1.4&&T<4.4){msg='tengo la plica: '+f1(T-1.4)+' s';}
+ else if(T>=4.4){var r2=T-4.4,flat=Hf<1.5;
+  if(!flat){msg='lascio: la plica torna in '+f1(r2)+' s…';}
+  else {var tr=pos1?rec*0.93:0.5;msg=pos1?'tornata dopo '+f1(tr)+' s: > 3 s, positivo':'tornata subito: negativo';mc=pos1?RED:'#0F6E56';}}
+ mk('text',{x:150,y:60,'text-anchor':'middle','font-size':15,'font-weight':700,fill:mc},msg,g);
+ mk('text',{x:150,y:452,'text-anchor':'middle','font-size':12.5,fill:'#5F5E5A'},'si tiene 3 s, poi si lascia e si conta',g);
+}
+function draw(){
+ var now=performance.now(),nw=narrow(),k=K(),zm=(k==='giug'||k==='pinch'||k==='edema');
+ sv.setAttribute('viewBox',nw?'0 0 600 830':'0 0 940 520');
+ sv.textContent='';mk('rect',{x:0,y:0,width:nw?600:940,height:nw?830:520,fill:'#FBFCFD'});
+ tank(mk('g',{transform:nw?'translate(-10 10)':'translate(0 20)'}),now);
+ formula(mk('g',{transform:nw?'translate(318 175)':'translate(20 380)'}));
+ var sg=zm?(nw?'translate(0 350)':'translate(320 60)'):(nw?'translate(82 340) scale(1.45)':'translate(410 40) scale(1.45)');
+ patient(mk('g',{transform:sg}),now);
+ if(k==='giug')giug(mk('g',{transform:nw?'translate(300 345)':'translate(630 30)'}),now);
+ if(k==='edema')edemaZoom(mk('g',{transform:nw?'translate(300 345)':'translate(630 30)'}),now);
+ if(k==='pinch')pinch(mk('g',{transform:nw?'translate(300 345)':'translate(630 30)'}),now);
+ requestAnimationFrame(draw);
+}
+ui();requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

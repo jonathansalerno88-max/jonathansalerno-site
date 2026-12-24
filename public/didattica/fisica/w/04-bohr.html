@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bohr: le righe dell'idrogeno</title>
+<link rel="stylesheet" href="widget.css">
+<style>
+body{margin:0;padding:8px 10px 10px}
+.pn{border:1px solid var(--border);border-radius:10px;background:#FFFFFF;padding:10px 12px;color:#16222E}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+.big{font:700 17px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-width:150px;min-height:46px;padding:8px 16px;border-radius:10px;border:2px solid #1456A8;background:#EAF2FB;color:#1456A8;cursor:pointer}
+.bt{font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;min-height:38px;padding:5px 11px;border-radius:9px;border:2px solid #C9D2DA;background:#FFFFFF;color:#16222E;cursor:pointer}
+.bt.on{border-color:#1456A8;background:#EAF2FB;color:#1456A8}
+.bt:disabled{opacity:.35;cursor:default}
+.lb{font-size:13px;color:#55697A;min-width:7.5em}
+canvas{display:block;width:100%;height:auto;border-radius:8px}
+.calc{font-size:14px;line-height:1.6;margin:8px 2px 0}
+.calc ol{margin:.2rem 0 0;padding-left:1.3rem}
+.rd{font-size:14px;line-height:1.5;margin:6px 2px 2px}
+.l{color:#534AB7;font-weight:700}.a{color:#0F6E56;font-weight:700}.b{color:#D85A30;font-weight:700}.r{color:#BA7517;font-weight:700}
+</style>
+</head>
+<body>
+<div class="pn">
+ <div class="ctl"><button class="big" id="play" type="button"></button><span class="rd" style="margin:0;color:#55697A">oppure scegli tu il salto:</span></div>
+ <div class="ctl"><span class="lb">arriva al livello</span><span id="lo"></span></div>
+ <div class="ctl"><span class="lb">parte dal livello</span><span id="hi"></span></div>
+ <canvas id="cv" width="1440" height="640" aria-label="Livelli di energia dell'idrogeno e righe dello spettro"></canvas>
+ <div class="calc" id="calc"></div>
+</div>
+<script>
+(function(){
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');ctx.scale(2,2);
+var W=720,H=320,RH=1.09678e7,E1=13.6057;
+var n1=2,n2=3,t=1,play=false,last=null,seq=[],si=0,shown={};
+var SER={1:'Lyman (ultravioletto)',2:'Balmer (visibile)',3:'Paschen (infrarosso)'};
+function lam(a,b){return 1/(RH*(1/(a*a)-1/(b*b)));}
+function nm(a,b){return lam(a,b)*1e9;}
+function wl2rgb(w){var r=0,g=0,b=0;if(w>=380&&w<440){r=-(w-440)/60;b=1;}else if(w<490){g=(w-440)/50;b=1;}else if(w<510){g=1;b=-(w-510)/20;}else if(w<580){r=(w-510)/70;g=1;}else if(w<645){r=1;g=-(w-645)/65;}else if(w<=750){r=1;}
+ var f=w<420?0.3+0.7*(w-380)/40:w>700?0.3+0.7*(750-w)/50:1;if(w<380||w>750)return null;return 'rgb('+Math.round(255*r*f)+','+Math.round(255*g*f)+','+Math.round(255*b*f)+')';}
+var LX0=60,LX1=270,LY0=26,LY1=300;
+function yE(e){return LY0+(LY1-LY0)*(-e)/E1;}
+function lev(n){return -E1/(n*n);}
+function spectrumX(w){var a=Math.log10(80),b=Math.log10(2000);return 330+(Math.log10(w)-a)/(b-a)*370;}
+function draw(){
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#FBFCFD';ctx.fillRect(0,0,W,H);ctx.font='12px system-ui,sans-serif';
+ // energy axis
+ ctx.strokeStyle='#9DACB9';ctx.beginPath();ctx.moveTo(LX0-10,LY0-4);ctx.lineTo(LX0-10,LY1+4);ctx.stroke();
+ ctx.save();ctx.translate(16,(LY0+LY1)/2);ctx.rotate(-Math.PI/2);ctx.fillStyle='#55697A';ctx.textAlign='center';ctx.fillText('energia (eV)',0,0);ctx.restore();
+ ctx.textAlign='right';ctx.fillStyle='#55697A';
+ [0,-3.4,-13.6].forEach(function(e){ctx.fillText(String(e).replace('.',',').replace('-','−'),LX0-14,yE(e)+4);});
+ for(var n=1;n<=6;n++){var y=yE(lev(n));ctx.strokeStyle=(n===n1||n===n2)?'#16222E':'#B9C5CF';ctx.lineWidth=(n===n1||n===n2)?2:1.2;ctx.beginPath();ctx.moveTo(LX0,y);ctx.lineTo(LX1,y);ctx.stroke();
+  ctx.textAlign='left';ctx.fillStyle=n===n1?'#0F6E56':n===n2?'#D85A30':'#55697A';if(n<=4)ctx.fillText('n = '+n,LX1+6,y+4);}
+ ctx.strokeStyle='#B9C5CF';ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(LX0,yE(0));ctx.lineTo(LX1,yE(0));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#55697A';ctx.textAlign='left';ctx.fillText('n = ∞ (elettrone libero)',LX0+4,yE(0)-5);
+ // electron jump
+ var ex=170,yA=yE(lev(n2)),yB=yE(lev(n1)),k=Math.min(1,t/0.45),ey=yA+(yB-yA)*k*k;
+ ctx.strokeStyle='rgba(22,34,46,.35)';ctx.beginPath();ctx.moveTo(ex,yA);ctx.lineTo(ex,yB);ctx.stroke();
+ ctx.fillStyle='#185FA5';ctx.beginPath();ctx.arc(ex,ey,6,0,7);ctx.fill();ctx.fillStyle='#FFFFFF';ctx.textAlign='center';ctx.font='bold 9px system-ui';ctx.fillText('e⁻',ex,ey+3);ctx.font='12px system-ui,sans-serif';
+ var w=nm(n1,n2),col=wl2rgb(w)||'#55697A';
+ // photon travelling to the spectrum
+ if(t>0.45&&t<1){var u=(t-0.45)/0.55,x0=ex+8,y0=yB,x1=spectrumX(w),y1=246;ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();
+  for(var i=0;i<=40;i++){var s=Math.min(u,i/40),xx=x0+(x1-x0)*s,yy=y0+(y1-y0)*s+Math.sin(s*60)*5;i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);if(i/40>u)break;}ctx.stroke();ctx.lineWidth=1;}
+ // spectrum strip (log scale)
+ var sx0=330,sx1=700,sy=246,sh=26;
+ ctx.fillStyle='#16222E';ctx.fillRect(sx0,sy,sx1-sx0,sh);
+ for(var ww=380;ww<=750;ww+=2){var c=wl2rgb(ww);ctx.fillStyle=c;ctx.globalAlpha=.25;ctx.fillRect(spectrumX(ww),sy,spectrumX(ww+2)-spectrumX(ww)+0.5,sh);}ctx.globalAlpha=1;
+ Object.keys(shown).forEach(function(key){var p=key.split('-'),w2=nm(+p[0],+p[1]);ctx.fillStyle=wl2rgb(w2)||'#E2E9EF';ctx.fillRect(spectrumX(w2)-1.2,sy,2.4,sh);});
+ ctx.fillStyle='#55697A';ctx.textAlign='center';[100,200,400,700,1000,2000].forEach(function(v){ctx.fillText(v,spectrumX(v),sy+sh+14);});
+ ctx.fillText('lunghezza d’onda (nm), scala logaritmica',(sx0+sx1)/2,sy+sh+30);
+ ctx.fillText('UV',spectrumX(150),sy-6);ctx.fillText('visibile',spectrumX(530),sy-6);ctx.fillText('IR',spectrumX(1400),sy-6);
+ // big numbers
+ ctx.textAlign='left';ctx.fillStyle='#16222E';ctx.font='600 15px system-ui,sans-serif';
+ ctx.fillText('salto '+n2+' → '+n1+'   ·   serie di '+SER[n1],330,40);
+ ctx.font='13px system-ui,sans-serif';ctx.fillStyle='#55697A';
+ ctx.fillText('energia del fotone: '+(E1*(1/(n1*n1)-1/(n2*n2))).toFixed(2).replace('.',',')+' eV',330,64);
+ ctx.fillText('lunghezza d’onda: '+w.toFixed(1).replace('.',',')+' nm'+(wl2rgb(w)?'':'  (invisibile)'),330,84);
+ if(wl2rgb(w)){ctx.fillStyle=col;ctx.fillRect(330,96,60,18);}
+}
+function calc(){var w=lam(n1,n2),inv=RH*(1/(n1*n1)-1/(n2*n2));
+ document.getElementById('calc').innerHTML='<b>Il conto, con la formula di Rydberg:</b><ol>'+
+ '<li>1/<span class="l">λ</span> = <span class="r">R<sub>H</sub></span> · (1/<span class="a">n₁</span>² − 1/<span class="b">n₂</span>²)</li>'+
+ '<li>1/<span class="l">λ</span> = <span class="r">1,0968·10⁷</span> m⁻¹ × (1/<span class="a">'+n1+'</span>² − 1/<span class="b">'+n2+'</span>²) = '+(inv/1e6).toFixed(4).replace('.',',')+'·10⁶ m⁻¹</li>'+
+ '<li><span class="l">λ</span> = 1 / '+(inv/1e6).toFixed(4).replace('.',',')+'·10⁶ m⁻¹ = <span class="l">'+(w*1e9).toFixed(1).replace('.',',')+' nm</span></li></ol>';}
+function setPair(a,b){n1=a;n2=b;t=0;shown[a+'-'+b]=1;mkBtns();calc();}
+function mkBtns(){var lo=document.getElementById('lo'),hi=document.getElementById('hi');lo.innerHTML='';hi.innerHTML='';
+ [1,2,3].forEach(function(a){var b=document.createElement('button');b.className='bt'+(a===n1?' on':'');b.type='button';b.textContent=a+' · '+SER[a].split(' ')[0];b.onclick=function(){stop();setPair(a,Math.max(n2,a+1));go();};lo.appendChild(b);lo.appendChild(document.createTextNode(' '));});
+ [2,3,4,5,6].forEach(function(c){var b=document.createElement('button');b.className='bt'+(c===n2?' on':'');b.type='button';b.textContent=c;b.disabled=c<=n1;b.onclick=function(){stop();setPair(n1,c);go();};hi.appendChild(b);hi.appendChild(document.createTextNode(' '));});}
+var anim=false,paused=false;
+function go(){if(!anim){anim=true;last=null;requestAnimationFrame(loop);}}
+function loop(ts){if(paused){anim=false;last=null;return;}
+ if(last!==null){t=Math.min(1,t+(ts-last)/1000/1.6);}last=ts;draw();
+ if(t>=1){if(play){si++;if(si<seq.length){setPair(seq[si][0],seq[si][1]);}else{play=false;ui();anim=false;return;}}else{anim=false;return;}}
+ requestAnimationFrame(loop);}
+function ui(){document.getElementById('play').textContent=paused?'▶ riprendi':play?'⏸ pausa':'▶ le righe di Balmer';}
+function stop(){play=false;paused=false;ui();}
+document.getElementById('play').onclick=function(){if(play&&!paused){paused=true;ui();return;}if(paused){paused=false;ui();go();return;}play=true;ui();seq=[[2,3],[2,4],[2,5],[2,6]];si=0;setPair(2,3);go();};
+setPair(2,3);t=1;draw();ui();
+})();
+</script>
+</body>
+</html>
