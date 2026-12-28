@@ -190,6 +190,16 @@ a.tile .ic{width:28px;height:28px}
 footer:has(.sky){border-top:0;padding-top:0}
 footer .sky{margin:0 0 .9rem;opacity:.55}
 
+figure.plane{--g:#1E7B4C;--r:#B23A2E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) figure.plane{--g:#4FBF85;--r:#E3685A}}
+figure.plane canvas{display:block;width:276px;height:212px}
+@media (max-width:44rem){figure.plane canvas{width:260px;height:200px}}
+figure.plane figcaption{margin:.3rem auto 0;max-width:276px;min-height:2.3em;font-family:var(--serif);font-style:italic;font-size:.8rem;line-height:1.35;color:var(--mut);text-align:center}
+figure.plane figcaption span:last-child{color:var(--ink)}
+.top{gap:clamp(1.1rem,3vw,1.5rem)}
+.quick{text-align:left!important;white-space:nowrap}
+@media (max-width:30rem){.quick{white-space:normal}}
+
 footer{
   margin-top:clamp(3rem,8vw,4.5rem); padding-top:1.1rem;
   border-top:1px solid var(--rule); color:var(--faint); font-size:.8125rem;
@@ -208,30 +218,9 @@ footer p{margin:0}
       <p class="quick"><a href="bio/">Bio</a> <span class="dot">·</span> <a href="https://www.linkedin.com/in/jonathan-salerno-0b18711a9/">LinkedIn</a> <span class="dot">&#183;</span> <a href="https://orcid.org/0009-0005-4649-3634">ORCID</a> <span class="dot">&#183;</span> <a href="#study-support">Study support</a></p>
     </div>
 
-    <figure class="plane" aria-hidden="true">
-      <svg id="plane" viewBox="0 0 200 200" role="img">
-        <line class="ax" x1="25" y1="175" x2="181" y2="175"/>
-        <line class="ax" x1="25" y1="175" x2="25" y2="19"/>
-        <line class="iso" x1="25" y1="175" x2="175" y2="25"/>
-
-        <!-- the native circle, r = √2 through (1,1): the modulated one is read
-             against it, so expansion and contraction are visible at a glance -->
-        <path class="nat-arc" d="M131.07,175 A106.07,106.07 0 0 0 25,68.93"/>
-
-        <!-- the catalytic triangle: right angle at the origin, legs K&#771;m and V&#771;max,
-             hypotenuse tilted by the clearance ratio -->
-        <g id="live">
-          <path id="tri" class="tri" d="M25,175 L90.6,175 L25,78.3 Z"/>
-          <line id="hyp" class="hyp" x1="90.6" y1="175" x2="25" y2="78.3"/>
-          <!-- the circle: radius r = the distance from the origin to the SAD -->
-          <path id="arc" class="arc" d="M141.8,175 A116.8,116.8 0 0 0 25,58.2"/>
-          <line id="ray" class="ray" x1="25" y1="175" x2="90.6" y2="78.3"/>
-          <circle id="sad" class="pt-mod" cx="90.6" cy="78.3" r="3.6"/>
-        </g>
-        <circle class="pt-nat" cx="100" cy="100" r="3.1"/>
-        <text class="glyph" x="178" y="190" text-anchor="end">K&#771;<tspan dy="2" font-size="8">m</tspan></text>
-        <text class="glyph" transform="translate(13,22) rotate(-90)" text-anchor="end">V&#771;<tspan dy="2" font-size="8">max</tspan></text>
-      </svg>
+    <figure class="plane">
+      <canvas id="sigcv" width="276" height="212" role="img" aria-label="Shenmai injection and panaxytriol on midazolam: four Michaelis–Menten panels that look different become the same signature on the normalised catalytic plane. Click to replay."></canvas>
+      <figcaption id="planecap"><span>Same axes, two experiments: they look different</span><span hidden>Each curve, normalised on its own native, becomes a point</span><span hidden>The constituent carries the signature</span></figcaption>
     </figure>
   </header>
 
@@ -320,55 +309,106 @@ footer p{margin:0}
 
 </div>
 <script>
-/* The catalytic plane, animated. Everything is drawn from one pair of
-   normalised coordinates: K̃m on x, Ṽmax on y, the native state at (1, 1).
-
-     the SAD        the modulated pair itself, (K̃m, Ṽmax)
-     the ray        origin to SAD; its slope is the clearance ratio
-     the circle     radius r = |origin → SAD|, how far the state has moved
-     the triangle   right angle at the origin, legs K̃m and Ṽmax; the
-                    hypotenuse is the same length r, tilted by the same ratio
-
-   So the three are one object seen three ways, and they can only move together. */
+/* Header figure: two experiments that look different, and the same signature once normalised.
+   Midazolam on CYP3A, two hydroxylation routes; Km in µM, Vmax in nmol/min/mg (Table S1, Salerno 2026).
+   Shenmai injection (the mixture; Xia et al. 2009) and panaxytriol (one constituent; He et al. 2015).
+   Each curve is v = Vmax·[S]/(Km + [S]), drawn on the same axes for the two experiments; on the plane each becomes (Km/Km,nat , Vmax/Vmax,nat).
+   The four native curves differ from one another and all land on (1, 1). */
 (function(){
-  var sad = document.getElementById('sad');
-  if (!sad) return;
-  var OX = 25, OY = 175, S = 75;
-  var arc = document.getElementById('arc'), tri = document.getElementById('tri'),
-      hyp = document.getElementById('hyp'), ray = document.getElementById('ray');
-
-  function draw(K, V){
-    var x = OX + S*K, y = OY - S*V, R = S*Math.sqrt(K*K + V*V);
-    /* sweep 0: the quarter that bulges through the 45° diagonal */
-    arc.setAttribute('d', 'M' + (OX+R).toFixed(1) + ',' + OY + ' A' + R.toFixed(1) + ','
-      + R.toFixed(1) + ' 0 0 0 ' + OX + ',' + (OY-R).toFixed(1));
-    tri.setAttribute('d', 'M' + OX + ',' + OY + ' L' + x.toFixed(1) + ',' + OY
-      + ' L' + OX + ',' + y.toFixed(1) + ' Z');
-    hyp.setAttribute('x1', x.toFixed(1)); hyp.setAttribute('y1', OY);
-    hyp.setAttribute('x2', OX);           hyp.setAttribute('y2', y.toFixed(1));
-    ray.setAttribute('x2', x.toFixed(1)); ray.setAttribute('y2', y.toFixed(1));
-    sad.setAttribute('cx', x.toFixed(1)); sad.setAttribute('cy', y.toFixed(1));
+  var cv=document.getElementById('sigcv'); if(!cv) return;
+  var cap=document.getElementById('planecap'), fig=cv.closest('figure');
+  var W=276,H=212, DPR=Math.max(1,window.devicePixelRatio||1), ctx=cv.getContext('2d');
+  function size(){var w=cv.clientWidth||W;cv.width=Math.round(w*DPR);cv.height=Math.round(w*H/W*DPR);return w/W;}
+  var SC=size();
+  var C={}; function cols(){var s=getComputedStyle(fig);['--g','--r','--axis','--mut','--faint','--paper','--ink'].forEach(function(k){C[k]=s.getPropertyValue(k).trim()||'#888';});}
+  cols();
+  var EXP=[
+    {name:'Shenmai injection',col:0,dash:false,
+     r1:{nat:[5.9,1.3], m:[[5.9,2.1],[5.4,3.6],[5.2,4.2]]},
+     r4:{nat:[27.2,0.30],m:[[27.5,0.24],[28.2,0.22],[29.4,0.18]]}},
+    {name:'panaxytriol',col:1,dash:true,
+     r1:{nat:[5.91,0.53],m:[[5.83,0.98],[5.53,1.12],[5.21,1.35]]},
+     r4:{nat:[27.87,0.32],m:[[28.23,0.24],[30.18,0.17],[32.8,0.12]]}}];
+  /* mini panels: column = experiment, row = route; each with its own v scale */
+  function box(e,row){var x0=e.col?150:20, y0=row?118:22;return {x0:x0,x1:x0+108,y0:y0,y1:y0+66};}
+  var SMAX=100;
+  function vm1(r){return Math.max(r.nat[1],Math.max.apply(null,r.m.map(function(p){return p[1];})));}
+  /* one v scale per route, shared by the two experiments: on identical axes they look different */
+  var ROW={r1:Math.max(vm1(EXP[0].r1),vm1(EXP[1].r1))*1.12, r4:Math.max(vm1(EXP[0].r4),vm1(EXP[1].r4))*1.12};
+  function vmaxOf(r){return (r===EXP[0].r1||r===EXP[1].r1)?ROW.r1:ROW.r4;}
+  function mm(b,r,km,vm,s){var vt=vmaxOf(r);return [b.x0+s/SMAX*(b.x1-b.x0), b.y1-vm*s/(km+s)/vt*(b.y1-b.y0)];}
+  var PX=function(k){return 38+(k-0.85)/0.35*226;}, PY=function(v){return 186-v/3.4*170;};
+  var SAMP=[];for(var j=0;j<=36;j++)SAMP.push(0.2+SMAX*Math.pow(j/36,1.5));
+  var seed=11;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+  /* every curve to be drawn: natives first, then doses */
+  var CUR=[];
+  EXP.forEach(function(e){[['r1',0,'--g'],['r4',1,'--r']].forEach(function(rr){var r=e[rr[0]],b=box(e,rr[1]);
+    CUR.push({e:e,b:b,r:r,km:r.nat[0],vm:r.nat[1],nat:true,col:'--mut',dose:0,target:[1,1]});
+    r.m.forEach(function(p,d){CUR.push({e:e,b:b,r:r,km:p[0],vm:p[1],nat:false,col:rr[2],dose:d+1,target:[p[0]/r.nat[0],p[1]/r.nat[1]]});});});});
+  CUR.forEach(function(c){c.P=[];for(var k=0;k<26;k++)c.P.push({u:rnd(),vx:-(0.02+0.07*rnd()),vy:(rnd()-.65)*0.05,ph:rnd()*6.3,sz:.8+rnd()*.9,dl:rnd()*350});});
+  function ez(t){t=t<0?0:t>1?1:t;return t*t*(3-2*t);} function L(a,b,t){return a+(b-a)*t;}
+  function line(pts,c,w,dash,a){ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=C[c]||c;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();pts.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});ctx.stroke();ctx.restore();}
+  function text(t,x,y,c,sz,al,a,style){ctx.save();ctx.globalAlpha=a;ctx.fillStyle=C[c]||c;ctx.font=(style||'')+' '+sz+'px "IBM Plex Sans", system-ui, sans-serif';ctx.textAlign=al||'left';ctx.fillText(t,x,y);ctx.restore();}
+  function glyph(t,sub,x,y,a){ctx.save();ctx.globalAlpha=a;ctx.fillStyle=C['--mut'];ctx.textAlign='left';ctx.font='italic 11px "IBM Plex Serif", Georgia, serif';ctx.fillText(t,x,y);var w=ctx.measureText(t).width;ctx.font='italic 8px "IBM Plex Serif", Georgia, serif';ctx.fillText(sub,x+w,y+2);ctx.restore();}
+  function dot(x,y,c,r,hollow,a){ctx.save();ctx.globalAlpha=a;ctx.beginPath();ctx.arc(x,y,r,0,6.283);if(hollow){ctx.fillStyle=C['--paper'];ctx.fill();ctx.strokeStyle=C[c];ctx.lineWidth=1.5;ctx.stroke();}else{ctx.fillStyle=C[c];ctx.fill();}ctx.restore();}
+  /* timeline, ms */
+  var T_IN=500, T_DOSE=700, T_D=380, T_LOOK=T_DOSE+3*T_D+1300, T_BURST=T_LOOK, T_FLY=1500, T_PLANE=T_BURST+T_FLY+250, END=T_PLANE+1500;
+  function draw(t){
+    ctx.setTransform(DPR*SC,0,0,DPR*SC,0,0);ctx.clearRect(0,0,W,H);
+    var mini=1-ez((t-T_BURST-200)/700), plane=ez((t-T_BURST+100)/900), conn=ez((t-T_PLANE)/900), lab=ez((t-T_PLANE-500)/500);
+    /* the four small panels */
+    if(mini>0){EXP.forEach(function(e){
+      text(e.name,e.col?204:74,12,'--ink',8.5,'center',mini*ez(t/T_IN),'600');
+      [['r1',0,'1\u2032-OH','--g'],['r4',1,'4-OH','--r']].forEach(function(rr){var b=box(e,rr[1]),r=e[rr[0]];
+        line([[b.x0,b.y0-4],[b.x0,b.y1],[b.x1,b.y1]],'--axis',1,null,mini*ez(t/T_IN));
+        text(rr[2],b.x0+4,b.y0+4,rr[3],8,'left',mini*ez(t/T_IN),'600');
+        text(vmaxOf(r).toFixed(2),b.x0-2,b.y0+2,'--faint',6.5,'right',mini*ez(t/T_IN));
+        text('[S] \u2192 100 \u00b5M',b.x1,b.y1+9,'--faint',6.5,'right',mini*ez(t/T_IN));});});}
+    /* the curves, then their particles */
+    CUR.forEach(function(c){
+      var start=c.nat?120:T_DOSE+(c.dose-1)*T_D, ga=ez((t-start)/320), burst=T_BURST+c.dose*90+(c.e.col*60);
+      var age=t-burst, keep=1-ez(age/220);
+      var pts=SAMP.map(function(s){return mm(c.b,c.r,c.km,c.vm,s);});
+      var col=c.nat?'--mut':c.col, sh=c.nat?1:[0,.55,.8,1][c.dose];
+      if(ga*keep>0.01) line(pts,col,c.nat?1.1:1.5,c.nat?[3,2.5]:(c.e.dash?[3,2]:null),ga*keep*(c.nat?0.9:0.35+0.65*sh));
+      if(age>0){
+        var tgt=[PX(c.target[0]),PY(c.target[1])];
+        ctx.save();ctx.fillStyle=C[col];
+        c.P.forEach(function(q){var a2=age-q.dl*0.4; if(a2<0)return;
+          var s=0.2+SMAX*Math.pow(q.u,1.5),p=mm(c.b,c.r,c.km,c.vm,s), dr=Math.min(a2,T_FLY);
+          var wx=p[0]+q.vx*dr*(1+q.u), wy=p[1]+q.vy*dr+Math.sin(q.ph+dr/110)*2;
+          var h=ez((a2-350)/(T_FLY-450)), x=L(wx,tgt[0],h), y=L(wy,tgt[1],h), r=L(q.sz,0.4,h);
+          ctx.globalAlpha=(1-h*0.9)*0.9; ctx.fillRect(x-r/2,y-r/2,r,r);});
+        ctx.restore();
+        var da=ez((age-T_FLY+300)/300);
+        if(da>0&&!c.nat) dot(tgt[0],tgt[1],col,c.e.dash?2.7:3.2,c.e.dash,da);
+      }
+    });
+    /* the plane */
+    if(plane>0){
+      line([[38,186],[264,186]],'--axis',1,null,plane); line([[38,186],[38,12]],'--axis',1,null,plane);
+      line([[PX(1),186],[PX(1),12]],'--axis',.8,null,plane*.55); line([[38,PY(1)],[264,PY(1)]],'--axis',.8,null,plane*.55);
+      [0.9,1,1.1,1.2].forEach(function(k){text(String(k),PX(k),198,'--faint',8,'center',plane);});
+      [1,2,3].forEach(function(v){text(String(v),33,PY(v)+3,'--faint',8,'right',plane);});
+      glyph('K\u0303','m',240,210,plane); glyph('V\u0303','max',8,14,plane);
+      var natA=ez((t-T_BURST-T_FLY+200)/300); if(natA>0){ctx.save();ctx.globalAlpha=natA;ctx.beginPath();ctx.arc(PX(1),PY(1),5,0,6.283);ctx.fillStyle=C['--paper'];ctx.fill();ctx.strokeStyle=C['--mut'];ctx.lineWidth=1.6;ctx.stroke();ctx.restore();}
+      if(conn>0) EXP.forEach(function(e){[['r1','--g'],['r4','--r']].forEach(function(rr){var r=e[rr[0]],pts=[[PX(1),PY(1)]].concat(r.m.map(function(p){return [PX(p[0]/r.nat[0]),PY(p[1]/r.nat[1])];}));
+        line(pts,rr[1],e.dash?1.6:2,e.dash?[4,3]:null,conn*0.9);});});
+      text('1\u2032-OH \u00b7 activated',PX(0.8814)+9,PY(3.2308)+4,'--g',9,'left',lab,'600');
+      text('4-OH \u00b7 inhibited',PX(1.1769)+3,PY(0.375)+16,'--r',9,'right',lab,'600');
+      text('\u2014 Shenmai injection',262,24,'--mut',8,'right',lab); text('- - panaxytriol',262,36,'--mut',8,'right',lab);
+    }
+    if(cap){var k=t<T_BURST?0:(t<T_PLANE+300?1:2);[].forEach.call(cap.children,function(el,i){el.hidden=i!==k;});}
   }
-
-  /* Km̃ and Vmax̃ of five readings: the published example, a competitive
-     displacement, a non-competitive one, an activation, and a pair that grows
-     on both axes and so barely leaves the isoclearance diagonal. */
-  var STATES = [[0.875,1.289],[1.62,1.00],[1.00,0.62],[0.70,1.34],[1.30,1.32]];
-  draw(STATES[0][0], STATES[0][1]);
-  var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (mq && mq.matches) return;
-
-  var HOLD = 1300, MOVE = 1700, STEP = HOLD + MOVE, t0 = null;
-  function frame(t){
-    if (t0 === null) t0 = t;
-    var e = (t - t0) % (STEP * STATES.length);
-    var i = Math.floor(e / STEP), u = (e % STEP - HOLD) / MOVE;
-    u = u <= 0 ? 0 : u >= 1 ? 1 : u*u*(3 - 2*u);   /* smoothstep: no jolt at either end */
-    var a = STATES[i], b = STATES[(i + 1) % STATES.length];
-    draw(a[0] + (b[0]-a[0])*u, a[1] + (b[1]-a[1])*u);
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
+  var t0=null,run=false;
+  function frame(ts){if(t0===null)t0=ts;var e=ts-t0;draw(e);if(e<END)requestAnimationFrame(frame);else run=false;}
+  function play(){if(run)return;run=true;t0=null;requestAnimationFrame(frame);}
+  var mq=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(mq&&mq.matches) draw(END); else play();
+  cv.addEventListener('click',play); cv.style.cursor='pointer';
+  window.addEventListener('resize',function(){SC=size();if(!run)draw(END);});
+  if(window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){cols();if(!run)draw(END);});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){if(!run)draw(END);});
 })();
 </script>
 </body>
