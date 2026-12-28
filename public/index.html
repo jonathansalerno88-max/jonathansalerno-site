@@ -179,6 +179,9 @@ a.tile .td{color:var(--mut); font-size:.84rem; line-height:1.5; text-align:left;
 a.tile .go{margin-top:auto; padding-top:.3rem; font-size:.8rem; font-weight:600; color:var(--link)}
 @media (prefers-reduced-motion:reduce){a.tile{transition:none} a.tile:hover{transform:none}}
 
+.tiles-note{margin:.9rem 0 0;font-size:.875rem;color:var(--mut)}
+a.tile .ic{width:28px;height:28px}
+
 footer{
   margin-top:clamp(3rem,8vw,4.5rem); padding-top:1.1rem;
   border-top:1px solid var(--rule); color:var(--faint); font-size:.8125rem;
@@ -286,68 +289,12 @@ footer p{margin:0}
 
   <section id="study-support">
     <h2>Study support</h2>
-
-    <div class="entry">
-      <div class="hd">
-        <h3><a href="teaching/lens-physics/">Light, the eye and lenses</a></h3>
-      </div>
-      <p class="d">Light, the eye and lenses, worked through with interactive figures: lumens, candelas,
-      lux and nits with bike lights, projectors and screens; luminance and glare, how the retina is damaged, refractive errors and accommodation, the iris
-      muscles and the drugs that act on them, pupil size and aberrations, spectacle lenses, parallax,
-      thin lenses, real and virtual images. Also in <a href="didattica/fisica-delle-lenti/" lang="it" hreflang="it">Italian</a>.</p>
+    <div class="tiles">
+      <a class="tile" href="teaching/physics/"><svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="currentColor" stroke-width="1.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="currentColor" stroke-width="1.4" transform="rotate(120 12 12)"/></svg><span class="tt">Physics</span><span class="td">Light, the eye and lenses; the atom; what is conserved; fundamental formulas; transporters; the mini quantum computer.</span><span class="go">Open &#8594;</span></a>
+      <a class="tile" href="teaching/microbiology/"><svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="7.5" width="14" height="9" rx="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M16.5 12c1.2-1.6 2.1 1.6 3.3 0s2.1 1.6 3.2 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="12" r="1" fill="currentColor"/><circle cx="11.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="14" r=".8" fill="currentColor"/></svg><span class="tt">Microbiology</span><span class="td">The bacterial cell, stains and antibiotic targets; then two guided cases: meningitis and tuberculosis.</span><span class="go">Open &#8594;</span></a>
+      <a class="tile" href="teaching/anatomy-physiology/"><svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 12.5h3l1.3-2.5 2 4.5 1.3-2h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tt">Anatomy and physiology</span><span class="td">Portal circulations, the homeostatic homunculus, haemoglobin and clinical cases, starting from heart failure.</span><span class="go">Open &#8594;</span></a>
     </div>
-
-    <div class="entry">
-      <div class="hd">
-        <h3><a href="teaching/microbiology/">Microbiology</a></h3>
-      </div>
-      <p class="d">Microbiology, one block at a time, with interactive figures. It starts with the bacterial
-      cell: Gram-positives, Gram-negatives and mycobacteria side by side, from wall and membrane to flagella and
-      pili, with Gram and Ziehl–Neelsen stains and where antibiotics act. Then two guided clinical cases: meningococcal meningitis and tuberculosis. Also in <a href="didattica/microbiologia/" lang="it" hreflang="it">Italian</a>.</p>
-    </div>
-
-    <div class="entry">
-      <div class="hd">
-        <h3><a href="teaching/clinical-cases/">Clinical cases</a></h3>
-      </div>
-      <p class="d">Interactive clinical cases: choose the treatment and watch what happens to the patient. The first is
-      heart failure, with oedema, ascites, diuretics, the RAAS and the four pillars, and its look-alikes: cirrhosis,
-      nephrotic syndrome, cor pulmonale and drug-induced oedema. Also in <a href="didattica/casi-clinici/" lang="it" hreflang="it">Italian</a>.</p>
-    </div>
-    <div class="entry">
-      <div class="hd">
-        <h3><a href="teaching/transporters/">Transporters</a></h3>
-      </div>
-      <p class="d">The three routes across a membrane, animated: diffusion, channels and carriers, passive or active; then the transporters of the nephron, segment by segment. Also in <a href="didattica/trasportatori/" lang="it" hreflang="it">Italian</a>.</p>
-    </div>
-    <div class="entry">
-      <div class="hd">
-        <h3><a href="teaching/portal-circulations/">Portal circulations</a></h3>
-      </div>
-      <p class="d">Two capillary beds in series: liver, pituitary and kidney side by side; then the kidney in detail, with
-      its two arterioles, the RAAS, the sympathetic system and diuretics. Also in <a href="didattica/circoli-portali/" lang="it" hreflang="it">Italian</a>.</p>
-    </div>
-    <div class="entry">
-      <div class="hd">
-        <h3><a href="teaching/fundamental-formulas/">Fundamental formulas</a></h3>
-      </div>
-      <p class="d">The formulas of physiology read one variable at a time, with units and dimensional analysis, Starling,
-      Fick and Darcy. Also in <a href="didattica/formule-fondamentali/" lang="it" hreflang="it">Italian</a>.</p>
-    </div>
-    <div class="entry">
-      <div class="hd">
-        <h3><a href="teaching/haemoglobin/">Haemoglobin</a></h3>
-      </div>
-      <p class="d">The T and R states, the residues that matter, Bohr and Haldane as one mechanism, and the red cell as a
-      truck with a sliding wall. Also in <a href="didattica/emoglobina/" lang="it" hreflang="it">Italian</a>.</p>
-    </div>
-    <div class="entry">
-      <div class="hd">
-        <h3><a href="teaching/homeostatic-homunculus/">The homeostatic homunculus</a></h3>
-      </div>
-      <p class="d">The main hormonal axes drawn on the body, with the primary/secondary rule for reading the tests.
-      Also in <a href="didattica/homunculus-omeostatico/" lang="it" hreflang="it">Italian</a>.</p>
-    </div>
+    <p class="tiles-note">Also: <a href="teaching/greats-of-medicine/">The greats of medicine</a>, the historical notes behind the pages. In Italian: <a href="didattica/" lang="it" hreflang="it">Supporto allo studio</a>.</p>
   </section>
 
   <section>
