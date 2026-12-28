@@ -21,7 +21,7 @@ var T = {
 
 en:{ loc:'en-GB',
  back:'← Calculators', backHome:'← Jonathan Salerno',
- foot:'Jonathan Salerno — Florence',
+ foot:'Jonathan Salerno · Florence', lic:"© 2026 Jonathan Salerno. Text and interactive figures are licensed under <a href='https://creativecommons.org/licenses/by-nc/4.0/' rel='license'>Creative Commons Attribution–NonCommercial 4.0 International (CC BY-NC 4.0)</a>: you may share and adapt them with attribution, not for commercial purposes. Data and third-party works remain their authors’.",
  disc:'These pages reproduce published definitions and thresholds so that they can be checked against their sources. They are not clinical advice, a diagnosis, or a substitute for a clinician’s judgement about a particular person.',
 
  idxTitle:'Calculators',
@@ -108,7 +108,7 @@ en:{ loc:'en-GB',
 
 it:{ loc:'it-IT',
  back:'← Calcolatori', backHome:'← Jonathan Salerno',
- foot:'Jonathan Salerno — Firenze',
+ foot:'Jonathan Salerno · Firenze', lic:"© 2026 Jonathan Salerno. Testi e disegni interattivi sono distribuiti con licenza <a href='https://creativecommons.org/licenses/by-nc/4.0/deed.it' rel='license'>Creative Commons Attribuzione – Non commerciale 4.0 Internazionale (CC BY-NC 4.0)</a>: puoi condividerli e adattarli citando l’autore, non a scopo commerciale. I dati e le opere di terzi restano dei rispettivi autori.",
  disc:'Queste pagine riproducono definizioni e soglie pubblicate perché possano essere verificate sulle rispettive fonti. Non costituiscono un parere clinico, una diagnosi, né un sostituto del giudizio di un medico su una persona determinata.',
 
  idxTitle:'Calcolatori',
@@ -195,7 +195,7 @@ it:{ loc:'it-IT',
 
 es:{ loc:'es-ES',
  back:'← Calculadoras', backHome:'← Jonathan Salerno',
- foot:'Jonathan Salerno — Florencia',
+ foot:'Jonathan Salerno · Florencia', lic:"© 2026 Jonathan Salerno. Los textos y las figuras interactivas se distribuyen con la licencia <a href='https://creativecommons.org/licenses/by-nc/4.0/deed.es' rel='license'>Creative Commons Atribución-NoComercial 4.0 Internacional (CC BY-NC 4.0)</a>: puede compartirlos y adaptarlos citando al autor, sin fines comerciales. Los datos y las obras de terceros pertenecen a sus autores.",
  disc:'Estas páginas reproducen definiciones y umbrales publicados para que puedan verificarse en sus fuentes. No constituyen consejo clínico, diagnóstico ni sustituto del juicio de un médico sobre una persona concreta.',
 
  idxTitle:'Calculadoras',
@@ -282,7 +282,7 @@ es:{ loc:'es-ES',
 
 fr:{ loc:'fr-FR',
  back:'← Calculateurs', backHome:'← Jonathan Salerno',
- foot:'Jonathan Salerno — Florence',
+ foot:'Jonathan Salerno · Florence', lic:"© 2026 Jonathan Salerno. Les textes et les figures interactives sont diffusés sous licence <a href='https://creativecommons.org/licenses/by-nc/4.0/deed.fr' rel='license'>Creative Commons Attribution - Pas d’Utilisation Commerciale 4.0 International (CC BY-NC 4.0)</a> : vous pouvez les partager et les adapter en citant l’auteur, à des fins non commerciales. Les données et les œuvres de tiers restent la propriété de leurs auteurs.",
  disc:'Ces pages reproduisent des définitions et des seuils publiés afin qu’ils puissent être vérifiés auprès de leurs sources. Elles ne constituent ni un avis clinique, ni un diagnostic, ni un substitut au jugement d’un médecin sur une personne donnée.',
 
  idxTitle:'Calculateurs',
@@ -369,7 +369,7 @@ fr:{ loc:'fr-FR',
 
 de:{ loc:'de-DE',
  back:'← Rechner', backHome:'← Jonathan Salerno',
- foot:'Jonathan Salerno — Florenz',
+ foot:'Jonathan Salerno · Florenz', lic:"© 2026 Jonathan Salerno. Texte und interaktive Abbildungen stehen unter der Lizenz <a href='https://creativecommons.org/licenses/by-nc/4.0/deed.de' rel='license'>Creative Commons Namensnennung - Nicht-kommerziell 4.0 International (CC BY-NC 4.0)</a>: Sie dürfen sie mit Namensnennung teilen und bearbeiten, nicht zu kommerziellen Zwecken. Daten und Werke Dritter verbleiben bei ihren Urhebern.",
  disc:'Diese Seiten geben veröffentlichte Definitionen und Schwellenwerte wieder, damit sie an ihren Quellen überprüft werden können. Sie sind weder klinischer Rat noch Diagnose noch ein Ersatz für das ärztliche Urteil über eine bestimmte Person.',
 
  idxTitle:'Rechner',
@@ -456,7 +456,7 @@ de:{ loc:'de-DE',
 
 pt:{ loc:'pt-PT',
  back:'← Calculadoras', backHome:'← Jonathan Salerno',
- foot:'Jonathan Salerno — Florença',
+ foot:'Jonathan Salerno · Florença', lic:"© 2026 Jonathan Salerno. Os textos e as figuras interativas estão licenciados sob <a href='https://creativecommons.org/licenses/by-nc/4.0/deed.pt' rel='license'>Creative Commons Atribuição-NãoComercial 4.0 Internacional (CC BY-NC 4.0)</a>: pode partilhá-los e adaptá-los com atribuição, sem fins comerciais. Os dados e as obras de terceiros pertencem aos respetivos autores.",
  disc:'Estas páginas reproduzem definições e limiares publicados para que possam ser verificados nas respetivas fontes. Não constituem aconselhamento clínico, diagnóstico nem substituto do juízo de um médico sobre uma pessoa concreta.',
 
  idxTitle:'Calculadoras',

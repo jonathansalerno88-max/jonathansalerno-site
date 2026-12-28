@@ -260,20 +260,28 @@ details.bibd>summary{list-style:none;cursor:pointer}details.bibd>summary::-webki
 .fkx .tip li{margin:0 0 .3rem;padding-left:1.7em;text-indent:-1.7em}
 .fkx .up,.fkx .dn{display:inline-block;width:1.3em;text-align:center;font-weight:700;border-radius:4px;margin-right:.4em;text-indent:0}
 .fkx .up,.fkx .dn{color:var(--ink);background:var(--paper);border:1px solid var(--rule)}
+
+/* the way home: a capsule button in the page's blue */
+.topbar a.homebtn,a.homebtn{display:inline-flex;align-items:center;gap:.45rem;padding:.36rem .95rem .36rem .75rem;border-radius:999px;text-decoration:none;font-family:var(--serif,Georgia,serif);font-weight:500;font-size:.98rem;line-height:1.2;letter-spacing:.005em;color:var(--link);background:color-mix(in srgb,var(--paper,#fff) 90%,var(--link) 10%);border:1px solid color-mix(in srgb,var(--paper,#fff) 60%,var(--link) 40%);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.topbar a.homebtn:hover,a.homebtn:hover{border-color:var(--link);transform:translateY(-1px);box-shadow:0 4px 14px color-mix(in srgb,transparent 82%,var(--link) 18%)}
+a.homebtn:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:999px}
+a.homebtn svg{display:block;flex:0 0 auto}
+@media (prefers-reduced-motion:reduce){a.homebtn{transition:none}a.homebtn:hover{transform:none}}
+
+footer p.lic:first-child{margin-top:0}
 </style>
 </head>
 <body>
 <div class="page">
 
 <div class="topbar">
-  <a href="/">Jonathan Salerno</a>
+  <a class="homebtn" href="/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.2 12 4.2l8.5 7"/><path d="M5.8 9.6V19.8h4.4v-5.4h3.6v5.4h4.4V9.6"/></svg><span>Home</span></a>
   <div class="tright">
   <details class="lang sup">
     <summary aria-label="Contact and support"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg> <span class="sl">Contact</span></summary>
     <ul>
       <li><a href="/bio/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> About me</a></li>
       <li><a data-contact href="mailto:info@eraofprevention.com?subject=The%20Starling%20equation"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Report mistakes or send me your ideas</a></li>
-      <li><a href="https://buy.stripe.com/7sYfZh0rzgJTb9a7TG3Nm01" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg> Support ad-free, tracking-free culture</a></li>
     </ul>
   </details>
   <details class="lang">
@@ -477,7 +485,6 @@ details.bibd>summary{list-style:none;cursor:pointer}details.bibd>summary::-webki
 </section>
 
 <footer>
-  <p>Jonathan Salerno · Florence · <a href="/">jonathansalerno.org</a></p>
   <p class="lic">© 2026 Jonathan Salerno. Text and interactive figures are licensed under
   <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">Creative Commons
   Attribution–NonCommercial 4.0 International (CC BY-NC 4.0)</a>: you may share and adapt them
