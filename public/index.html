@@ -200,6 +200,15 @@ figure.plane figcaption span:last-child{color:var(--ink)}
 .quick{text-align:left!important;white-space:nowrap}
 @media (max-width:30rem){.quick{white-space:normal}}
 
+/* each tile carries its own colour: health, numbers, the reader's violet, light, Gram's crystal violet, arterial blood */
+a.tile{--tc:var(--link)}
+a.tile.t-diario{--tc:#0F6E66}a.tile.t-calc{--tc:#8A5300}a.tile.t-plane{--tc:#5B3A9E}a.tile.t-phys{--tc:#1456A8}a.tile.t-micro{--tc:#842A80}a.tile.t-anat{--tc:#A8352A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) a.tile.t-diario{--tc:#5BD0C4}:root:not([data-theme="light"]) a.tile.t-calc{--tc:#F0B44C}:root:not([data-theme="light"]) a.tile.t-plane{--tc:#B79BF0}:root:not([data-theme="light"]) a.tile.t-phys{--tc:#6FA8EA}:root:not([data-theme="light"]) a.tile.t-micro{--tc:#E08BDB}:root:not([data-theme="light"]) a.tile.t-anat{--tc:#F08A80}}
+a.tile{background:color-mix(in srgb,var(--paper) 92%,var(--tc) 8%);border-color:color-mix(in srgb,var(--paper) 72%,var(--tc) 28%)}
+a.tile:hover{border-color:var(--tc);box-shadow:0 6px 18px color-mix(in srgb,transparent 80%,var(--tc) 20%)}
+a.tile .ic,a.tile .tt,a.tile .go{color:var(--tc)}
+a.tile:focus-visible{outline-color:var(--tc)}
+
 footer{
   margin-top:clamp(3rem,8vw,4.5rem); padding-top:1.1rem;
   border-top:1px solid var(--rule); color:var(--faint); font-size:.8125rem;
@@ -263,19 +272,19 @@ footer p{margin:0}
     <h2>Software</h2>
 
     <div class="tiles">
-      <a class="tile" href="https://diariosalute.org/en/">
+      <a class="tile t-diario" href="https://diariosalute.org/en/">
         <svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12h4l2-5 4 10 2.5-6.5 1.5 1.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="tt">Diario Salute</span>
         <span class="td">Physiological measurements recorded between visits, arriving at the doctor in a form that can actually be read.</span>
         <span class="go">Open &#8594;</span>
       </a>
-      <a class="tile" href="calculators/">
+      <a class="tile t-calc" href="calculators/">
         <svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5" stroke="currentColor" stroke-width="1.6"/><rect x="8" y="5.5" width="8" height="3.5" rx=".8" stroke="currentColor" stroke-width="1.4"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         <span class="tt">Calculators</span>
         <span class="td">Alcohol, body mass index, pack-years and weekly physical activity, each with its definition, threshold and source. In six languages.</span>
         <span class="go">Open &#8594;</span>
       </a>
-      <a class="tile" href="catalytic-plane/">
+      <a class="tile t-plane" href="catalytic-plane/">
         <svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 3v17.5H21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3.5 20.5 15 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="15.6" cy="8.4" r="2.6" fill="currentColor"/></svg>
         <span class="tt">Catalytic Plane Reader</span>
         <span class="td">A native and a modulated K<sub>m</sub>&#8211;V<sub>max</sub> pair, drawn four ways at once: saturation curve, Lineweaver&#8211;Burk, the catalytic plane and its geometry.</span>
@@ -287,9 +296,9 @@ footer p{margin:0}
   <section id="study-support">
     <h2>Study support</h2>
     <div class="tiles">
-      <a class="tile" href="teaching/physics/"><svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="currentColor" stroke-width="1.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="currentColor" stroke-width="1.4" transform="rotate(120 12 12)"/></svg><span class="tt">Physics</span><span class="td">Light, the eye and lenses; the atom; what is conserved; fundamental formulas; transporters; the mini quantum computer.</span><span class="go">Open &#8594;</span></a>
-      <a class="tile" href="teaching/microbiology/"><svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="7.5" width="14" height="9" rx="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M16.5 12c1.2-1.6 2.1 1.6 3.3 0s2.1 1.6 3.2 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="12" r="1" fill="currentColor"/><circle cx="11.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="14" r=".8" fill="currentColor"/></svg><span class="tt">Microbiology</span><span class="td">The bacterial cell, stains and antibiotic targets; then two guided cases: meningitis and tuberculosis.</span><span class="go">Open &#8594;</span></a>
-      <a class="tile" href="teaching/anatomy-physiology/"><svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 12.5h3l1.3-2.5 2 4.5 1.3-2h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tt">Anatomy and physiology</span><span class="td">Portal circulations, the homeostatic homunculus, haemoglobin and clinical cases, starting from heart failure.</span><span class="go">Open &#8594;</span></a>
+      <a class="tile t-phys" href="teaching/physics/"><svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="currentColor" stroke-width="1.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="currentColor" stroke-width="1.4" transform="rotate(120 12 12)"/></svg><span class="tt">Physics</span><span class="td">Light, the eye and lenses; the atom; what is conserved; fundamental formulas; transporters; the mini quantum computer.</span><span class="go">Open &#8594;</span></a>
+      <a class="tile t-micro" href="teaching/microbiology/"><svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="7.5" width="14" height="9" rx="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M16.5 12c1.2-1.6 2.1 1.6 3.3 0s2.1 1.6 3.2 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="12" r="1" fill="currentColor"/><circle cx="11.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="14" r=".8" fill="currentColor"/></svg><span class="tt">Microbiology</span><span class="td">The bacterial cell, stains and antibiotic targets; then two guided cases: meningitis and tuberculosis.</span><span class="go">Open &#8594;</span></a>
+      <a class="tile t-anat" href="teaching/anatomy-physiology/"><svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 12.5h3l1.3-2.5 2 4.5 1.3-2h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tt">Anatomy and physiology</span><span class="td">Portal circulations, the homeostatic homunculus, haemoglobin and clinical cases, starting from heart failure.</span><span class="go">Open &#8594;</span></a>
     </div>
     <p class="tiles-note">Also: <a href="teaching/greats-of-medicine/">The greats of medicine</a>, the historical notes behind the pages. In Italian: <a href="didattica/" lang="it" hreflang="it">Supporto allo studio</a>.</p>
   </section>
