@@ -220,6 +220,19 @@ footer{
 footer p{margin:0}
 footer.nofold{border-top:0;margin-top:.7rem;padding-top:0}
 :where(.page) :where(p,li){text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+
+/* the Bio link as a capsule button, in the page's blue */
+.quick{margin-top:1rem}
+a.biobtn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.05rem .5rem .8rem;border-radius:999px;
+  text-decoration:none;font-family:var(--serif);font-weight:500;font-size:1.0625rem;letter-spacing:.005em;color:var(--link);
+  background:color-mix(in srgb,var(--paper) 90%,var(--link) 10%);border:1px solid color-mix(in srgb,var(--paper) 60%,var(--link) 40%);
+  transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+a.biobtn:hover{border-color:var(--link);box-shadow:0 4px 14px color-mix(in srgb,transparent 82%,var(--link) 18%);transform:translateY(-1px)}
+a.biobtn:focus-visible{border-radius:999px}
+a.biobtn svg{display:block;flex:0 0 auto}
+a.biobtn .arr{font-family:var(--sans);font-size:.95rem;transition:transform .15s ease}
+a.biobtn:hover .arr{transform:translateX(2px)}
+@media (prefers-reduced-motion:reduce){a.biobtn,a.biobtn .arr{transition:none}a.biobtn:hover,a.biobtn:hover .arr{transform:none}}
 </style>
 </head>
 <body>
@@ -229,7 +242,7 @@ footer.nofold{border-top:0;margin-top:.7rem;padding-top:0}
     <div class="who">
       <h1>Jonathan Salerno</h1>
       <p class="sub">Medicine, Università degli Studi di Firenze</p>
-      <p class="quick"><a href="bio/">Bio</a></p>
+      <p class="quick"><a class="biobtn" href="bio/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c.9-3.9 3.8-6 7.2-6s6.3 2.1 7.2 6"/></svg><span>Bio</span><span class="arr" aria-hidden="true">&#8594;</span></a></p>
     </div>
 
     <figure class="plane">
@@ -239,15 +252,18 @@ footer.nofold{border-top:0;margin-top:.7rem;padding-top:0}
   </header>
 
   <div class="lede">
-    <p>I am a fifth-year medical student in Florence, working in two areas.</p>
-    <p>The first is secondary prevention. The category gathers conditions that are underneath
-    deeply different, and that uniformity propagates: states that would call for different
-    decisions end up with the same diagnosis and the same treatment.</p>
+    <p>I am a fifth-year medical student in Florence, working in three areas.</p>
+    <p>The first is secondary prevention. Under one label it files findings of two kinds: a
+    disposition that reverts once its cause is removed, and a disease process already under way.
+    Removing the cause is what tells them apart; treated alike, the first is over-treated and the
+    second under-treated.</p>
     <p>The second is pharmacokinetics &#8212; in vitro&#8211;in vivo extrapolation and drug&#8211;drug
-    interaction. I am working on whether K<sub>i</sub>-to-AUCR prediction can be improved from
-    classical kinetic data alone, read through a different lens.</p>
-    <p>The two are nearer than they look: in both, one label or one number stands in for states
-    that do not behave alike.</p>
+    interactions. After a geometric reading of enzyme modulation, published in <i>DMPK</i>, I am
+    asking whether K<sub>i</sub>-to-AUCR predictions can be improved from classical kinetic data alone.</p>
+    <p>The third is philosophy: what in a person can be described and passed on, and what cannot.
+    I am writing a short book on it, starting from Parmenides and Gorgias.</p>
+    <p>The three are nearer than they look: in each, a single description &#8212; a label, a number,
+    a portrait &#8212; is made to stand for things that are not the same.</p>
   </div>
 
   <section>
