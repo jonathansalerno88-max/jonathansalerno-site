@@ -355,16 +355,49 @@ footer p.lic:first-child{margin-top:0}
   K<sub>f</sub> di Starling: tutti e due dicono quanto passa per ogni mmHg di spinta.</p>
   </div>
 
+  <div id="contenuto-di-ossigeno" style="border:1px solid var(--rule);border-left:5px solid #A32D2D;border-radius:8px;padding:.6rem 1rem .8rem;margin:1.2rem 0">
+  <h3 style="margin-top:.4rem">C · Quanto ossigeno porta il sangue: il contenuto arterioso di O₂</h3>
+  <p style="text-align:center;font-size:1.3rem;margin:.8rem 0">C<sub>aO₂</sub> = 1,34 · Hb · S<sub>aO₂</sub> + 0,003 · P<sub>aO₂</sub></p>
+  <p><b>Che cos’è e a cosa serve.</b> Fick dice quanto ossigeno attraversa la barriera; questa formula dice quanto ne porta
+  poi ogni decilitro di sangue arterioso. Ha due termini: l’ossigeno <b>legato all’emoglobina</b> (il primo, circa il 98%
+  del totale) e quello <b>sciolto nel plasma</b> (il secondo, legge di Henry). L’incognita è C<sub>aO₂</sub>; Hb si misura
+  con l’emocromo, S<sub>aO₂</sub> con il co-ossimetro, P<sub>aO₂</sub> con l’emogasanalisi; 1,34 e 0,003 vengono dalle tabelle.</p>
+  <div class="tscroll tw"><table>
+    <thead><tr><th>Simbolo</th><th>Che cos’è</th><th>Unità</th><th>Dimensioni</th></tr></thead>
+    <tbody>
+    <tr><td>C<sub>aO₂</sub></td><td>contenuto arterioso di ossigeno (il risultato)</td><td>mL O₂·dL⁻¹</td><td>[L³ L⁻³]</td></tr>
+    <tr><td>1,34</td><td>numero di Hüfner: mL di O₂ legati da 1 g di emoglobina completamente saturata (dalle tabelle)</td><td>mL O₂·g⁻¹</td><td>[M⁻¹ L³]</td></tr>
+    <tr><td>Hb</td><td>concentrazione di emoglobina (misurata: emocromo)</td><td>g·dL⁻¹</td><td>[M L⁻³]</td></tr>
+    <tr><td>S<sub>aO₂</sub></td><td>saturazione arteriosa: frazione di emoglobina che porta O₂, da 0 a 1 (misurata: co-ossimetro)</td><td>—</td><td>[–]</td></tr>
+    <tr><td>0,003</td><td>solubilità di O₂ nel plasma (dalle tabelle)</td><td>mL O₂·dL⁻¹·mmHg⁻¹</td><td>[M⁻¹ L T²]</td></tr>
+    <tr><td>P<sub>aO₂</sub></td><td>pressione parziale arteriosa di O₂ (misurata: emogasanalisi)</td><td>mmHg</td><td>[M L⁻¹ T⁻²]</td></tr>
+    </tbody></table></div>
+  <p class="caveat">Controprova: [M⁻¹ L³] × [M L⁻³] × [–] = [L³ L⁻³] ✓ e [M⁻¹ L T²] × [M L⁻¹ T⁻²] = [–] ✓ (mL per dL è un rapporto fra volumi).
+  dL = 0,1 L; 1 mmHg ≈ 133,3 Pa (Pa = N/m²).</p>
+  <p><b>Esempio.</b> Hb = 15 g/dL, S<sub>aO₂</sub> = 0,98, P<sub>aO₂</sub> = 100 mmHg:
+  C<sub>aO₂</sub> = 1,34 · 15 · 0,98 + 0,003 · 100 = 19,7 + 0,3 = <b>20,0 mL/dL</b>.
+  Con il 30% di metaemoglobina e gli stessi polmoni (S<sub>aO₂</sub> ≈ 0,68): 13,7 + 0,3 = <b>14,0 mL/dL</b>. La parte sciolta
+  non cambia, ed è quella che misura la P<sub>aO₂</sub>: per questo nella metaemoglobinemia la P<sub>aO₂</sub> è normale mentre il
+  contenuto crolla. Un emogasanalizzatore che <i>calcola</i> la S<sub>aO₂</sub> dalla P<sub>aO₂</sub> dà un valore falsamente normale;
+  solo il co-ossimetro la misura.</p>
+  <p><b>Il numero di Hüfner.</b> Gustav von Hüfner, tedesco (1840–1908), chimico fisiologo a Tubinga, misurò nel 1894 che
+  1 g di emoglobina lega al massimo 1,34 mL di O₂ (<i>Neue Versuche zur Bestimmung der Sauerstoffcapacität des
+  Blutfarbstoffs</i>). Il valore teorico è 1,39 mL/g (circa 64 500 g/mol di emoglobina, 4 O₂ per molecola, 22,4 L/mol);
+  in vivo è più basso perché una piccola quota di emoglobina è sempre carbossi- o metaemoglobina, che non legano O₂.</p>
+  </div>
+
 </section>
 
 <section id="fonti">
-  <details class="bibd"><summary><h2>Fonti <span class="bibn">(4 voci)</span></h2></summary>
+  <details class="bibd"><summary><h2>Fonti <span class="bibn">(5 voci)</span></h2></summary>
   <ol class="refs">
     <li>Fick A. Ueber Diffusion. <i>Ann Phys</i> 1855;170:59–86.
     <a href="https://doi.org/10.1002/andp.18551700105">doi:10.1002/andp.18551700105</a></li>
     <li>West JB, Luks AM. <i>West's Respiratory Physiology: The Essentials</i>. 11th ed. Philadelphia: Wolters Kluwer; 2020.</li>
     <li>Boron WF, Boulpaep EL. <i>Medical Physiology</i>. 3rd ed. Philadelphia: Elsevier; 2017.</li>
     <li>Hall JE, Hall ME. <i>Guyton and Hall Textbook of Medical Physiology</i>. 14th ed. Philadelphia: Elsevier; 2021.</li>
+    <li>Hüfner G. Neue Versuche zur Bestimmung der Sauerstoffcapacität des Blutfarbstoffs. <i>Arch Anat Physiol, Physiol Abt</i> 1894:130–176.
+    <a href="https://historyofmedicine.com/id/218">historyofmedicine.com/id/218</a></li>
   </ol>
   <p class="caveat">Valori indicativi, arrotondati a scopo didattico.</p>
 </details>
