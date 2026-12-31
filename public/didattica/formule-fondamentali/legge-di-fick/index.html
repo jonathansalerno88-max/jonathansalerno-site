@@ -386,10 +386,62 @@ footer p.lic:first-child{margin-top:0}
   in vivo è più basso perché una piccola quota di emoglobina è sempre carbossi- o metaemoglobina, che non legano O₂.</p>
   </div>
 
+  <div id="portata-cardiaca" style="border:1px solid var(--rule);border-left:5px solid #185FA5;border-radius:8px;padding:.6rem 1rem .8rem;margin:1.2rem 0">
+  <h3 style="margin-top:.4rem">D · Quanto sangue pompa il cuore: dalla velocità alla portata</h3>
+  <p style="text-align:center;font-size:1.3rem;margin:.8rem 0">Q = VTI · A · FC</p>
+  <p><b>Che cos’è e a cosa serve.</b> L’ecografia misura la <b>velocità</b> del sangue, non la portata. Per arrivare ai litri al
+  minuto si passa da un cilindro: la velocità sommata su un battito dà quanta strada fa il sangue (VTI), la strada per l’area
+  della sezione dà il volume uscito in un battito (la gittata), la gittata per i battiti al minuto dà la portata. L’incognita è Q;
+  VTI e diametro del tratto di efflusso del ventricolo sinistro si misurano con l’ecocardiogramma, FC con l’ECG.</p>
+  <div class="tscroll tw"><table>
+    <thead><tr><th>Simbolo</th><th>Che cos’è</th><th>Unità</th><th>Dimensioni</th></tr></thead>
+    <tbody>
+    <tr><td>Q</td><td>portata cardiaca (il risultato)</td><td>L·min⁻¹</td><td>[L³ T⁻¹]</td></tr>
+    <tr><td>VTI</td><td>integrale velocità–tempo: la distanza che il sangue percorre in un battito, l’area sotto la curva di velocità del Doppler (misurato)</td><td>cm</td><td>[L]</td></tr>
+    <tr><td>A</td><td>area della sezione: π · (d/2)², con d il diametro del tratto di efflusso (misurato all’ecocardiogramma)</td><td>cm²</td><td>[L²]</td></tr>
+    <tr><td>FC</td><td>frequenza cardiaca (misurata: ECG)</td><td>min⁻¹</td><td>[T⁻¹]</td></tr>
+    </tbody></table></div>
+  <p class="caveat">Controprova: [L] × [L²] × [T⁻¹] = [L³ T⁻¹] ✓. 1 cm³ = 1 mL.</p>
+  <p><b>Esempio, in tre passi.</b> (1) Velocità × tempo = distanza: 0,67 m/s · 0,3 s di sistole = 0,20 m = <b>20 cm</b>, è il VTI
+  (tipico 18–22 cm). (2) Distanza × area = volume: d = 2 cm, A = π · 1² ≈ 3,14 cm²; 20 cm · 3,14 cm² ≈ <b>63 mL</b>, è la gittata.
+  (3) Volume × battiti = portata: 63 mL · 75 min⁻¹ ≈ 4700 mL/min ≈ <b>4,7 L/min</b>.</p>
+  <p><b>Da dove viene la velocità.</b> Dall’effetto Doppler: i globuli rossi in movimento cambiano la frequenza dell’eco,
+  v = c · Δf / (2 · f₀ · cos θ), con c ≈ 1540 m/s nei tessuti, f₀ la frequenza emessa e θ l’angolo fra fascio e flusso
+  (in cardiologia si cerca θ ≈ 0, cos θ ≈ 1). Christian Andreas Doppler, austriaco, nato nell’Elettorato di Salisburgo
+  (oggi Austria) (1803–1853), fisico, descrisse l’effetto nel 1842 (<i>Über das farbige Licht der Doppelsterne</i>).
+  La misura non dipende dall’ossigenazione: dice quanto sangue scorre, non quanto O₂ porta.</p>
+  </div>
+
+  <div id="principio-di-fick" style="border:1px solid var(--rule);border-left:5px solid #3B6D11;border-radius:8px;padding:.6rem 1rem .8rem;margin:1.2rem 0">
+  <h3 style="margin-top:.4rem">E · Quanto ossigeno consumano i tessuti: il principio di Fick</h3>
+  <p style="text-align:center;font-size:1.3rem;margin:.8rem 0">V̇O₂ = Q · (C<sub>aO₂</sub> − C<sub>vO₂</sub>) · 10</p>
+  <p><b>Che cos’è e a cosa serve.</b> Unisce le due sezioni precedenti: quanto sangue passa (Q, sezione D) e quanto ossigeno
+  ne perde ogni decilitro fra arterie e vene (C<sub>aO₂</sub> − C<sub>vO₂</sub>, sezione C). Il prodotto è l’ossigeno che i tessuti
+  trattengono ogni minuto: il consumo. Lo stesso Adolf Fick della legge della diffusione lo propose nel 1870, ma al contrario:
+  per calcolare la portata dal consumo di O₂ e dalla differenza artero-venosa, Q = V̇O₂ / ((C<sub>aO₂</sub> − C<sub>vO₂</sub>) · 10).</p>
+  <div class="tscroll tw"><table>
+    <thead><tr><th>Simbolo</th><th>Che cos’è</th><th>Unità</th><th>Dimensioni</th></tr></thead>
+    <tbody>
+    <tr><td>V̇O₂</td><td>consumo di ossigeno (il risultato)</td><td>mL O₂·min⁻¹</td><td>[L³ T⁻¹]</td></tr>
+    <tr><td>Q</td><td>portata cardiaca (misurata: Doppler, sezione D, o termodiluizione)</td><td>L·min⁻¹</td><td>[L³ T⁻¹]</td></tr>
+    <tr><td>C<sub>aO₂</sub></td><td>contenuto arterioso di O₂ (calcolato dall’emogasanalisi arteriosa, sezione C)</td><td>mL O₂·dL⁻¹</td><td>[L³ L⁻³]</td></tr>
+    <tr><td>C<sub>vO₂</sub></td><td>contenuto venoso di O₂ (stessa formula, sangue venoso misto dall’arteria polmonare)</td><td>mL O₂·dL⁻¹</td><td>[L³ L⁻³]</td></tr>
+    <tr><td>10</td><td>conversione da litri a decilitri (1 L = 10 dL)</td><td>dL·L⁻¹</td><td>[–]</td></tr>
+    </tbody></table></div>
+  <p class="caveat">Controprova: [L³ T⁻¹] × [L³ L⁻³] × [–] = [L³ T⁻¹] ✓, cioè L/min · mL/dL · dL/L = mL/min.</p>
+  <p><b>Esempio.</b> Q = 4,7 L/min, C<sub>aO₂</sub> = 19,8 mL/dL, C<sub>vO₂</sub> = 15,1 mL/dL (saturazione venosa circa 75%):
+  V̇O₂ = 4,7 · (19,8 − 15,1) · 10 ≈ <b>220 mL O₂/min</b>, l’ordine di grandezza del consumo a riposo.
+  Al massimo sforzo lo stesso prodotto è il <b>V̇O₂max</b>: cresce sia Q sia la differenza artero-venosa, perché il muscolo
+  estrae di più.</p>
+  <p><b>Chi.</b> Adolf Eugen Fick, tedesco, nato a Kassel nell’Elettorato d’Assia (oggi Germania) (1829–1901), fisiologo,
+  professore all’Università di Würzburg: <i>Ueber die Messung des Blutquantums in den Herzventrikeln</i> (1870).</p>
+  </div>
+
+
 </section>
 
 <section id="fonti">
-  <details class="bibd"><summary><h2>Fonti <span class="bibn">(5 voci)</span></h2></summary>
+  <details class="bibd"><summary><h2>Fonti <span class="bibn">(8 voci)</span></h2></summary>
   <ol class="refs">
     <li>Fick A. Ueber Diffusion. <i>Ann Phys</i> 1855;170:59–86.
     <a href="https://doi.org/10.1002/andp.18551700105">doi:10.1002/andp.18551700105</a></li>
@@ -398,6 +450,12 @@ footer p.lic:first-child{margin-top:0}
     <li>Hall JE, Hall ME. <i>Guyton and Hall Textbook of Medical Physiology</i>. 14th ed. Philadelphia: Elsevier; 2021.</li>
     <li>Hüfner G. Neue Versuche zur Bestimmung der Sauerstoffcapacität des Blutfarbstoffs. <i>Arch Anat Physiol, Physiol Abt</i> 1894:130–176.
     <a href="https://historyofmedicine.com/id/218">historyofmedicine.com/id/218</a></li>
+    <li>Fick A. Ueber die Messung des Blutquantums in den Herzventrikeln. <i>S B phys-med Ges Würzburg</i> 1870:XVI–XVII.
+    <a href="https://historyofmedicine.com/id/251">historyofmedicine.com/id/251</a></li>
+    <li>Quiñones MA, Otto CM, Stoddard M, Waggoner A, Zoghbi WA. Recommendations for quantification of Doppler echocardiography. <i>J Am Soc Echocardiogr</i> 2002;15:167–184.
+    <a href="https://doi.org/10.1067/mje.2002.120202">doi:10.1067/mje.2002.120202</a></li>
+    <li>Talan JW, Mangalick K, Pradhan D, Sauthoff H. Measurement of cardiac output by point-of-care transthoracic echocardiography. <i>ATS Sch</i> 2022;3:631–633.
+    <a href="https://doi.org/10.34197/ats-scholar.2022-0038VO">doi:10.34197/ats-scholar.2022-0038VO</a></li>
   </ol>
   <p class="caveat">Valori indicativi, arrotondati a scopo didattico.</p>
 </details>

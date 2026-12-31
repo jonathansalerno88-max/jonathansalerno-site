@@ -387,10 +387,63 @@ footer p.lic:first-child{margin-top:0}
   in vivo it is lower because a small share of haemoglobin is always carboxy- or methaemoglobin, which bind no O₂.</p>
   </div>
 
+  <div id="cardiac-output" style="border:1px solid var(--rule);border-left:5px solid #185FA5;border-radius:8px;padding:.6rem 1rem .8rem;margin:1.2rem 0">
+  <h3 style="margin-top:.4rem">D · How much blood the heart pumps: from velocity to cardiac output</h3>
+  <p style="text-align:center;font-size:1.3rem;margin:.8rem 0">Q = VTI · A · HR</p>
+  <p><b>What it is and why it is useful.</b> Ultrasound measures blood <b>velocity</b>, not flow. To get to litres per minute
+  you go through a cylinder: velocity summed over one beat gives how far the blood travels (VTI), distance times the area of the
+  cross-section gives the volume ejected in one beat (stroke volume), and stroke volume times beats per minute gives cardiac
+  output. The unknown is Q; VTI and the diameter of the left ventricular outflow tract are measured on the echocardiogram,
+  HR on the ECG.</p>
+  <div class="tscroll tw"><table>
+    <thead><tr><th>Symbol</th><th>What it is</th><th>Unit</th><th>Dimensions</th></tr></thead>
+    <tbody>
+    <tr><td>Q</td><td>cardiac output (the result)</td><td>L·min⁻¹</td><td>[L³ T⁻¹]</td></tr>
+    <tr><td>VTI</td><td>velocity–time integral: the distance blood travels in one beat, the area under the Doppler velocity curve (measured)</td><td>cm</td><td>[L]</td></tr>
+    <tr><td>A</td><td>cross-sectional area: π · (d/2)², with d the outflow-tract diameter (measured on echo)</td><td>cm²</td><td>[L²]</td></tr>
+    <tr><td>HR</td><td>heart rate (measured: ECG)</td><td>min⁻¹</td><td>[T⁻¹]</td></tr>
+    </tbody></table></div>
+  <p class="caveat">Check: [L] × [L²] × [T⁻¹] = [L³ T⁻¹] ✓. 1 cm³ = 1 mL.</p>
+  <p><b>Example, in three steps.</b> (1) Velocity × time = distance: 0.67 m/s · 0.3 s of systole = 0.20 m = <b>20 cm</b>, the VTI
+  (typically 18–22 cm). (2) Distance × area = volume: d = 2 cm, A = π · 1² ≈ 3.14 cm²; 20 cm · 3.14 cm² ≈ <b>63 mL</b>, the stroke
+  volume. (3) Volume × beats = output: 63 mL · 75 min⁻¹ ≈ 4,700 mL/min ≈ <b>4.7 L/min</b>.</p>
+  <p><b>Where the velocity comes from.</b> From the Doppler effect: moving red cells shift the frequency of the echo,
+  v = c · Δf / (2 · f₀ · cos θ), with c ≈ 1540 m/s in tissue, f₀ the emitted frequency and θ the angle between beam and flow
+  (in cardiology θ ≈ 0, cos θ ≈ 1). Christian Andreas Doppler, Austrian, born in the Electorate of Salzburg (now Austria)
+  (1803–1853), physicist, described the effect in 1842 (<i>Über das farbige Licht der Doppelsterne</i>).
+  The measurement does not depend on oxygenation: it says how much blood flows, not how much O₂ it carries.</p>
+  </div>
+
+  <div id="fick-principle" style="border:1px solid var(--rule);border-left:5px solid #3B6D11;border-radius:8px;padding:.6rem 1rem .8rem;margin:1.2rem 0">
+  <h3 style="margin-top:.4rem">E · How much oxygen the tissues consume: the Fick principle</h3>
+  <p style="text-align:center;font-size:1.3rem;margin:.8rem 0">V̇O₂ = Q · (C<sub>aO₂</sub> − C<sub>vO₂</sub>) · 10</p>
+  <p><b>What it is and why it is useful.</b> It joins the two previous sections: how much blood flows (Q, section D) and how much
+  oxygen each decilitre loses between arteries and veins (C<sub>aO₂</sub> − C<sub>vO₂</sub>, section C). The product is the oxygen the
+  tissues keep every minute: the consumption. The same Adolf Fick of the diffusion law proposed it in 1870, but the other way
+  round: to calculate cardiac output from O₂ consumption and the arteriovenous difference, Q = V̇O₂ / ((C<sub>aO₂</sub> − C<sub>vO₂</sub>) · 10).</p>
+  <div class="tscroll tw"><table>
+    <thead><tr><th>Symbol</th><th>What it is</th><th>Unit</th><th>Dimensions</th></tr></thead>
+    <tbody>
+    <tr><td>V̇O₂</td><td>oxygen consumption (the result)</td><td>mL O₂·min⁻¹</td><td>[L³ T⁻¹]</td></tr>
+    <tr><td>Q</td><td>cardiac output (measured: Doppler, section D, or thermodilution)</td><td>L·min⁻¹</td><td>[L³ T⁻¹]</td></tr>
+    <tr><td>C<sub>aO₂</sub></td><td>arterial O₂ content (calculated from the arterial blood gas, section C)</td><td>mL O₂·dL⁻¹</td><td>[L³ L⁻³]</td></tr>
+    <tr><td>C<sub>vO₂</sub></td><td>venous O₂ content (same formula, mixed venous blood from the pulmonary artery)</td><td>mL O₂·dL⁻¹</td><td>[L³ L⁻³]</td></tr>
+    <tr><td>10</td><td>litres to decilitres (1 L = 10 dL)</td><td>dL·L⁻¹</td><td>[–]</td></tr>
+    </tbody></table></div>
+  <p class="caveat">Check: [L³ T⁻¹] × [L³ L⁻³] × [–] = [L³ T⁻¹] ✓, i.e. L/min · mL/dL · dL/L = mL/min.</p>
+  <p><b>Example.</b> Q = 4.7 L/min, C<sub>aO₂</sub> = 19.8 mL/dL, C<sub>vO₂</sub> = 15.1 mL/dL (venous saturation about 75%):
+  V̇O₂ = 4.7 · (19.8 − 15.1) · 10 ≈ <b>220 mL O₂/min</b>, the order of magnitude of resting consumption.
+  At maximal exercise the same product is the <b>V̇O₂max</b>: both Q and the arteriovenous difference rise, because muscle
+  extracts more.</p>
+  <p><b>Who.</b> Adolf Eugen Fick, German, born in Kassel in the Electorate of Hesse (now Germany) (1829–1901), physiologist,
+  professor at the University of Würzburg: <i>Ueber die Messung des Blutquantums in den Herzventrikeln</i> (1870).</p>
+  </div>
+
+
 </section>
 
 <section id="sources">
-  <details class="bibd"><summary><h2>Sources <span class="bibn">(5 entries)</span></h2></summary>
+  <details class="bibd"><summary><h2>Sources <span class="bibn">(8 entries)</span></h2></summary>
   <ol class="refs">
     <li>Fick A. Ueber Diffusion. <i>Ann Phys</i> 1855;170:59–86.
     <a href="https://doi.org/10.1002/andp.18551700105">doi:10.1002/andp.18551700105</a></li>
@@ -399,6 +452,12 @@ footer p.lic:first-child{margin-top:0}
     <li>Hall JE, Hall ME. <i>Guyton and Hall Textbook of Medical Physiology</i>. 14th ed. Philadelphia: Elsevier; 2021.</li>
     <li>Hüfner G. Neue Versuche zur Bestimmung der Sauerstoffcapacität des Blutfarbstoffs. <i>Arch Anat Physiol, Physiol Abt</i> 1894:130–176.
     <a href="https://historyofmedicine.com/id/218">historyofmedicine.com/id/218</a></li>
+    <li>Fick A. Ueber die Messung des Blutquantums in den Herzventrikeln. <i>S B phys-med Ges Würzburg</i> 1870:XVI–XVII.
+    <a href="https://historyofmedicine.com/id/251">historyofmedicine.com/id/251</a></li>
+    <li>Quiñones MA, Otto CM, Stoddard M, Waggoner A, Zoghbi WA. Recommendations for quantification of Doppler echocardiography. <i>J Am Soc Echocardiogr</i> 2002;15:167–184.
+    <a href="https://doi.org/10.1067/mje.2002.120202">doi:10.1067/mje.2002.120202</a></li>
+    <li>Talan JW, Mangalick K, Pradhan D, Sauthoff H. Measurement of cardiac output by point-of-care transthoracic echocardiography. <i>ATS Sch</i> 2022;3:631–633.
+    <a href="https://doi.org/10.34197/ats-scholar.2022-0038VO">doi:10.34197/ats-scholar.2022-0038VO</a></li>
   </ol>
   <p class="caveat">Indicative values, rounded for teaching.</p>
 </details>
