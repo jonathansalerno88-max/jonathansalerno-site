@@ -327,6 +327,7 @@ sup.r a{font-weight:600;text-decoration:none;font-size:.72em;padding:0 .08em}
   function apply(){
     if(busy)return;busy=true;
     try{
+      if(innerHeight<600){f.style.transform='none';f.style.width='100%';var h0=H();if(h0)f.style.height=h0+'px';fig.style.height='';return;} // low screens (phones held sideways): natural size, scroll
       var W=fig.clientWidth,avail=Math.max(480,innerHeight-24);
       f.style.transform='none';f.style.width=W+'px';var h=H();if(!h)return;
       s=Math.min(1,avail/h);
