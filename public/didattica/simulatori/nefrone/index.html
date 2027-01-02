@@ -330,8 +330,8 @@ sup.r a{font-weight:600;text-decoration:none;font-size:.72em;padding:0 .08em}
       if(innerHeight<600){f.style.transform='none';f.style.width='100%';var h0=H();if(h0)f.style.height=h0+'px';fig.style.height='';return;} // low screens (phones held sideways): natural size, scroll
       var W=fig.clientWidth,avail=Math.max(480,innerHeight-24);
       f.style.transform='none';f.style.width=W+'px';var h=H();if(!h)return;
-      s=Math.min(1,avail/h);
-      for(var i=0;i<3&&s<1;i++){f.style.width=(W/s)+'px';h=H();var ns=Math.min(1,avail/h);if(Math.abs(ns-s)<0.01)break;s=Math.max(s*0.9,Math.min(ns,1));}
+      s=Math.max(0.85,Math.min(1,avail/h)); // never below 85%: text must stay readable
+      for(var i=0;i<3&&s<1;i++){f.style.width=(W/s)+'px';h=H();var ns=Math.max(0.85,Math.min(1,avail/h));if(Math.abs(ns-s)<0.01)break;s=Math.max(s*0.9,Math.min(ns,1));}
       f.style.width=(W/s)+'px';h=H();
       f.style.height=h+'px';f.style.transform=s<1?'scale('+s+')':'none';fig.style.height=Math.ceil(h*s)+'px';
     }finally{setTimeout(function(){busy=false},80);}
